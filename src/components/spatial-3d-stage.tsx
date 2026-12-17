@@ -304,17 +304,17 @@ export function Spatial3DStage() {
       const isTablet = stageWidth >= 768 && stageWidth < 1024;
       const isDesktop = stageWidth >= 1024;
 
-      const targetX = isDesktop ? 1.65 : isTablet ? 1.25 : 0;
+      const targetX = isDesktop ? 1.12 : isTablet ? 0.92 : 0;
       const targetY = isDesktop
-        ? 0.05 + smoothHeroScroll * 0.45
+        ? 0.12 + smoothHeroScroll * 0.4
         : isTablet
-          ? 0.04 + smoothHeroScroll * 0.35
+          ? 0.08 + smoothHeroScroll * 0.3
           : -0.82 + smoothHeroScroll * 0.2;
       const targetZ = -smoothHeroScroll * 1.1;
       const targetScale = isDesktop
-        ? 1.0 - smoothHeroScroll * 0.16
+        ? 0.78 - smoothHeroScroll * 0.14
         : isTablet
-          ? 0.82 - smoothHeroScroll * 0.14
+          ? 0.68 - smoothHeroScroll * 0.12
           : 0.54 - smoothHeroScroll * 0.08;
 
       stageGroup.position.x += (targetX - stageGroup.position.x) * 0.1;
