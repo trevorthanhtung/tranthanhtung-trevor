@@ -185,10 +185,6 @@ export function WorksSection() {
                         {featured.tagline[locale]}
                       </p>
 
-                      <p className="widget-hide text-sm leading-[1.7] text-[var(--text-secondary)]">
-                        {featured.solution[locale]}
-                      </p>
-
                       <p className="widget-hide border-y border-[var(--border-hairline)] py-3 font-mono text-xs text-[var(--text-secondary)]">
                         {featured.highlights[locale].join(" - ")}
                       </p>
@@ -384,33 +380,13 @@ export function WorksSection() {
                   </div>
                 ) : null}
 
-                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-                  <div className="py-3.5">
-                    <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
-                      {t.works.problemLabel}
-                    </p>
-                    <p className="text-sm leading-[1.65] text-[var(--text-secondary)]">
-                      {activeProject.problem[locale]}
-                    </p>
-                  </div>
-
-                  <div className="py-3.5">
-                    <p className="mb-1 font-mono text-xs text-[var(--accent)]">
-                      {t.works.solutionLabel}
-                    </p>
-                    <p className="text-sm leading-[1.65] text-[var(--text-primary)]">
-                      {activeProject.solution[locale]}
-                    </p>
-                  </div>
-
-                  <div className="py-3.5">
-                    <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
-                      {t.works.impactLabel}
-                    </p>
-                    <p className="text-sm leading-[1.65] text-[var(--text-secondary)]">
-                      {activeProject.impact[locale]}
-                    </p>
-                  </div>
+                <div className="border-y border-[var(--border-hairline)] py-4">
+                  <p className="mb-1.5 font-mono text-xs text-[var(--text-muted)]">
+                    {t.works.overviewLabel}
+                  </p>
+                  <p className="text-sm leading-[1.7] text-[var(--text-secondary)]">
+                    {activeProject.overview[locale]}
+                  </p>
                 </div>
 
                 <div>

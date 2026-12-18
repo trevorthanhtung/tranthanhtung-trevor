@@ -59,9 +59,6 @@ export function IdentitySection() {
                         ({education.period[locale]})
                       </span>
                     </span>
-                    <span className="mt-1 block text-xs text-[var(--text-secondary)]">
-                      {education.focus[locale]}
-                    </span>
                   </dd>
                 </div>
 
