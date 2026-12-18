@@ -8,6 +8,7 @@ import { useTranslation } from "@/components/providers/locale-provider";
 import { useVnClock } from "@/lib/vn-clock";
 import { Reveal } from "@/components/motion-reveal";
 import { TungIdPhotoCanvas } from "@/components/tung-id-photo";
+import { SkillBrandIcon } from "@/components/brand-icons";
 
 export function IdentitySection() {
   const { locale, t } = useTranslation();
@@ -25,6 +26,7 @@ export function IdentitySection() {
   const portraitScale = useTransform(scrollYProgress, [0, 0.5, 1], [1.06, 1, 1.04]);
 
   const { education, certifications, skillGroups } = portfolioConfig.profile;
+  const allSkills = skillGroups.flatMap((group) => group.items);
 
   return (
     <section
@@ -49,52 +51,77 @@ export function IdentitySection() {
             </Reveal>
 
             <Reveal delay={0.08} y={14}>
-              <dl className="stage-panel divide-y divide-[var(--border-hairline)] rounded-md px-6">
+              <dl className="stage-panel divide-y divide-[var(--border-hairline)] rounded-md px-5 sm:px-6">
                 <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                  <dt className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
-                    {t.identity.educationTitle}
+                  <dt className="flex items-baseline justify-between gap-3 sm:block sm:shrink-0">
+                    <span className="font-mono text-xs text-[var(--text-muted)]">
+                      {t.identity.educationTitle}
+                    </span>
+                    <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)] sm:hidden">
+                      {education.period[locale]}
+                    </span>
                   </dt>
                   <dd className="text-sm text-[var(--text-primary)] sm:text-right">
                     <span className="font-medium">
-                      {education.school} - {education.major[locale]}{" "}
-                      <span className="font-mono text-xs font-normal tabular-nums text-[var(--text-muted)]">
-                        ({education.period[locale]})
-                      </span>
+                      {education.school} - {education.major[locale]}
+                    </span>
+                    <span className="hidden font-mono text-xs font-normal tabular-nums text-[var(--text-muted)] sm:ml-2 sm:inline">
+                      ({education.period[locale]})
                     </span>
                   </dd>
                 </div>
 
-                <div className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                <div className="flex flex-col gap-2.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                   <dt className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
                     {t.identity.certificationsTitle}
                   </dt>
-                  <dd className="flex flex-col gap-1 text-sm text-[var(--text-primary)] sm:text-right">
+                  <dd className="flex flex-col gap-2.5 text-sm text-[var(--text-primary)] sm:gap-1.5 sm:text-right">
                     {certifications.map((cert) => (
-                      <span key={cert.id}>
-                        <span className="font-medium">{cert.name}</span>{" "}
-                        <span className="text-xs text-[var(--text-muted)]">
-                          ({cert.detail[locale]})
+                      <div
+                        key={cert.id}
+                        className="flex flex-col gap-0.5 sm:block"
+                      >
+                        <span className="font-medium">{cert.name}</span>
+                        <span className="text-xs text-[var(--text-muted)] sm:ml-1.5">
+                          <span className="hidden sm:inline">(</span>
+                          {cert.detail[locale]}
+                          <span className="hidden sm:inline">)</span>
                         </span>
-                      </span>
+                      </div>
                     ))}
                   </dd>
                 </div>
 
-                <div className="flex flex-col gap-2 py-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
-                  <dt className="shrink-0 pt-0.5 font-mono text-xs text-[var(--text-muted)]">
+                <div className="flex flex-col gap-2.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+                  <dt className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
                     {t.identity.stackTitle}
                   </dt>
-                  <dd className="flex flex-col gap-1.5 text-xs sm:text-right">
-                    {skillGroups.map((group) => (
-                      <div key={group.id}>
-                        <span className="text-[var(--text-muted)]">
-                          {group.label[locale]}:{" "}
-                        </span>
-                        <span className="font-mono text-[var(--text-primary)]">
-                          {group.items.join(" - ")}
-                        </span>
+                  <dd className="min-w-0 flex-1">
+                    <div className="marquee-mask w-full py-1">
+                      <div className="marquee-track">
+                        {[0, 1].map((copy) => (
+                          <div
+                            key={copy}
+                            aria-hidden={copy === 1 ? "true" : undefined}
+                            className={
+                              copy === 1
+                                ? "marquee-dup flex shrink-0 items-center gap-2.5 pr-2.5"
+                                : "flex shrink-0 items-center gap-2.5 pr-2.5"
+                            }
+                          >
+                            {allSkills.map((item) => (
+                              <span
+                                key={`${copy}-${item}`}
+                                className="inline-flex items-center gap-2 whitespace-nowrap rounded-md border border-[var(--border-hairline)] bg-[var(--bg-surface-solid)] px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-[var(--text-primary)] shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition-colors duration-150 hover:border-[var(--border-strong)]"
+                              >
+                                <SkillBrandIcon name={item} />
+                                <span>{item}</span>
+                              </span>
+                            ))}
+                          </div>
+                        ))}
                       </div>
-                    ))}
+                    </div>
                   </dd>
                 </div>
               </dl>
@@ -114,20 +141,20 @@ export function IdentitySection() {
                 aria-label={
                   locale === "vi"
                     ? showIdPhoto
-                      ? "Đang xem ảnh thẻ 3x4 Tiệm Đêm - nhấn để quay lại ảnh chân dung"
-                      : "Nhấn vào ảnh để xem ảnh thẻ 3x4 nhân vật Tiệm Đêm"
+                      ? "Đang xem ảnh nhân vật Tiệm Đêm - nhấn để quay lại ảnh chân dung"
+                      : "Nhấn vào ảnh để xem ảnh nhân vật Tiệm Đêm"
                     : showIdPhoto
-                      ? "Showing Tiệm Đêm 3x4 ID photo - click to switch back to portrait"
-                      : "Click portrait to flip to Tiệm Đêm 3x4 ID photo"
+                      ? "Showing Tiệm Đêm character portrait - click to switch back to photo"
+                      : "Click portrait to flip to Tiệm Đêm character"
                 }
                 title={
                   locale === "vi"
                     ? showIdPhoto
                       ? "Nhấn để quay lại ảnh thật"
-                      : "Nhấn để lật sang ảnh thẻ 3x4 Tiệm Đêm"
+                      : "Nhấn để lật sang phiên bản Tiệm Đêm"
                     : showIdPhoto
-                      ? "Click to return to portrait"
-                      : "Click to flip to Tiệm Đêm 3x4 ID photo"
+                      ? "Click to return to photo"
+                      : "Click to flip to Tiệm Đêm character"
                 }
                 style={{ perspective: "1200px" }}
                 className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-sm bg-[#eceae4] p-0 text-left focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
@@ -176,9 +203,7 @@ export function IdentitySection() {
               </button>
               <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
                 <span className="text-[var(--text-primary)]">
-                  {showIdPhoto
-                    ? `${portfolioConfig.profile.name} - 3x4`
-                    : portfolioConfig.profile.name}
+                  {portfolioConfig.profile.name}
                 </span>
                 <span>
                   {showIdPhoto

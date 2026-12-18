@@ -383,7 +383,7 @@ export function Scroll3DCanvas() {
             ]
           : [
               // Mobile portrait: framed cleanly inside the Hero breathing window (never overlaps CTAs, Scroll bar, or 01 - Works)
-              { t: 0.0, x: 0.0, y: -0.96, z: -1.65, scale: 0.33, ry: 0.0, rx: 0.15, lattice: 0.09, canvasOpacity: 1.0 },
+              { t: 0.0, x: 0.0, y: -1.04, z: -1.25, scale: 0.4, ry: 0.0, rx: 0.15, lattice: 0.09, canvasOpacity: 1.0 },
               { t: 0.22, x: 0.18, y: -0.35, z: -3.9, scale: 0.28, ry: Math.PI * 0.65, rx: 0.28, lattice: 0.07, canvasOpacity: 0.28 },
               { t: 0.65, x: -0.18, y: 0.1, z: -4.1, scale: 0.27, ry: Math.PI * 1.45, rx: -0.12, lattice: 0.06, canvasOpacity: 0.24 },
               { t: 1.0, x: 0.0, y: -0.1, z: -4.2, scale: 0.28, ry: Math.PI * 2.0, rx: 0.1, lattice: 0.06, canvasOpacity: 0.26 },

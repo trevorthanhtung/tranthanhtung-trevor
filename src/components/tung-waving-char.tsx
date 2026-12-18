@@ -144,6 +144,8 @@ export function TungPlayground({
   });
   const hoveredIdRef = useRef<ActorId | null>(null);
   const tungClicksRef = useRef(0);
+  const tungMovedByUserRef = useRef(false);
+  const lastBreakpointRef = useRef<"desktop" | "tablet" | "mobile" | null>(null);
   const catSummonedRef = useRef(false);
   const lookMapRef = useRef<Record<ActorId, { tx: number; ty: number; cx: number; cy: number }>>({
     tung: { tx: 0, ty: 0, cx: 0, cy: 0 },
@@ -229,8 +231,10 @@ export function TungPlayground({
 
     const computeLayout = () => {
       const stageRect = stage.getBoundingClientRect();
-      stageW = Math.max(240, stageRect.width);
-      stageH = Math.max(220, stageRect.height);
+      stageW = Math.max(240, stage.clientWidth || stageRect.width);
+      stageH = Math.max(220, stage.clientHeight || stageRect.height);
+      const scaleX = stageRect.width > 1 ? stageW / stageRect.width : 1;
+      const scaleY = stageRect.height > 1 ? stageH / stageRect.height : 1;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       const cw = Math.round(stageW * dpr);
@@ -240,20 +244,32 @@ export function TungPlayground({
         canvas.height = ch;
       }
 
-      let baseScale = stageW >= 1024 ? 0.35 : 0.3;
-      let homeX = stageW - 76;
+      const curBreakpoint: "desktop" | "tablet" | "mobile" =
+        stageW >= 1024 ? "desktop" : stageW >= 640 ? "tablet" : "mobile";
+      const breakpointChanged =
+        lastBreakpointRef.current !== null &&
+        lastBreakpointRef.current !== curBreakpoint;
+      lastBreakpointRef.current = curBreakpoint;
+      if (breakpointChanged) {
+        tungMovedByUserRef.current = false;
+      }
+
+      let baseScale = stageW >= 1024 ? 0.35 : 0.26;
+      let homeX = stageW - (stageW >= 1024 ? 76 : 64);
       let homeY = stageH - 18;
 
       const anchor = anchorRef.current;
       if (anchor) {
         const aRect = anchor.getBoundingClientRect();
-        if (aRect.width > 10 && aRect.height > 10) {
-          const desiredH = Math.min(205, Math.max(128, aRect.height));
+        const aWidth = aRect.width * scaleX;
+        const aHeight = aRect.height * scaleY;
+        if (aWidth > 10 && aHeight > 10) {
+          const desiredH = Math.min(205, Math.max(128, aHeight));
           baseScale = desiredH / 565;
-          const padRight = Math.max(52, 188 * baseScale);
-          const rawHomeX = aRect.left - stageRect.left + aRect.width * 0.42;
+          const padRight = Math.max(46, 165 * baseScale);
+          const rawHomeX = (aRect.left - stageRect.left) * scaleX + aWidth * 0.5;
           homeX = Math.min(stageW - padRight, rawHomeX);
-          homeY = aRect.bottom - stageRect.top - 8;
+          homeY = (aRect.bottom - stageRect.top) * scaleY - 8;
         }
       }
 
@@ -277,8 +293,12 @@ export function TungPlayground({
         tung.scale = baseScale;
         if (!tung.dragging) {
           const padLeft = Math.max(36, 95 * baseScale);
-          const padRight = Math.max(52, 188 * baseScale);
-          tung.cx = clamp(tung.cx, padLeft, stageW - padRight);
+          const padRight = Math.max(46, 165 * baseScale);
+          if (!tungMovedByUserRef.current && tung.mode === "idle") {
+            tung.cx = homeX;
+          } else {
+            tung.cx = clamp(tung.cx, padLeft, stageW - padRight);
+          }
           if (tung.mode === "idle") {
             tung.cy = floorY - 300 * baseScale;
           }
@@ -301,6 +321,8 @@ export function TungPlayground({
     };
 
     computeLayout();
+    const layoutRaf = window.requestAnimationFrame(computeLayout);
+    window.addEventListener("resize", computeLayout);
     const resizeObserver = new ResizeObserver(computeLayout);
     resizeObserver.observe(stage);
     if (anchorRef.current) resizeObserver.observe(anchorRef.current);
@@ -459,9 +481,16 @@ export function TungPlayground({
               });
             }
 
+            const isDesktop = stageW >= 1024;
+            const rightPanelStart = isDesktop ? stageW * (7 / 12) : 0;
+            const tungHomeX = actorsRef.current.tung?.homeX ?? stageW - 76;
+            const inButtonZone =
+              !isCat &&
+              phys.cx >= rightPanelStart - 10 &&
+              phys.cx < tungHomeX - 42;
             const wasThrown = phys.panic > 0.2 || impact > 950;
-            phys.mode = wasThrown ? "recover" : "idle";
-            phys.recoverTimer = wasThrown ? 0.9 : 0;
+            phys.mode = wasThrown || inButtonZone ? "recover" : "idle";
+            phys.recoverTimer = wasThrown ? 0.9 : inButtonZone ? 0.35 : 0;
             phys.panic = 0;
           }
         } else if (phys.mode === "recover") {
@@ -798,7 +827,9 @@ export function TungPlayground({
     rafId = window.requestAnimationFrame(tick);
 
     return () => {
+      window.cancelAnimationFrame(layoutRaf);
       window.cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", computeLayout);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       themeObserver.disconnect();
@@ -818,8 +849,11 @@ export function TungPlayground({
     if (e.button !== 0 && e.pointerType === "mouse") return;
 
     const rect = stage.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    const { w: sw, h: sh } = stageSizeRef.current;
+    const sx = rect.width > 1 ? sw / rect.width : 1;
+    const sy = rect.height > 1 ? sh / rect.height : 1;
+    const px = (e.clientX - rect.left) * sx;
+    const py = (e.clientY - rect.top) * sy;
 
     e.currentTarget.setPointerCapture(e.pointerId);
     phys.pointerId = e.pointerId;
@@ -848,14 +882,20 @@ export function TungPlayground({
     }
 
     const rect = stage.getBoundingClientRect();
-    const px = e.clientX - rect.left;
-    const py = e.clientY - rect.top;
+    const { w: sw, h: sh } = stageSizeRef.current;
+    const sx = rect.width > 1 ? sw / rect.width : 1;
+    const sy = rect.height > 1 ? sh / rect.height : 1;
+    const px = (e.clientX - rect.left) * sx;
+    const py = (e.clientY - rect.top) * sy;
 
     if (
       !phys.dragMoved &&
       Math.hypot(px - phys.dragStartX, py - phys.dragStartY) > 7
     ) {
       phys.dragMoved = true;
+      if (id === "tung") {
+        tungMovedByUserRef.current = true;
+      }
     }
 
     phys.targetX = px - phys.dragOffsetX;

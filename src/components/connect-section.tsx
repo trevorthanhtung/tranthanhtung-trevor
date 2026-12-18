@@ -195,7 +195,9 @@ export function ConnectSection() {
 
           {/* Right 6 cols: Secondary Channels & Coffee Support */}
           <ul className="stage-panel divide-y divide-[var(--border-hairline)] overflow-hidden rounded-md lg:col-span-6">
-            {socials.map((item) => (
+            {socials
+              .filter((item) => item.id !== "linkedin")
+              .map((item) => (
               <li key={item.id}>
                 <a
                   href={item.url}

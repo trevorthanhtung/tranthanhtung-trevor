@@ -83,8 +83,8 @@ function ParallaxCinemaPlate({
     offset: ["start end", "end start"],
   });
 
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.0]);
-  const imgY = useTransform(scrollYProgress, [0, 1], [-10, 10]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.03, 1.0]);
+  const imgY = useTransform(scrollYProgress, [0, 1], [-6, 6]);
 
   return (
     <div

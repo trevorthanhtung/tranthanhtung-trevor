@@ -179,3 +179,170 @@ export function YouTubeWatermark({ className }: IconProps) {
     </svg>
   );
 }
+
+export function SkillBrandIcon({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
+  const cls = cn("h-3.5 w-3.5 shrink-0", className);
+
+  switch (name) {
+    case "React":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cls}>
+          <circle cx="12" cy="12" r="2.2" fill="#0ea5e9" />
+          <ellipse cx="12" cy="12" rx="9.5" ry="3.8" stroke="#0ea5e9" strokeWidth="1.5" />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="9.5"
+            ry="3.8"
+            stroke="#0ea5e9"
+            strokeWidth="1.5"
+            transform="rotate(60 12 12)"
+          />
+          <ellipse
+            cx="12"
+            cy="12"
+            rx="9.5"
+            ry="3.8"
+            stroke="#0ea5e9"
+            strokeWidth="1.5"
+            transform="rotate(120 12 12)"
+          />
+        </svg>
+      );
+
+    case "TypeScript":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cls}>
+          <rect x="2" y="2" width="20" height="20" rx="3.5" fill="#3178c6" />
+          <path
+            d="M6.2 11.4H12.2M9.2 11.4V18.2"
+            stroke="#ffffff"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M17.8 12.4C17.1 11.7 16.2 11.4 15.2 11.4C13.9 11.4 13.1 12.1 13.1 13.1C13.1 14.1 13.9 14.5 15.3 14.9C16.8 15.3 17.8 15.8 17.8 17.0C17.8 18.1 16.8 18.8 15.3 18.8C14.1 18.8 13.1 18.4 12.5 17.7"
+            stroke="#ffffff"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "Tailwind CSS":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cls}>
+          <path
+            d="M12 6C9.33 6 7.67 7.33 7 10C8 8.67 9.17 8.17 10.5 8.5C11.26 8.69 11.8 9.24 12.4 9.85C13.38 10.84 14.52 12 17 12C19.67 12 21.33 10.67 22 8C21 9.33 19.83 9.83 18.5 9.5C17.74 9.31 17.2 8.76 16.6 8.15C15.62 7.16 14.48 6 12 6ZM7 12C4.33 12 2.67 13.33 2 16C3 14.67 4.17 14.17 5.5 14.5C6.26 14.69 6.8 15.24 7.4 15.85C8.38 16.84 9.52 18 12 18C14.67 18 16.33 16.67 17 14C16 15.33 14.83 15.83 13.5 15.5C12.74 15.31 12.2 14.76 11.6 14.15C10.62 13.16 9.48 12 7 12Z"
+            fill="#06b6d4"
+          />
+        </svg>
+      );
+
+    case "Vite":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cls}>
+          <path
+            d="M21 4.2L12.5 20.5C12.28 20.92 11.68 20.92 11.46 20.5L3 4.2C2.76 3.74 3.16 3.21 3.66 3.31L12 4.95L20.34 3.31C20.84 3.21 21.24 3.74 21 4.2Z"
+            fill="#38bdf8"
+            fillOpacity="0.22"
+            stroke="#0284c7"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M14.8 3.2L9.5 11.4H12.7L11.2 17.8L16.5 9.6H13.3L14.8 3.2Z"
+            fill="#f59e0b"
+          />
+        </svg>
+      );
+
+    case "Tauri":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={cls}>
+          <circle cx="15.2" cy="8.8" r="2.1" fill="#f59e0b" />
+          <circle cx="8.8" cy="15.2" r="2.1" fill="#0d9488" />
+          <path
+            d="M11.8 4.4A6.2 6.2 0 0 1 19.6 12.2"
+            stroke="#f59e0b"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+          <path
+            d="M12.2 19.6A6.2 6.2 0 0 1 4.4 11.8"
+            stroke="#0d9488"
+            strokeWidth="2.1"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+
+    case "Vercel":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cls}>
+          <path d="M12 4.2L21.2 19.8H2.8L12 4.2Z" />
+        </svg>
+      );
+
+    case "Storytelling":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className={cls}
+        >
+          <rect x="3" y="5" width="18" height="14" rx="2" />
+          <path d="M3 10h18M7 5l2.5 5M13 5l2.5 5" />
+        </svg>
+      );
+
+    case "Scriptwriting":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className={cls}
+        >
+          <path d="M12 19l7-7 3 3-7 7-3-3z" />
+          <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+          <path d="M2 2l7.586 7.586" />
+          <circle cx="11" cy="11" r="1.4" fill="var(--accent)" stroke="none" />
+        </svg>
+      );
+
+    default:
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="var(--accent)"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className={cls}
+        >
+          <circle cx="6" cy="6" r="2.5" />
+          <circle cx="18" cy="18" r="2.5" />
+          <circle cx="18" cy="6" r="2.5" />
+          <path d="M8.5 6H15.5M6 8.5V14a4 4 0 0 0 4 4h5.5" />
+        </svg>
+      );
+  }
+}

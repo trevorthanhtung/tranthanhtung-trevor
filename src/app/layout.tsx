@@ -39,11 +39,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "THANHTUNGG.",
   description:
-    "Trần Thanh Tùng (2005) - Toán Ứng Dụng TDTU. Kênh kể chuyện tiệm đêm., OnTapGPLX và MOS Desk.",
+    "Hồ sơ cá nhân của Trần Thanh Tùng - Toán Ứng Dụng TDTU, dự án cá nhân và liên hệ.",
   openGraph: {
     title: "THANHTUNGG.",
     description:
-      "Trần Thanh Tùng (2005) - tiệm đêm., OnTapGPLX & MOS Desk.",
+      "Hồ sơ cá nhân của Trần Thanh Tùng - Toán Ứng Dụng TDTU, dự án cá nhân và liên hệ.",
     images: ["/images/logo-tg.jpg"],
     type: "website",
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "THANHTUNGG.",
     description:
-      "Trần Thanh Tùng (2005) - tiệm đêm., OnTapGPLX & MOS Desk.",
+      "Hồ sơ cá nhân của Trần Thanh Tùng - Toán Ứng Dụng TDTU, dự án cá nhân và liên hệ.",
     images: ["/images/logo-tg.jpg"],
   },
 };

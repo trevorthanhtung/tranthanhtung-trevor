@@ -70,9 +70,9 @@ export function Hero() {
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       style={{ touchAction: "pan-y" }}
-      className="widget-compact relative flex min-h-[calc(100dvh-3.5rem)] cursor-grab flex-col justify-between overflow-x-clip border-b border-[var(--border-hairline)] pt-6 pb-5 active:cursor-grabbing sm:pt-14 sm:pb-10"
+      className="widget-compact relative flex min-h-[calc(100dvh-3.5rem)] cursor-grab flex-col justify-between overflow-x-clip border-b border-[var(--border-hairline)] pt-7 pb-5 active:cursor-grabbing sm:pt-12 sm:pb-10 lg:pt-14"
     >
-      <div className="fold-container my-auto">
+      <div className="fold-container lg:my-auto">
         <motion.div
           style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
           className="grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12"
@@ -167,7 +167,7 @@ export function Hero() {
           {/* Open 3D Stage Breathing Column */}
           <div
             aria-hidden="true"
-            className="widget-hide min-h-[188px] sm:min-h-[210px] lg:col-span-4 lg:min-h-[420px]"
+            className="widget-hide min-h-[250px] sm:min-h-[280px] lg:col-span-4 lg:min-h-[420px]"
           />
         </motion.div>
       </div>
