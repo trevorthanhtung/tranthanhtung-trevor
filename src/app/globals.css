@@ -12,7 +12,7 @@
   :root {
     color-scheme: light;
     --bg-canvas: #f7f7f5;
-    --bg-surface: rgba(255, 255, 255, 0.84);
+    --bg-surface: rgba(255, 255, 255, 0.94);
     --bg-surface-solid: #ffffff;
     --bg-subtle: rgba(10, 10, 11, 0.045);
     --border-hairline: rgba(10, 10, 11, 0.1);
@@ -20,14 +20,14 @@
     --text-primary: #09090b;
     --text-secondary: #4a4a52;
     --text-muted: #686872;
-    --accent: #b87314;
+    --accent: #0d8a7e;
     --positive: #15803d;
   }
 
   .dark {
     color-scheme: dark;
     --bg-canvas: #07090e;
-    --bg-surface: rgba(13, 16, 24, 0.78);
+    --bg-surface: rgba(11, 14, 21, 0.90);
     --bg-surface-solid: #0e1119;
     --bg-subtle: rgba(244, 244, 245, 0.055);
     --border-hairline: rgba(244, 244, 245, 0.11);
@@ -35,7 +35,7 @@
     --text-primary: #f4f4f5;
     --text-secondary: #a8adb8;
     --text-muted: #848b99;
-    --accent: #e0a64b;
+    --accent: #2dd4bf;
     --positive: #4ade80;
   }
 
@@ -43,6 +43,7 @@
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    overflow-x: clip;
   }
 
   @supports (-moz-appearance: none) {

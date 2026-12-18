@@ -3,12 +3,20 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight, Download, Monitor, Smartphone, Tablet } from "lucide-react";
 import { portfolioConfig, type LabProject } from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { GitHubIcon } from "@/components/brand-icons";
+import {
+  CrossPlatformWatermark,
+  GitHubIcon,
+  WindowsIcon,
+  WindowsWatermark,
+  YouTubeIcon,
+  YouTubeWatermark,
+} from "@/components/brand-icons";
+import { TungPlayground } from "@/components/tung-waving-char";
 import {
   Dialog,
   DialogContent,
@@ -44,6 +52,7 @@ function ScrollDepthStage({
   return (
     <div ref={ref} style={{ perspective: "1200px" }} className={className}>
       <motion.div
+        className="h-full"
         style={{
           rotateX,
           scale,
@@ -74,8 +83,8 @@ function ParallaxCinemaPlate({
     offset: ["start end", "end start"],
   });
 
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1.09, 1.0]);
-  const imgY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.0]);
+  const imgY = useTransform(scrollYProgress, [0, 1], [-10, 10]);
 
   return (
     <div
@@ -84,7 +93,7 @@ function ParallaxCinemaPlate({
     >
       <motion.div
         style={reduced ? undefined : { scale: imgScale, y: imgY }}
-        className="absolute inset-0"
+        className="absolute inset-0 overflow-hidden"
       >
         <Image
           src={src}
@@ -102,6 +111,8 @@ function ParallaxCinemaPlate({
 export function WorksSection() {
   const { locale, t } = useTranslation();
   const [activeProject, setActiveProject] = useState<LabProject | null>(null);
+  const featuredStageRef = useRef<HTMLElement>(null);
+  const tungAnchorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleSelectFromCommand = (event: Event) => {
@@ -123,7 +134,7 @@ export function WorksSection() {
   return (
     <section
       id="works"
-      className="relative border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="relative overflow-x-clip border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="fold-container">
         <div className="mb-12 grid grid-cols-1 items-end gap-4 lg:mb-16 lg:grid-cols-12">
@@ -144,7 +155,10 @@ export function WorksSection() {
           {/* 01 - Featured Cinema Showcase: tiệm đêm. */}
           {featured ? (
             <ScrollDepthStage>
-              <article className="stage-panel overflow-hidden rounded-md">
+              <article
+                ref={featuredStageRef}
+                className="stage-panel relative overflow-hidden rounded-md"
+              >
                 <div className="grid grid-cols-1 lg:grid-cols-12">
                   <div className="widget-hide lg:col-span-7">
                     {featured.coverImage ? (
@@ -155,13 +169,25 @@ export function WorksSection() {
                     ) : null}
                   </div>
 
-                  <div className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:p-10">
-                    <div className="flex flex-col gap-5">
+                  <div className="relative flex flex-col justify-between gap-12 overflow-hidden p-5 sm:gap-8 sm:p-8 lg:col-span-5 lg:gap-5 lg:border-l lg:border-[var(--border-hairline)] lg:p-10">
+                    {/* Subtle rotated YouTube corner watermark */}
+                    <YouTubeWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-32 w-36 -rotate-12 opacity-[0.13] dark:opacity-[0.18] sm:h-36 sm:w-44" />
+
+                    <div className="relative z-10 flex flex-col gap-5">
                       <div className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
                         <span className="text-[var(--accent)]">
                           01 - {featured.category}
                         </span>
-                        <span>{featured.year}</span>
+                        <span className="flex items-center gap-2">
+                          <span
+                            className="inline-flex items-center text-[var(--text-muted)]"
+                            title="YouTube"
+                          >
+                            <YouTubeIcon className="h-3.5 w-3.5" />
+                          </span>
+                          <span aria-hidden="true">-</span>
+                          <span>{featured.year}</span>
+                        </span>
                       </div>
 
                       <div className="flex items-center gap-3.5">
@@ -190,8 +216,8 @@ export function WorksSection() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-4">
-                      <div className="flex flex-wrap items-center gap-3">
+                    <div className="relative z-10 flex items-end justify-between gap-3 pt-4 sm:gap-4 sm:pt-0">
+                      <div className="flex flex-wrap items-center gap-2.5 pb-1 sm:gap-3">
                         {featured.liveUrl ? (
                           <a
                             href={featured.liveUrl}
@@ -215,9 +241,21 @@ export function WorksSection() {
                           {t.works.inspectHint}
                         </button>
                       </div>
+
+                      <div
+                        ref={tungAnchorRef}
+                        aria-hidden="true"
+                        className="widget-hide -mb-3 -mr-1 h-[142px] w-[108px] shrink-0 sm:-mb-5 sm:h-[196px] sm:w-[130px] lg:-mb-6 lg:h-[222px] lg:w-[144px]"
+                      />
                     </div>
                   </div>
                 </div>
+
+                <TungPlayground
+                  stageRef={featuredStageRef}
+                  anchorRef={tungAnchorRef}
+                  locale={locale}
+                />
               </article>
             </ScrollDepthStage>
           ) : null}
@@ -233,19 +271,54 @@ export function WorksSection() {
 
               return (
                 <ScrollDepthStage key={project.id} className="h-full">
-                  <article className="stage-panel flex h-full flex-col justify-between gap-8 rounded-md p-6 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-8 lg:p-10">
-                    <div className="flex flex-col gap-6">
+                  <article className="stage-panel relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-md p-5 transition-colors duration-200 hover:border-[var(--border-strong)] sm:gap-8 sm:p-8 lg:p-10">
+                    {/* Subtle rotated corner platform watermark */}
+                    {project.id === "mos-desk" ? (
+                      <WindowsWatermark className="widget-hide absolute -right-5 -top-5 z-0 h-32 w-32 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-40 sm:w-40" />
+                    ) : (
+                      <CrossPlatformWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-32 w-36 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-40 sm:w-44" />
+                    )}
+
+                    <div className="relative z-10 flex flex-col gap-5 sm:gap-6">
                       <div className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
                         <span className="text-[var(--accent)]">
                           {indexLabel} - {project.category}
                         </span>
-                        <span>{project.year}</span>
+                        <span className="flex items-center gap-2">
+                          {project.id === "ontap-gplx" ? (
+                            <span
+                              className="inline-flex items-center gap-1.5 text-[var(--text-muted)]"
+                              title={
+                                locale === "vi"
+                                  ? "Đa nền tảng: Điện thoại, Máy tính bảng & Máy tính"
+                                  : "Cross-platform: Mobile, Tablet & Desktop"
+                              }
+                            >
+                              <Smartphone className="h-3.5 w-3.5" strokeWidth={1.5} />
+                              <Tablet className="h-3.5 w-3.5" strokeWidth={1.5} />
+                              <Monitor className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            </span>
+                          ) : (
+                            <span
+                              className="inline-flex items-center text-[var(--text-muted)]"
+                              title={
+                                locale === "vi"
+                                  ? "Ứng dụng máy tính Windows"
+                                  : "Windows Desktop App"
+                              }
+                            >
+                              <WindowsIcon className="h-3.5 w-3.5" />
+                            </span>
+                          )}
+                          <span aria-hidden="true">-</span>
+                          <span>{project.year}</span>
+                        </span>
                       </div>
 
-                      <div className="flex flex-wrap items-start justify-between gap-4">
-                        <div className="flex items-center gap-3.5 sm:gap-4">
+                      <div className="flex items-start justify-between gap-3 sm:gap-4">
+                        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                           {project.logoImage ? (
-                            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1.5">
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1.5 sm:h-14 sm:w-14">
                               <div className="relative h-full w-full">
                                 <Image
                                   src={project.logoImage}
@@ -257,44 +330,45 @@ export function WorksSection() {
                               </div>
                             </div>
                           ) : null}
-                          <h3 className="font-display text-3xl font-medium tracking-[-0.025em] text-[var(--text-primary)]">
+                          <h3 className="font-display truncate text-2xl font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
                             {project.title[locale]}
                           </h3>
                         </div>
 
-                        <div className="widget-hide text-right">
-                          <p className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)]">
+                        <div className="widget-hide shrink-0 text-right">
+                          <p className="font-display text-[clamp(1.75rem,6vw,3.5rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)]">
                             {bigMetric.num}
                           </p>
-                          <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
+                          <p className="mt-1 max-w-[120px] font-mono text-[10px] leading-snug text-[var(--text-muted)] sm:max-w-none sm:text-[11px]">
                             {bigMetric.label}
                           </p>
                         </div>
                       </div>
 
-                      <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                      <p className="text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
                         {project.tagline[locale]}
                       </p>
 
-                      <div className="widget-hide flex flex-col gap-2 border-y border-[var(--border-hairline)] py-3.5">
-                        <p className="font-mono text-xs tabular-nums text-[var(--text-primary)]">
+                      <div className="widget-hide flex flex-col gap-1.5 border-y border-[var(--border-hairline)] py-3 sm:gap-2 sm:py-3.5">
+                        <p className="font-mono text-[11px] leading-relaxed tabular-nums text-[var(--text-primary)] sm:text-xs">
                           {project.highlights[locale].join(" - ")}
                         </p>
-                        <p className="font-mono text-xs text-[var(--text-muted)]">
+                        <p className="font-mono text-[11px] leading-relaxed text-[var(--text-muted)] sm:text-xs">
                           {project.stack.join(" - ")}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="relative z-10 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+                      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                         {project.downloadUrl ? (
                           <a
                             href={project.downloadUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className={cn(
-                              buttonVariants({ variant: "default", size: "default" })
+                              buttonVariants({ variant: "default", size: "default" }),
+                              "w-full sm:w-auto"
                             )}
                           >
                             <Download className="h-4 w-4" strokeWidth={1.5} />
@@ -306,7 +380,8 @@ export function WorksSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={cn(
-                              buttonVariants({ variant: "default", size: "default" })
+                              buttonVariants({ variant: "default", size: "default" }),
+                              "w-full sm:w-auto"
                             )}
                           >
                             <span>{t.works.openLive}</span>
@@ -314,25 +389,39 @@ export function WorksSection() {
                           </a>
                         ) : null}
 
-                        {project.repoUrl ? (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <div className="grid grid-cols-2 gap-2.5 sm:contents">
+                          {project.repoUrl ? (
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={cn(
+                                buttonVariants({ variant: "outline", size: "default" }),
+                                "w-full sm:w-auto"
+                              )}
+                            >
+                              <GitHubIcon className="h-4 w-4" />
+                              <span>{t.works.sourceCode}</span>
+                            </a>
+                          ) : null}
+
+                          <button
+                            type="button"
+                            onClick={() => setActiveProject(project)}
                             className={cn(
-                              buttonVariants({ variant: "outline", size: "default" })
+                              buttonVariants({ variant: "outline", size: "default" }),
+                              "w-full sm:hidden"
                             )}
                           >
-                            <GitHubIcon className="h-4 w-4" />
-                            <span>{t.works.sourceCode}</span>
-                          </a>
-                        ) : null}
+                            {t.works.inspectHint}
+                          </button>
+                        </div>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setActiveProject(project)}
-                        className="cursor-pointer font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)]"
+                        className="hidden cursor-pointer font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)] sm:inline-block"
                       >
                         {t.works.inspectHint}
                       </button>

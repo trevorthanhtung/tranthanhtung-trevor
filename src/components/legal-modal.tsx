@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ArrowUp } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { cn } from "@/lib/utils";
@@ -26,15 +27,20 @@ export function LegalFooter() {
 
   const tabs: LegalTab[] = ["terms", "privacy", "cookie"];
 
+  const scrollToTop = () => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  };
+
   return (
-    <footer className="relative z-10 mt-auto border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8">
-      <div className="fold-container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <footer className="relative z-10 mt-auto border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] pt-6 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))] sm:py-8">
+      <div className="fold-container flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-left">
         <div className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
           {portfolioConfig.profile.brandWordmark} - 2026 -{" "}
           {portfolioConfig.profile.location[locale]}
         </div>
 
-        <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+        <p className="max-w-xs text-xs leading-relaxed text-[var(--text-muted)] sm:max-w-none">
           {t.footer.consentPrefix}{" "}
           <button
             type="button"
@@ -61,6 +67,15 @@ export function LegalFooter() {
           </button>
           {t.footer.consentSuffix}
         </p>
+
+        <button
+          type="button"
+          onClick={scrollToTop}
+          className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-hairline)] px-3.5 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+        >
+          <span>{t.footer.backToTop}</span>
+          <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
+        </button>
       </div>
 
       <Dialog open={open} onOpenChange={setOpen}>

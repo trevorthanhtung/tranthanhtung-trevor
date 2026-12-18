@@ -36,7 +36,7 @@ export const vi = {
     gplxStat: "600",
     gplxStatLabel: "câu lý thuyết & 120 mô phỏng",
     mosStat: "959",
-    mosStatLabel: "tác vụ chuẩn phòng thi IIG",
+    mosStatLabel: "tác vụ thực hành MOS",
   },
   identity: {
     index: "02",
@@ -97,6 +97,7 @@ export const vi = {
     consentAnd: "và",
     cookie: "Cookie",
     consentSuffix: ".",
+    backToTop: "Lên đầu trang",
   },
   legal: {
     dialogTitle: "Thông tin pháp lý",

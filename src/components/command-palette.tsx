@@ -252,7 +252,7 @@ export function CommandPalette() {
             }}
             onKeyDown={handleKeyDown}
             placeholder={t.command.placeholder}
-            className="w-full bg-transparent pr-8 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+            className="min-w-0 w-full bg-transparent pr-10 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
           />
         </div>
 

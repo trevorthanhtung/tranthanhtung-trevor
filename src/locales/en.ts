@@ -38,7 +38,7 @@ export const en: Dictionary = {
     gplxStat: "600",
     gplxStatLabel: "theory questions & 120 simulations",
     mosStat: "959",
-    mosStatLabel: "IIG-format practice tasks",
+    mosStatLabel: "MOS practice tasks",
   },
   identity: {
     index: "02",
@@ -99,6 +99,7 @@ export const en: Dictionary = {
     consentAnd: "and",
     cookie: "Cookie Policy",
     consentSuffix: ".",
+    backToTop: "Back to top",
   },
   legal: {
     dialogTitle: "Legal notice",

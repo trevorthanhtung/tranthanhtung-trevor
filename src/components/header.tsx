@@ -77,7 +77,7 @@ export function Header() {
             type="button"
             onClick={toggleLocale}
             aria-label={t.nav.switchLangLabel}
-            className="inline-flex h-9 cursor-pointer items-center px-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
+            className="inline-flex h-9 min-w-9 cursor-pointer items-center justify-center px-2 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {locale === "vi" ? "EN" : "VI"}
           </button>

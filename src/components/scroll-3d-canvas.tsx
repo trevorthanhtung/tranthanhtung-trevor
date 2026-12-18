@@ -61,8 +61,10 @@ export function Scroll3DCanvas() {
       alpha: true,
       powerPreference: "high-performance",
     });
+    const initW = mount.clientWidth || document.documentElement.clientWidth || window.innerWidth;
+    const initH = mount.clientHeight || window.innerHeight;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setSize(initW, initH, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.22;
 
@@ -75,7 +77,7 @@ export function Scroll3DCanvas() {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       38,
-      window.innerWidth / Math.max(1, window.innerHeight),
+      initW / Math.max(1, initH),
       0.1,
       100
     );
@@ -92,10 +94,10 @@ export function Scroll3DCanvas() {
     keyLight.position.set(5, 6, 5);
     scene.add(keyLight);
 
-    // Subtle warm amber rim inspired by tiệm đêm.
-    const warmRimLight = new THREE.DirectionalLight(0xe0a64b, 1.55);
-    warmRimLight.position.set(-6, -3, 2);
-    scene.add(warmRimLight);
+    // Subtle jade teal rim light matching the portfolio accent
+    const jadeRimLight = new THREE.DirectionalLight(0x2dd4bf, 1.45);
+    jadeRimLight.position.set(-6, -3, 2);
+    scene.add(jadeRimLight);
 
     const coolBackLight = new THREE.DirectionalLight(0x94a3b8, 1.1);
     coolBackLight.position.set(0, 5, -6);
@@ -250,7 +252,7 @@ export function Scroll3DCanvas() {
     const latticeOuter = new THREE.Mesh(latticeOuterGeo, latticeOuterMat);
     core.add(latticeOuter);
 
-    // Precision Orbital Rings + Golden Amber Meridian Ring
+    // Precision Orbital Rings + Jade Teal Meridian Ring
     const ringGeo1 = new THREE.TorusGeometry(2.35, 0.008, 8, 160);
     const ringMat1 = new THREE.MeshBasicMaterial({
       color: 0x64748b,
@@ -262,7 +264,7 @@ export function Scroll3DCanvas() {
 
     const ringGeo2 = new THREE.TorusGeometry(2.72, 0.006, 8, 160);
     const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0xe0a64b,
+      color: 0x2dd4bf,
       transparent: true,
       opacity: 0.32,
     });
@@ -313,11 +315,11 @@ export function Scroll3DCanvas() {
     updateScroll();
 
     const handleResize = () => {
-      vw = window.innerWidth;
-      vh = Math.max(1, window.innerHeight);
+      vw = mount.clientWidth || document.documentElement.clientWidth || window.innerWidth;
+      vh = Math.max(1, mount.clientHeight || window.innerHeight);
       camera.aspect = vw / vh;
       camera.updateProjectionMatrix();
-      renderer.setSize(vw, vh);
+      renderer.setSize(vw, vh, false);
       updateScroll();
     };
 
@@ -348,9 +350,9 @@ export function Scroll3DCanvas() {
       chromeMat.envMapIntensity = isDark ? 1.25 : 1.05;
       latticeOuterMat.color.setHex(isDark ? 0xe2e8f0 : 0x18181b);
       ringMat1.color.setHex(isDark ? 0x64748b : 0x71717a);
-      ringMat2.color.setHex(isDark ? 0xe0a64b : 0xb87314);
+      ringMat2.color.setHex(isDark ? 0x2dd4bf : 0x0d8a7e);
       ptsMat.color.setHex(isDark ? 0x94a3b8 : 0x52525b);
-      warmRimLight.intensity = isDark ? 1.55 : 0.9;
+      jadeRimLight.intensity = isDark ? 1.45 : 0.85;
     };
 
     const startTime = performance.now();
@@ -368,21 +370,23 @@ export function Scroll3DCanvas() {
       // Chapter 3 (Connect 1.0): Centers calmly behind finale
       const keyframes = desktop
         ? [
-            { t: 0.0, x: 1.98, y: 0.08, z: -0.25, scale: 0.78, ry: 0.0, rx: 0.15, lattice: 0.13 },
-            { t: 0.36, x: -2.45, y: -0.22, z: -2.25, scale: 0.74, ry: Math.PI * 0.85, rx: 0.45, lattice: 0.19 },
-            { t: 0.68, x: 2.45, y: 0.18, z: -2.15, scale: 0.72, ry: Math.PI * 1.65, rx: -0.25, lattice: 0.17 },
-            { t: 1.0, x: 0.0, y: -0.18, z: -2.7, scale: 0.76, ry: Math.PI * 2.2, rx: 0.1, lattice: 0.14 },
+            { t: 0.0, x: 1.98, y: 0.08, z: -0.25, scale: 0.78, ry: 0.0, rx: 0.15, lattice: 0.13, canvasOpacity: 1.0 },
+            { t: 0.36, x: -2.45, y: -0.22, z: -2.25, scale: 0.74, ry: Math.PI * 0.85, rx: 0.45, lattice: 0.19, canvasOpacity: 0.92 },
+            { t: 0.68, x: 2.45, y: 0.18, z: -2.15, scale: 0.72, ry: Math.PI * 1.65, rx: -0.25, lattice: 0.17, canvasOpacity: 0.9 },
+            { t: 1.0, x: 0.0, y: -0.18, z: -2.7, scale: 0.76, ry: Math.PI * 2.2, rx: 0.1, lattice: 0.14, canvasOpacity: 0.88 },
           ]
         : tablet
           ? [
-              { t: 0.0, x: 1.1, y: 0.0, z: -0.2, scale: 0.72, ry: 0.0, rx: 0.15, lattice: 0.14 },
-              { t: 0.5, x: -1.2, y: -0.1, z: -1.5, scale: 0.66, ry: Math.PI, rx: 0.35, lattice: 0.22 },
-              { t: 1.0, x: 0.0, y: -0.1, z: -1.8, scale: 0.7, ry: Math.PI * 2.0, rx: 0.1, lattice: 0.16 },
+              { t: 0.0, x: 1.05, y: 0.0, z: -0.8, scale: 0.56, ry: 0.0, rx: 0.15, lattice: 0.11, canvasOpacity: 1.0 },
+              { t: 0.45, x: -1.1, y: -0.1, z: -2.6, scale: 0.46, ry: Math.PI, rx: 0.3, lattice: 0.12, canvasOpacity: 0.5 },
+              { t: 1.0, x: 0.0, y: -0.1, z: -2.8, scale: 0.48, ry: Math.PI * 2.0, rx: 0.1, lattice: 0.1, canvasOpacity: 0.45 },
             ]
           : [
-              { t: 0.0, x: 0.0, y: -0.78, z: -0.6, scale: 0.56, ry: 0.0, rx: 0.15, lattice: 0.13 },
-              { t: 0.5, x: 0.35, y: 0.0, z: -2.0, scale: 0.5, ry: Math.PI, rx: 0.3, lattice: 0.18 },
-              { t: 1.0, x: 0.0, y: -0.1, z: -2.2, scale: 0.52, ry: Math.PI * 2.0, rx: 0.1, lattice: 0.14 },
+              // Mobile portrait: framed cleanly inside the Hero breathing window (never overlaps CTAs, Scroll bar, or 01 - Works)
+              { t: 0.0, x: 0.0, y: -0.96, z: -1.65, scale: 0.33, ry: 0.0, rx: 0.15, lattice: 0.09, canvasOpacity: 1.0 },
+              { t: 0.22, x: 0.18, y: -0.35, z: -3.9, scale: 0.28, ry: Math.PI * 0.65, rx: 0.28, lattice: 0.07, canvasOpacity: 0.28 },
+              { t: 0.65, x: -0.18, y: 0.1, z: -4.1, scale: 0.27, ry: Math.PI * 1.45, rx: -0.12, lattice: 0.06, canvasOpacity: 0.24 },
+              { t: 1.0, x: 0.0, y: -0.1, z: -4.2, scale: 0.28, ry: Math.PI * 2.0, rx: 0.1, lattice: 0.06, canvasOpacity: 0.26 },
             ];
 
       let a = keyframes[0];
@@ -408,6 +412,7 @@ export function Scroll3DCanvas() {
         ry: lerp(a.ry, b.ry),
         rx: lerp(a.rx, b.rx),
         lattice: lerp(a.lattice, b.lattice),
+        canvasOpacity: lerp(a.canvasOpacity, b.canvasOpacity),
       };
     };
 
@@ -435,6 +440,7 @@ export function Scroll3DCanvas() {
       rig.scale.setScalar(nextScale);
       rig.rotation.y = pose.ry;
       rig.rotation.x = pose.rx;
+      mount.style.opacity = pose.canvasOpacity.toFixed(3);
 
       // Expand outer geodesic lattice as you scroll deeper
       const latticeScale = 1.02 + Math.sin(smoothScroll * Math.PI) * 0.22;
@@ -475,6 +481,14 @@ export function Scroll3DCanvas() {
         );
       }
     };
+
+    // Snap initial pose on frame 0 so mobile never flashes oversized before lerping
+    const initialPose = sampleRigPose(scrollProgress);
+    rig.position.set(initialPose.x, initialPose.y, initialPose.z);
+    rig.scale.setScalar(initialPose.scale);
+    rig.rotation.y = initialPose.ry;
+    rig.rotation.x = initialPose.rx;
+    mount.style.opacity = initialPose.canvasOpacity.toFixed(3);
 
     animate();
 

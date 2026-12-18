@@ -70,14 +70,14 @@ export function Hero() {
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       style={{ touchAction: "pan-y" }}
-      className="widget-compact relative flex min-h-[calc(100dvh-3.5rem)] cursor-grab flex-col justify-between border-b border-[var(--border-hairline)] pt-10 pb-8 active:cursor-grabbing sm:pt-14 sm:pb-10"
+      className="widget-compact relative flex min-h-[calc(100dvh-3.5rem)] cursor-grab flex-col justify-between overflow-x-clip border-b border-[var(--border-hairline)] pt-6 pb-5 active:cursor-grabbing sm:pt-14 sm:pb-10"
     >
       <div className="fold-container my-auto">
         <motion.div
           style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
-          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
+          className="grid grid-cols-1 items-center gap-6 sm:gap-10 lg:grid-cols-12"
         >
-          <div className="flex flex-col gap-7 lg:col-span-8">
+          <div className="flex flex-col gap-5 sm:gap-7 lg:col-span-8">
             {/* Top metadata line */}
             <motion.div
               initial={reduced ? undefined : { opacity: 0, y: 12 }}
@@ -95,8 +95,8 @@ export function Hero() {
             </motion.div>
 
             {/* Sculptural Kinetic Split Display Name */}
-            <h1 className="font-display flex flex-col text-[clamp(3rem,8.4vw,8.25rem)] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--text-primary)]">
-              <span className="overflow-y-clip pt-[0.14em] -mt-[0.14em] pb-[0.06em]">
+            <h1 className="font-display flex flex-col text-[clamp(2.65rem,8.4vw,8.25rem)] font-medium leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)]">
+              <span className="overflow-clip pt-[0.14em] -mt-[0.14em] pb-[0.06em]">
                 <motion.span
                   style={reduced ? undefined : { x: line1X }}
                   initial={reduced ? undefined : { y: "100%", opacity: 0 }}
@@ -107,7 +107,7 @@ export function Hero() {
                   {t.hero.line1}
                 </motion.span>
               </span>
-              <span className="overflow-y-clip pt-[0.14em] -mt-[0.14em] pb-[0.06em]">
+              <span className="overflow-clip pt-[0.14em] -mt-[0.14em] pb-[0.06em]">
                 <motion.span
                   style={reduced ? undefined : { x: line2X }}
                   initial={reduced ? undefined : { y: "100%", opacity: 0 }}
@@ -133,18 +133,18 @@ export function Hero() {
                 delay: 0.16,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="flex flex-col gap-6 sm:pl-2"
+              className="flex flex-col gap-5 sm:gap-6 sm:pl-2"
             >
-              <p className="max-w-xl text-base leading-[1.7] text-[var(--text-secondary)] sm:text-lg">
+              <p className="max-w-xl text-[15px] leading-[1.68] text-[var(--text-secondary)] sm:text-lg">
                 {portfolioConfig.profile.bio[locale]}
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                 <a
                   href="#works"
                   className={cn(
                     buttonVariants({ variant: "default", size: "default" }),
-                    "h-11 px-5"
+                    "h-10 px-4 sm:h-11 sm:px-5"
                   )}
                 >
                   <span>{t.hero.viewWorks}</span>
@@ -154,7 +154,7 @@ export function Hero() {
                   href="#connect"
                   className={cn(
                     buttonVariants({ variant: "outline", size: "default" }),
-                    "widget-hide stage-panel h-11 px-5"
+                    "widget-hide stage-panel h-10 px-4 sm:h-11 sm:px-5"
                   )}
                 >
                   <span>{t.hero.connectAction}</span>
@@ -164,31 +164,34 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Open 3D Stage Breathing Column on Desktop */}
+          {/* Open 3D Stage Breathing Column */}
           <div
             aria-hidden="true"
-            className="widget-hide min-h-[210px] sm:min-h-[260px] lg:col-span-4 lg:min-h-[420px]"
+            className="widget-hide min-h-[188px] sm:min-h-[210px] lg:col-span-4 lg:min-h-[420px]"
           />
         </motion.div>
       </div>
 
       {/* Bottom Interactive 3D Console */}
-      <div className="fold-container widget-hide mt-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-4">
-          <span className="font-mono text-xs text-[var(--text-muted)]">
-            {t.hero.dragHint} -{" "}
-            <span ref={telemetryRef} className="tabular-nums text-[var(--text-secondary)]">
-              X   0 - Y   0 - 00%
+      <div className="fold-container widget-hide mt-5 sm:mt-8">
+        <div className="flex items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-3.5 sm:pt-4">
+          <span className="truncate font-mono text-[11px] text-[var(--text-muted)] sm:text-xs">
+            {t.hero.dragHint}
+            <span className="hidden sm:inline">
+              {" - "}
+              <span ref={telemetryRef} className="tabular-nums text-[var(--text-secondary)]">
+                X   0 - Y   0 - 00%
+              </span>
             </span>
           </span>
 
-          <div className="flex items-center gap-6">
+          <div className="flex shrink-0 items-center gap-6">
             <span className="hidden font-mono text-xs text-[var(--text-muted)] lg:inline">
               {t.hero.statusShort}
             </span>
             <a
               href="#works"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
+              className="inline-flex shrink-0 items-center gap-1.5 font-mono text-[11px] text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] sm:text-xs"
             >
               <span>{t.hero.scrollHint}</span>
               <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />

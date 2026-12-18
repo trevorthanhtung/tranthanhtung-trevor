@@ -1,18 +1,20 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { portfolioConfig } from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { useVnClock } from "@/lib/vn-clock";
 import { Reveal } from "@/components/motion-reveal";
+import { TungIdPhotoCanvas } from "@/components/tung-id-photo";
 
 export function IdentitySection() {
   const { locale, t } = useTranslation();
   const vnTime = useVnClock();
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
+  const [showIdPhoto, setShowIdPhoto] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -28,7 +30,7 @@ export function IdentitySection() {
     <section
       id="about"
       ref={sectionRef}
-      className="widget-hide relative border-b border-[var(--border-hairline)] py-20 sm:py-28"
+      className="widget-hide relative overflow-x-clip border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="fold-container">
         <div className="hinge-grid grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
@@ -99,34 +101,91 @@ export function IdentitySection() {
             </Reveal>
           </div>
 
-          {/* Right: Scroll-Parallax Portrait Plate */}
+          {/* Right: Scroll-Parallax Portrait Plate (Click to flip to Tiệm Đêm 3x4 ID photo) */}
           <div className="lg:col-span-5">
             <motion.figure
               style={reduced ? undefined : { y: portraitY }}
               className="stage-panel mx-auto max-w-sm overflow-hidden rounded-md p-3 lg:ml-auto lg:mr-0 lg:max-w-md"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm bg-[#eceae4]">
+              <button
+                type="button"
+                onClick={() => setShowIdPhoto((prev) => !prev)}
+                aria-pressed={showIdPhoto}
+                aria-label={
+                  locale === "vi"
+                    ? showIdPhoto
+                      ? "Đang xem ảnh thẻ 3x4 Tiệm Đêm - nhấn để quay lại ảnh chân dung"
+                      : "Nhấn vào ảnh để xem ảnh thẻ 3x4 nhân vật Tiệm Đêm"
+                    : showIdPhoto
+                      ? "Showing Tiệm Đêm 3x4 ID photo - click to switch back to portrait"
+                      : "Click portrait to flip to Tiệm Đêm 3x4 ID photo"
+                }
+                title={
+                  locale === "vi"
+                    ? showIdPhoto
+                      ? "Nhấn để quay lại ảnh thật"
+                      : "Nhấn để lật sang ảnh thẻ 3x4 Tiệm Đêm"
+                    : showIdPhoto
+                      ? "Click to return to portrait"
+                      : "Click to flip to Tiệm Đêm 3x4 ID photo"
+                }
+                style={{ perspective: "1200px" }}
+                className="group relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-sm bg-[#eceae4] p-0 text-left focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+              >
                 <motion.div
-                  style={reduced ? undefined : { scale: portraitScale }}
+                  initial={false}
+                  animate={{ rotateY: showIdPhoto ? 180 : 0 }}
+                  transition={
+                    reduced
+                      ? { duration: 0.15 }
+                      : { type: "spring", stiffness: 210, damping: 24 }
+                  }
+                  style={{ transformStyle: "preserve-3d" }}
                   className="relative h-full w-full"
                 >
-                  <Image
-                    src={portfolioConfig.profile.portraitPath}
-                    alt={portfolioConfig.profile.name}
-                    fill
-                    sizes="(max-width: 1024px) 384px, 448px"
-                    className="object-cover object-top dark:brightness-[0.93]"
-                  />
+                  {/* Front: Real Studio Portrait */}
+                  <div
+                    style={{ backfaceVisibility: "hidden" }}
+                    className="absolute inset-0 overflow-hidden"
+                  >
+                    <motion.div
+                      style={reduced ? undefined : { scale: portraitScale }}
+                      className="relative h-full w-full"
+                    >
+                      <Image
+                        src={portfolioConfig.profile.portraitPath}
+                        alt={portfolioConfig.profile.name}
+                        fill
+                        sizes="(max-width: 1024px) 384px, 448px"
+                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015] dark:brightness-[0.93]"
+                      />
+                    </motion.div>
+                  </div>
+
+                  {/* Back: Tiệm Đêm 3x4 White-Backdrop ID Photo matching portrait 1:1 */}
+                  <div
+                    style={{
+                      backfaceVisibility: "hidden",
+                      transform: "rotateY(180deg)",
+                    }}
+                    className="absolute inset-0 overflow-hidden bg-white dark:brightness-[0.95]"
+                  >
+                    <TungIdPhotoCanvas active={showIdPhoto} />
+                  </div>
                 </motion.div>
-              </div>
+              </button>
               <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
                 <span className="text-[var(--text-primary)]">
-                  {portfolioConfig.profile.name}
+                  {showIdPhoto
+                    ? `${portfolioConfig.profile.name} - 3x4`
+                    : portfolioConfig.profile.name}
                 </span>
                 <span>
-                  {vnTime !== "--:--:--"
-                    ? `${t.identity.localTimeLabel} ${vnTime} - ${t.identity.captionRole}`
-                    : t.identity.captionRole}
+                  {showIdPhoto
+                    ? "tiệm đêm."
+                    : vnTime !== "--:--:--"
+                      ? `${t.identity.localTimeLabel} ${vnTime} - ${t.identity.captionRole}`
+                      : t.identity.captionRole}
                 </span>
               </figcaption>
             </motion.figure>
