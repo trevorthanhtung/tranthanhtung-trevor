@@ -1,13 +1,11 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { Moon, Search, Sun } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { useTheme } from "@/components/providers/theme-provider";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { useCommandPalette } from "@/components/providers/command-provider";
-import { Button } from "@/components/ui/button";
 
 export function Header() {
   const { theme, toggleTheme } = useTheme();
@@ -15,93 +13,87 @@ export function Header() {
   const { setOpen } = useCommandPalette();
 
   return (
-    <header className="sticky top-0 z-40 h-14 border-b border-zinc-200/80 bg-[#f6f7f9] dark:border-slate-800/70 dark:bg-[#06080e]">
+    <header className="sticky top-0 z-40 h-14 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/95 backdrop-blur-sm">
       <div className="fold-container flex h-full items-center justify-between gap-4">
         <a
           href="#hero"
-          className="flex items-center gap-2.5 font-display text-sm font-semibold tracking-tight text-zinc-900 dark:text-slate-100"
+          className="font-display text-sm font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
         >
-          <span className="relative h-6 w-6 overflow-hidden rounded-sm border border-zinc-200 bg-[#0b0e17] dark:border-slate-800">
-            <Image
-              src={portfolioConfig.profile.logoPath}
-              alt={portfolioConfig.profile.brandMark}
-              fill
-              sizes="24px"
-              className="object-cover"
-            />
-          </span>
-          <span>{portfolioConfig.profile.brandWordmark}</span>
+          {portfolioConfig.profile.brandWordmark}
         </a>
 
         <nav
           aria-label="Primary"
-          className="widget-hide hidden items-center gap-7 text-xs font-medium text-zinc-600 dark:text-slate-400 sm:flex"
+          className="widget-hide hidden items-center gap-7 text-sm text-[var(--text-secondary)] sm:flex"
         >
           <a
             href="#works"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-slate-100"
+            className="transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {t.nav.works}
           </a>
           <a
             href="#about"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-slate-100"
+            className="transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {t.nav.about}
           </a>
           <a
             href="#connect"
-            className="transition-colors hover:text-zinc-900 dark:hover:text-slate-100"
+            className="transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {t.nav.connect}
           </a>
         </nav>
 
-        <div className="flex items-center gap-1.5">
-          <Button
+        <div className="flex items-center gap-1 sm:gap-3">
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
             onClick={() => setOpen(true)}
             aria-label={t.command.triggerLabel}
-            className="widget-hide sm:hidden"
+            className="widget-hide inline-flex h-9 w-9 cursor-pointer items-center justify-center text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)] sm:hidden"
           >
-            <Search className="h-4 w-4" />
-          </Button>
-          <Button
+            <Search className="h-4 w-4" strokeWidth={1.5} />
+          </button>
+
+          <button
             type="button"
-            variant="outline"
-            size="sm"
             onClick={() => setOpen(true)}
             aria-label={t.command.triggerLabel}
-            className="widget-hide hidden h-8 gap-2 px-2.5 text-xs text-zinc-500 dark:border-slate-800 dark:text-slate-400 sm:inline-flex"
+            className="widget-hide hidden cursor-pointer items-center gap-1.5 py-1 text-xs text-[var(--text-muted)] transition-colors duration-150 hover:text-[var(--text-primary)] sm:inline-flex"
           >
-            <Search className="h-3.5 w-3.5" />
-            <span className="font-mono text-[11px]">{t.command.shortcutHint}</span>
-          </Button>
-          <Button
+            <span>{t.command.triggerLabel}</span>
+            <span className="font-mono text-[11px] opacity-75">
+              ({t.command.shortcutHint})
+            </span>
+          </button>
+
+          <span
+            aria-hidden="true"
+            className="widget-hide hidden h-3.5 w-px bg-[var(--border-hairline)] sm:inline-block"
+          />
+
+          <button
             type="button"
-            variant="ghost"
-            size="sm"
             onClick={toggleLocale}
             aria-label={t.nav.switchLangLabel}
-            className="h-8 px-2.5 font-mono text-xs uppercase tracking-wider"
+            className="inline-flex h-9 cursor-pointer items-center px-1.5 font-mono text-xs text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {locale === "vi" ? "EN" : "VI"}
-          </Button>
-          <Button
+          </button>
+
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
             onClick={toggleTheme}
             aria-label={t.nav.toggleTheme}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center text-[var(--text-secondary)] transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {theme === "dark" ? (
-              <Sun className="h-4 w-4" />
+              <Sun className="h-4 w-4" strokeWidth={1.5} />
             ) : (
-              <Moon className="h-4 w-4" />
+              <Moon className="h-4 w-4" strokeWidth={1.5} />
             )}
-          </Button>
+          </button>
         </div>
       </div>
     </header>

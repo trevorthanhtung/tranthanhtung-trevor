@@ -10,7 +10,7 @@ interface RevealProps {
   className?: string;
 }
 
-export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 10, className }: RevealProps) {
   const reduced = useReducedMotion();
 
   if (reduced) {
@@ -21,11 +21,11 @@ export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) 
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{
-        duration: 0.65,
+        duration: 0.42,
         delay,
-        ease: [0.16, 1, 0.3, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
       className={className}
     >

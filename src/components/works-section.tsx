@@ -1,16 +1,13 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Download } from "lucide-react";
 import { portfolioConfig, type LabProject } from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { TiltCard } from "@/components/tilt-card";
-import { Reveal } from "@/components/motion-reveal";
-import { Magnetic } from "@/components/magnetic";
+import { buttonVariants } from "@/components/ui/button";
 import { GitHubIcon } from "@/components/brand-icons";
 import {
   Dialog,
@@ -19,6 +16,88 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
+function ScrollDepthStage({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "center center"],
+  });
+
+  const rotateX = useTransform(scrollYProgress, [0, 1], [6, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.955, 1]);
+  const y = useTransform(scrollYProgress, [0, 1], [44, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [0.35, 1]);
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div ref={ref} style={{ perspective: "1200px" }} className={className}>
+      <motion.div
+        style={{
+          rotateX,
+          scale,
+          y,
+          opacity,
+          transformOrigin: "center top",
+          willChange: "transform, opacity",
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+function ParallaxCinemaPlate({
+  src,
+  alt,
+}: {
+  src: string;
+  alt: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1.09, 1.0]);
+  const imgY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+
+  return (
+    <div
+      ref={ref}
+      className="relative aspect-[16/9] w-full overflow-hidden bg-[#07090e] lg:aspect-auto lg:h-full lg:min-h-[440px]"
+    >
+      <motion.div
+        style={reduced ? undefined : { scale: imgScale, y: imgY }}
+        className="absolute inset-0"
+      >
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority
+          unoptimized
+          className="object-cover object-center"
+        />
+      </motion.div>
+    </div>
+  );
+}
 
 export function WorksSection() {
   const { locale, t } = useTranslation();
@@ -38,236 +117,263 @@ export function WorksSection() {
       window.removeEventListener("tt:select-project", handleSelectFromCommand);
   }, []);
 
+  const featured = portfolioConfig.projects[0];
+  const secondary = portfolioConfig.projects.slice(1);
+
   return (
     <section
       id="works"
-      className="border-b border-zinc-200/80 py-16 dark:border-slate-800/70 sm:py-24"
+      className="relative border-b border-[var(--border-hairline)] py-20 sm:py-28"
     >
       <div className="fold-container">
-        <Reveal>
-          <div className="mb-10">
-            <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-slate-400">
-              {t.works.eyebrow}
+        <div className="mb-12 grid grid-cols-1 items-end gap-4 lg:mb-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <p className="font-mono text-xs tabular-nums text-[var(--accent)]">
+              {t.works.index} - {t.nav.works}
             </p>
-            <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-slate-100 sm:text-4xl">
+            <h2 className="font-display mt-3 text-[clamp(2.25rem,5vw,4.25rem)] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--text-primary)]">
               {t.works.title}
             </h2>
-            <p className="widget-hide mt-2 max-w-prose text-sm text-zinc-600 dark:text-slate-400">
-              {t.works.subtitle}
-            </p>
           </div>
-        </Reveal>
+          <p className="widget-hide max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:col-span-5 lg:justify-self-end lg:text-right">
+            {t.works.subtitle}
+          </p>
+        </div>
 
-        <div className="hinge-grid grid grid-cols-1 gap-6 md:grid-cols-2">
-          {portfolioConfig.projects.map((project, idx) => {
-            const indexLabel = String(idx + 1).padStart(2, "0");
-            const isBanner = Boolean(project.coverImage);
+        <div className="flex flex-col gap-8">
+          {/* 01 - Featured Cinema Showcase: tiệm đêm. */}
+          {featured ? (
+            <ScrollDepthStage>
+              <article className="stage-panel overflow-hidden rounded-md">
+                <div className="grid grid-cols-1 lg:grid-cols-12">
+                  <div className="widget-hide lg:col-span-7">
+                    {featured.coverImage ? (
+                      <ParallaxCinemaPlate
+                        src={featured.coverImage}
+                        alt={featured.title[locale]}
+                      />
+                    ) : null}
+                  </div>
 
-            return (
-              <Reveal
-                key={project.id}
-                delay={Math.min(idx * 0.08, 0.24)}
-                y={22}
-                className={cn("h-full", project.featured && "md:col-span-2")}
-              >
-                <TiltCard
-                  maxTilt={4}
-                  onClick={() => setActiveProject(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      setActiveProject(project);
-                    }
-                  }}
-                  className="group flex h-full cursor-pointer flex-col justify-between rounded-md border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0c1018] dark:hover:border-slate-600 sm:p-6"
-                >
-                  <div className="flex flex-col gap-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:text-slate-500">
-                        {indexLabel} - {project.category}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-400 dark:text-slate-500">
-                        {project.year}
-                      </span>
-                    </div>
+                  <div className="flex flex-col justify-between gap-8 p-6 sm:p-8 lg:col-span-5 lg:border-l lg:border-[var(--border-hairline)] lg:p-10">
+                    <div className="flex flex-col gap-5">
+                      <div className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                        <span className="text-[var(--accent)]">
+                          01 - {featured.category}
+                        </span>
+                        <span>{featured.year}</span>
+                      </div>
 
-                    {isBanner && project.coverImage ? (
-                      <>
-                        <div className="widget-hide relative h-48 w-full overflow-hidden rounded-sm border border-zinc-200 bg-[#06080e] dark:border-slate-800/80 sm:h-64">
-                          <Image
-                            src={project.coverImage}
-                            alt={project.title[locale]}
-                            fill
-                            unoptimized
-                            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                          />
-                        </div>
-
-                        <div>
-                          <h3 className="font-display text-xl font-semibold tracking-tight text-zinc-900 dark:text-slate-100 sm:text-2xl">
-                            {project.title[locale]}
-                          </h3>
-                          <p className="widget-hide mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-slate-400">
-                            {project.tagline[locale]}
-                          </p>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="flex items-start gap-4 pt-1">
-                        {project.logoImage ? (
-                          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-white p-1.5 transition-transform duration-300 group-hover:scale-105 dark:border-slate-700/80 sm:h-16 sm:w-16">
-                            <div className="relative h-full w-full">
-                              <Image
-                                src={project.logoImage}
-                                alt={project.title[locale]}
-                                fill
-                                unoptimized
-                                className="object-contain"
-                              />
-                            </div>
+                      <div className="flex items-center gap-3.5">
+                        {featured.logoImage ? (
+                          <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-[#07090e]">
+                            <Image
+                              src={featured.logoImage}
+                              alt={featured.title[locale]}
+                              fill
+                              unoptimized
+                              className="object-cover"
+                            />
                           </div>
                         ) : null}
+                        <h3 className="font-display text-3xl font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-4xl">
+                          {featured.title[locale]}
+                        </h3>
+                      </div>
 
-                        <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-xl font-semibold tracking-tight text-zinc-900 dark:text-slate-100">
+                      <p className="text-base leading-relaxed text-[var(--text-primary)]">
+                        {featured.tagline[locale]}
+                      </p>
+
+                      <p className="widget-hide text-sm leading-[1.7] text-[var(--text-secondary)]">
+                        {featured.solution[locale]}
+                      </p>
+
+                      <p className="widget-hide border-y border-[var(--border-hairline)] py-3 font-mono text-xs text-[var(--text-secondary)]">
+                        {featured.highlights[locale].join(" - ")}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex flex-wrap items-center gap-3">
+                        {featured.liveUrl ? (
+                          <a
+                            href={featured.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(
+                              buttonVariants({ variant: "default", size: "default" })
+                            )}
+                          >
+                            <span>{t.works.openYoutube}</span>
+                            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                          </a>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => setActiveProject(featured)}
+                          className={cn(
+                            buttonVariants({ variant: "outline", size: "default" })
+                          )}
+                        >
+                          {t.works.inspectHint}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </ScrollDepthStage>
+          ) : null}
+
+          {/* 02 & 03 - Secondary Works */}
+          <div className="hinge-grid grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {secondary.map((project, idx) => {
+              const indexLabel = String(idx + 2).padStart(2, "0");
+              const bigMetric =
+                project.id === "ontap-gplx"
+                  ? { num: t.works.gplxStat, label: t.works.gplxStatLabel }
+                  : { num: t.works.mosStat, label: t.works.mosStatLabel };
+
+              return (
+                <ScrollDepthStage key={project.id} className="h-full">
+                  <article className="stage-panel flex h-full flex-col justify-between gap-8 rounded-md p-6 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-8 lg:p-10">
+                    <div className="flex flex-col gap-6">
+                      <div className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
+                        <span className="text-[var(--accent)]">
+                          {indexLabel} - {project.category}
+                        </span>
+                        <span>{project.year}</span>
+                      </div>
+
+                      <div className="flex flex-wrap items-start justify-between gap-4">
+                        <div className="flex items-center gap-3.5 sm:gap-4">
+                          {project.logoImage ? (
+                            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1.5">
+                              <div className="relative h-full w-full">
+                                <Image
+                                  src={project.logoImage}
+                                  alt={project.title[locale]}
+                                  fill
+                                  unoptimized
+                                  className="object-contain"
+                                />
+                              </div>
+                            </div>
+                          ) : null}
+                          <h3 className="font-display text-3xl font-medium tracking-[-0.025em] text-[var(--text-primary)]">
                             {project.title[locale]}
                           </h3>
-                          <p className="widget-hide mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-slate-400 sm:text-sm">
-                            {project.tagline[locale]}
+                        </div>
+
+                        <div className="widget-hide text-right">
+                          <p className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)]">
+                            {bigMetric.num}
+                          </p>
+                          <p className="mt-1 font-mono text-[11px] text-[var(--text-muted)]">
+                            {bigMetric.label}
                           </p>
                         </div>
                       </div>
-                    )}
 
-                    <p className="widget-hide border-y border-zinc-200/70 py-2.5 font-mono text-[11px] text-zinc-500 dark:border-slate-800/70 dark:text-slate-400">
-                      {project.highlights[locale].join(" - ")}
-                    </p>
-                  </div>
+                      <p className="text-base leading-relaxed text-[var(--text-secondary)]">
+                        {project.tagline[locale]}
+                      </p>
 
-                  <div className="mt-4 flex flex-col gap-3">
-                    <div className="widget-hide flex flex-wrap gap-1.5">
-                      {project.stack.slice(0, 4).map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-sm bg-zinc-100 px-2 py-0.5 font-mono text-[10px] text-zinc-600 dark:bg-slate-900 dark:text-slate-400"
-                        >
-                          {tech}
-                        </span>
-                      ))}
+                      <div className="widget-hide flex flex-col gap-2 border-y border-[var(--border-hairline)] py-3.5">
+                        <p className="font-mono text-xs tabular-nums text-[var(--text-primary)]">
+                          {project.highlights[locale].join(" - ")}
+                        </p>
+                        <p className="font-mono text-xs text-[var(--text-muted)]">
+                          {project.stack.join(" - ")}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      {project.downloadUrl ? (
-                        <a
-                          href={project.downloadUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-900 hover:underline dark:text-slate-100"
-                        >
-                          <Download className="h-3.5 w-3.5" />
-                          <span>{t.works.downloadExe}</span>
-                        </a>
-                      ) : project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-medium text-zinc-900 hover:underline dark:text-slate-100"
-                        >
-                          <span>{t.works.openLive}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      ) : project.repoUrl ? (
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-zinc-900 hover:underline dark:text-slate-100"
-                        >
-                          <GitHubIcon className="h-3.5 w-3.5" />
-                          <span>{t.works.sourceCode}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </a>
-                      ) : (
-                        <span className="font-mono text-xs text-zinc-500 dark:text-slate-400">
-                          {t.works.inspectHint}
-                        </span>
-                      )}
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        {project.downloadUrl ? (
+                          <a
+                            href={project.downloadUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(
+                              buttonVariants({ variant: "default", size: "default" })
+                            )}
+                          >
+                            <Download className="h-4 w-4" strokeWidth={1.5} />
+                            <span>{t.works.downloadExe}</span>
+                          </a>
+                        ) : project.liveUrl ? (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cn(
+                              buttonVariants({ variant: "default", size: "default" })
+                            )}
+                          >
+                            <span>{t.works.openLive}</span>
+                            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                          </a>
+                        ) : null}
 
-                      <div className="flex items-center gap-2">
-                        {(project.liveUrl || project.downloadUrl) && project.repoUrl ? (
+                        {project.repoUrl ? (
                           <a
                             href={project.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            aria-label={`${project.title[locale]} ${t.works.sourceCode}`}
-                            className="rounded-sm p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-slate-400 dark:hover:bg-slate-900 dark:hover:text-slate-100"
+                            className={cn(
+                              buttonVariants({ variant: "outline", size: "default" })
+                            )}
                           >
-                            <GitHubIcon className="h-3.5 w-3.5" />
+                            <GitHubIcon className="h-4 w-4" />
+                            <span>{t.works.sourceCode}</span>
                           </a>
                         ) : null}
-                        {project.liveUrl || project.downloadUrl || project.repoUrl ? (
-                          <span className="font-mono text-[11px] text-zinc-400 group-hover:text-zinc-700 dark:text-slate-500 dark:group-hover:text-slate-300">
-                            {t.works.inspectHint}
-                          </span>
-                        ) : null}
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setActiveProject(project)}
+                        className="cursor-pointer font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)]"
+                      >
+                        {t.works.inspectHint}
+                      </button>
                     </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            );
-          })}
+                  </article>
+                </ScrollDepthStage>
+              );
+            })}
+          </div>
         </div>
       </div>
 
+      {/* Case Study Detail Modal */}
       <Dialog
         open={Boolean(activeProject)}
         onOpenChange={(open) => {
           if (!open) setActiveProject(null);
         }}
       >
-        <DialogContent className="dark:border-slate-800 dark:bg-[#0c1018]">
+        <DialogContent>
           {activeProject ? (
             <>
               <DialogHeader>
-                <span className="font-mono text-xs text-zinc-500 dark:text-slate-400">
+                <span className="font-mono text-xs tabular-nums text-[var(--accent)]">
                   {activeProject.category} - {activeProject.year}
                 </span>
-                <div className="flex items-center gap-3.5 pt-2">
-                  {activeProject.logoImage ? (
-                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-zinc-200 bg-white p-1 dark:border-slate-700/80">
-                      <div className="relative h-full w-full">
-                        <Image
-                          src={activeProject.logoImage}
-                          alt={activeProject.title[locale]}
-                          fill
-                          unoptimized
-                          className="object-contain"
-                        />
-                      </div>
-                    </div>
-                  ) : null}
-                  <div className="min-w-0">
-                    <DialogTitle className="font-display text-xl">
-                      {activeProject.title[locale]}
-                    </DialogTitle>
-                    <DialogDescription className="mt-1">
-                      {activeProject.tagline[locale]}
-                    </DialogDescription>
-                  </div>
-                </div>
+                <DialogTitle className="mt-1">
+                  {activeProject.title[locale]}
+                </DialogTitle>
+                <DialogDescription className="mt-1">
+                  {activeProject.tagline[locale]}
+                </DialogDescription>
               </DialogHeader>
 
-              <div className="mt-4 flex flex-col gap-4">
+              <div className="mt-5 flex flex-col gap-4">
                 {activeProject.coverImage ? (
-                  <div className="relative h-40 w-full overflow-hidden rounded-sm border border-zinc-200 bg-[#06080e] dark:border-slate-800">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-[#07090e]">
                     <Image
                       src={activeProject.coverImage}
                       alt={activeProject.title[locale]}
@@ -278,73 +384,92 @@ export function WorksSection() {
                   </div>
                 ) : null}
 
-                <div>
-                  <p className="mb-1 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-slate-400">
-                    {t.works.problemLabel}
-                  </p>
-                  <p className="text-sm leading-relaxed text-zinc-700 dark:text-slate-300">
-                    {activeProject.problem[locale]}
-                  </p>
-                </div>
+                <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                  <div className="py-3.5">
+                    <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
+                      {t.works.problemLabel}
+                    </p>
+                    <p className="text-sm leading-[1.65] text-[var(--text-secondary)]">
+                      {activeProject.problem[locale]}
+                    </p>
+                  </div>
 
-                <div>
-                  <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-slate-400">
-                    {t.works.stackLabel}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {activeProject.stack.map((tech) => (
-                      <Badge key={tech} variant="outline" className="font-mono">
-                        {tech}
-                      </Badge>
-                    ))}
+                  <div className="py-3.5">
+                    <p className="mb-1 font-mono text-xs text-[var(--accent)]">
+                      {t.works.solutionLabel}
+                    </p>
+                    <p className="text-sm leading-[1.65] text-[var(--text-primary)]">
+                      {activeProject.solution[locale]}
+                    </p>
+                  </div>
+
+                  <div className="py-3.5">
+                    <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
+                      {t.works.impactLabel}
+                    </p>
+                    <p className="text-sm leading-[1.65] text-[var(--text-secondary)]">
+                      {activeProject.impact[locale]}
+                    </p>
                   </div>
                 </div>
 
-                {activeProject.liveUrl || activeProject.downloadUrl || activeProject.repoUrl ? (
-                  <div className="flex flex-wrap items-center gap-2 border-t border-zinc-200 pt-4 dark:border-slate-800">
+                <div>
+                  <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
+                    {t.works.stackLabel}
+                  </p>
+                  <p className="font-mono text-xs text-[var(--text-primary)]">
+                    {activeProject.stack.join(" - ")}
+                  </p>
+                </div>
+
+                {activeProject.liveUrl ||
+                activeProject.downloadUrl ||
+                activeProject.repoUrl ? (
+                  <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-4">
                     {activeProject.downloadUrl ? (
-                      <Magnetic>
-                        <a
-                          href={activeProject.downloadUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Button type="button" size="sm" className="gap-1.5">
-                            <Download className="h-3.5 w-3.5" />
-                            <span>{t.works.downloadExe}</span>
-                          </Button>
-                        </a>
-                      </Magnetic>
+                      <a
+                        href={activeProject.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          buttonVariants({ variant: "default", size: "sm" })
+                        )}
+                      >
+                        <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>{t.works.downloadExe}</span>
+                      </a>
                     ) : null}
 
                     {activeProject.liveUrl ? (
-                      <Magnetic>
-                        <a
-                          href={activeProject.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Button type="button" size="sm" className="gap-1.5">
-                            <span>{t.works.openLive}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
-                          </Button>
-                        </a>
-                      </Magnetic>
+                      <a
+                        href={activeProject.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          buttonVariants({ variant: "default", size: "sm" })
+                        )}
+                      >
+                        <span>
+                          {activeProject.id === "tiem-dem"
+                            ? t.works.openYoutube
+                            : t.works.openLive}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </a>
                     ) : null}
 
                     {activeProject.repoUrl ? (
-                      <Magnetic>
-                        <a
-                          href={activeProject.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <Button type="button" size="sm" variant="outline" className="gap-1.5">
-                            <GitHubIcon className="h-3.5 w-3.5" />
-                            <span>{t.works.sourceCode}</span>
-                          </Button>
-                        </a>
-                      </Magnetic>
+                      <a
+                        href={activeProject.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          buttonVariants({ variant: "outline", size: "sm" })
+                        )}
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>{t.works.sourceCode}</span>
+                      </a>
                     ) : null}
                   </div>
                 ) : null}

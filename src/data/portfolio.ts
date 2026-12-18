@@ -9,10 +9,11 @@ export interface LocalizedArray {
 }
 
 export interface SocialLink {
-  id: "github" | "facebook" | "instagram" | "youtube" | "tiktok";
-  name: string;
+  id: "linkedin" | "github" | "facebook" | "instagram" | "youtube" | "tiktok";
+  name: LocalizedText;
   handle: string;
   url: string;
+  primary?: boolean;
 }
 
 export interface LabProject {
@@ -27,6 +28,8 @@ export interface LabProject {
   tagline: LocalizedText;
   highlights: LocalizedArray;
   problem: LocalizedText;
+  solution: LocalizedText;
+  impact: LocalizedText;
   stack: string[];
   liveUrl?: string;
   downloadUrl?: string;
@@ -37,12 +40,19 @@ export interface EducationInfo {
   school: string;
   major: LocalizedText;
   period: LocalizedText;
+  focus: LocalizedText;
 }
 
 export interface CertificationItem {
   id: string;
   name: string;
   detail: LocalizedText;
+}
+
+export interface SkillGroup {
+  id: string;
+  label: LocalizedText;
+  items: string[];
 }
 
 export interface PortfolioConfig {
@@ -53,11 +63,13 @@ export interface PortfolioConfig {
     birthYear: number;
     email: string;
     phone: string;
+    linkedinUrl: string;
     portraitPath: string;
     logoPath: string;
     location: LocalizedText;
     education: EducationInfo;
     certifications: CertificationItem[];
+    skillGroups: SkillGroup[];
     role: LocalizedText;
     status: LocalizedText;
     bio: LocalizedText;
@@ -89,6 +101,7 @@ export const portfolioConfig: PortfolioConfig = {
     birthYear: 2005,
     email: "trevorthanhtung@gmail.com",
     phone: "0816158215",
+    linkedinUrl: "https://www.linkedin.com/in/thanh-t%C3%B9ng-tr%E1%BA%A7n-9b35983a9/",
     portraitPath: "/images/portrait.jpg",
     logoPath: "/images/logo-tg.jpg",
     location: {
@@ -105,14 +118,18 @@ export const portfolioConfig: PortfolioConfig = {
         vi: "2025 - Hiện tại",
         en: "2025 - Present",
       },
+      focus: {
+        vi: "Tư duy phân tích định lượng, mô hình hóa logic và ứng dụng vào sản phẩm phần mềm",
+        en: "Quantitative reasoning, logical modeling, and applying structured thinking to software",
+      },
     },
     certifications: [
       {
         id: "mos",
         name: "MOS 1 & MOS 2",
         detail: {
-          vi: "Microsoft Office Specialist",
-          en: "Microsoft Office Specialist",
+          vi: "Microsoft Office Specialist - Chương trình chuẩn TDTU",
+          en: "Microsoft Office Specialist - TDTU Track",
         },
       },
       {
@@ -124,52 +141,86 @@ export const portfolioConfig: PortfolioConfig = {
         },
       },
     ],
+    skillGroups: [
+      {
+        id: "math",
+        label: {
+          vi: "Nền tảng Toán & Logic",
+          en: "Math & Analytical Logic",
+        },
+        items: ["Applied Mathematics", "Structured Modeling", "Problem Decomposition"],
+      },
+      {
+        id: "dev",
+        label: {
+          vi: "Xây dựng sản phẩm",
+          en: "Product & Engineering",
+        },
+        items: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+      },
+      {
+        id: "content",
+        label: {
+          vi: "Nội dung & Công cụ",
+          en: "Content & Workflow",
+        },
+        items: ["Storytelling", "Scriptwriting", "AI Workflow"],
+      },
+    ],
     role: {
-      vi: "2K5 - TOÁN ỨNG DỤNG, TDTU",
-      en: "2K5 - APPLIED MATH, TDTU",
+      vi: "Toán Ứng Dụng, TDTU",
+      en: "Applied Mathematics, TDTU",
     },
     status: {
       vi: "TP.HCM - Sẵn sàng kết nối thực tập & công việc",
       en: "Ho Chi Minh City - Open to internships & opportunities",
     },
     bio: {
-      vi: "Mình là Trần Thanh Tùng (2005), sinh viên ngành Toán Ứng Dụng tại TDTU. Ngoài giờ học, mình dành thời gian sáng tạo nội dung cho kênh kể chuyện tiệm đêm. và phát triển hai dự án tự học là OnTapGPLX cùng MOS Desk.",
-      en: "I'm Tran Thanh Tung (2005), an Applied Mathematics student at TDTU. Outside classes, I write and create stories for the tiệm đêm. channel alongside building two study apps: OnTapGPLX and MOS Desk.",
+      vi: "Mình là Trần Thanh Tùng (2005), sinh viên Toán Ứng Dụng tại TDTU. Mình rèn tư duy logic từ toán học để xây dựng hai ứng dụng tự học OnTapGPLX, MOS Desk và viết kịch bản cho kênh kể chuyện tiệm đêm.",
+      en: "I'm Tran Thanh Tung (2005), an Applied Mathematics student at TDTU. I bring structured mathematical thinking to building two study tools—OnTapGPLX and MOS Desk—alongside writing stories for tiệm đêm.",
     },
     aboutStory: {
-      vi: "Trang web này là nơi mình lưu lại những dự án cá nhân đang theo đuổi trong thời gian đi học tại TDTU. Mình vẫn đang học hỏi mỗi ngày về cách làm sản phẩm và ứng dụng AI hiệu quả hơn. Nếu bạn hoặc anh/chị ghé qua và có cơ hội thực tập hay công việc phù hợp, mình rất mong được kết nối và trao đổi thêm.",
-      en: "This site documents the personal projects I'm working on while studying at TDTU. I'm still learning every day about building useful tools and applying AI thoughtfully. If you happen to stop by with an internship or role that might be a good fit, I'd be glad to connect.",
+      vi: "Trang web này lưu lại quá trình mình học Toán Ứng Dụng tại TDTU và biến những vấn đề gặp phải hằng ngày thành sản phẩm cụ thể. Từ việc tổ chức hàng trăm câu hỏi, kiểm tra ràng buộc logic cho app ôn thi đến việc kể những câu chuyện gần gũi ở tiệm đêm., mình tập trung làm ra thứ dùng được thật và rõ ràng. Hiện mình đang tìm kiếm cơ hội thực tập phù hợp để học hỏi thêm trong môi trường thực tế.",
+      en: "This site documents my journey studying Applied Mathematics at TDTU and turning everyday study problems into working tools. From structuring question banks and rule-based exam logic to writing narrative scripts for tiệm đêm., I focus on practical clarity. I am currently open to internship opportunities where I can contribute and learn in a real-world team.",
     },
     socials: [
       {
+        id: "linkedin",
+        name: { vi: "LinkedIn (Công việc & Hồ sơ)", en: "LinkedIn (Work & Profile)" },
+        handle: "Thanh Tùng Trần",
+        url: "https://www.linkedin.com/in/thanh-t%C3%B9ng-tr%E1%BA%A7n-9b35983a9/",
+        primary: true,
+      },
+      {
+        id: "github",
+        name: { vi: "GitHub (Mã nguồn & Releases)", en: "GitHub (Code & Releases)" },
+        handle: "@trevorthanhtung",
+        url: "https://github.com/trevorthanhtung",
+        primary: true,
+      },
+      {
         id: "youtube",
-        name: "YouTube - thanhtungg.",
+        name: { vi: "YouTube Cá nhân - thanhtungg.", en: "Personal YouTube - thanhtungg." },
         handle: "@kat.thanhtungg",
         url: "https://www.youtube.com/@kat.thanhtungg",
       },
       {
         id: "tiktok",
-        name: "TikTok",
+        name: { vi: "TikTok Cá nhân", en: "Personal TikTok" },
         handle: "@kat.thanhtungg",
         url: "https://www.tiktok.com/@kat.thanhtungg",
       },
       {
         id: "instagram",
-        name: "Instagram",
+        name: { vi: "Instagram Cá nhân", en: "Personal Instagram" },
         handle: "@_.thanhtungg._",
         url: "https://www.instagram.com/_.thanhtungg._/",
       },
       {
         id: "facebook",
-        name: "Facebook",
+        name: { vi: "Facebook Cá nhân", en: "Personal Facebook" },
         handle: "tthanhtung2306",
         url: "https://www.facebook.com/tthanhtung2306/",
-      },
-      {
-        id: "github",
-        name: "GitHub",
-        handle: "@trevorthanhtung",
-        url: "https://github.com/trevorthanhtung",
       },
     ],
     vietQr: {
@@ -193,18 +244,26 @@ export const portfolioConfig: PortfolioConfig = {
         en: "tiệm đêm.",
       },
       tagline: {
-        vi: "Kênh storytelling kể về những góc khuất, tiền bạc và câu chuyện đời thường của người trẻ 18-30.",
-        en: "Storytelling channel sharing perspectives on finances, hidden corners, and everyday choices of young adults.",
+        vi: "Kênh YouTube dự án kể về tiền bạc, lựa chọn mưu sinh và câu chuyện đời thường của người trẻ 18-30.",
+        en: "Project YouTube channel sharing grounded stories on finances, choices, and everyday life for young adults.",
       },
       highlights: {
-        vi: ["Storytelling 18-30", "Vũ trụ nhân vật", "Chuyện đời thực"],
-        en: ["Storytelling 18-30", "Character Universe", "Real Stories"],
+        vi: ["Kênh dự án (@tiemdem)", "Vũ trụ nhân vật xuyên suốt", "Chuyện tài chính & đời thực"],
+        en: ["Project channel (@tiemdem)", "Recurring cast", "Personal finance & life"],
       },
       problem: {
-        vi: "Bắt đầu từ sở thích viết lách và kể chuyện. Mình muốn xây dựng một không gian tự sự gần gũi, nơi những tình huống về tiền bạc, mưu sinh và tâm lý người trẻ được kể lại qua một nhóm nhân vật xuyên suốt.",
-        en: "Started from a love for writing and storytelling. The goal is a quiet narrative space where everyday dilemmas around finances, work, and psychology unfold through a recurring cast of characters.",
+        vi: "Nhiều nội dung về tiền bạc và áp lực tuổi trẻ thường quá khô khan hoặc nặng lý thuyết, khiến người xem khó đồng cảm và giữ thói quen theo dõi lâu dài.",
+        en: "Many discussions around personal finances and early-career pressure feel overly textbook, making it hard for young viewers to connect.",
       },
-      stack: ["YouTube", "Storytelling", "Scriptwriting", "Content"],
+      solution: {
+        vi: "Mình tự xây dựng một thế giới nhân vật cố định (khác với kênh cá nhân @kat.thanhtungg), viết kịch bản theo lối đối thoại tự sự về các tình huống thật như chi tiêu, công việc và tâm lý mưu sinh.",
+        en: "Built a recurring cast of characters on a dedicated channel (separate from my personal @kat.thanhtungg channel), scripting short narrative dialogues around real spending and life dilemmas.",
+      },
+      impact: {
+        vi: "Định hình trọn bộ nhận diện hình ảnh, tuyến nhân vật và quy trình sản xuất nội dung độc lập trên YouTube @tiemdem.",
+        en: "Established the visual identity, character roster, and repeatable script-to-video pipeline on YouTube @tiemdem.",
+      },
+      stack: ["YouTube @tiemdem", "Storytelling", "Scriptwriting", "Visual Direction"],
       logoImage: "/images/tiem-dem-avatar.png",
       coverImage: "/images/tiem-dem-banner.png",
       liveUrl: "https://www.youtube.com/@tiemdem",
@@ -225,12 +284,20 @@ export const portfolioConfig: PortfolioConfig = {
         en: "Lightweight web app for driver's license exam prep with theory, study tips, and simulation exercises.",
       },
       highlights: {
-        vi: ["600 câu lý thuyết", "Mẹo ôn thi hay", "Bài tập mô phỏng"],
-        en: ["Theory Bank", "Study Tips", "Simulations"],
+        vi: ["600 câu lý thuyết", "Kiểm tra điểm liệt", "Bài tập mô phỏng"],
+        en: ["600 Theory Questions", "Critical-Rule Check", "Simulations"],
       },
       problem: {
-        vi: "Được xây dựng nhằm giúp mọi người ôn thi giấy phép lái xe thuận tiện và nhẹ nhàng hơn. Ngoài bộ câu hỏi lý thuyết và phần chấm điểm liệt, trang có tổng hợp thêm các mẹo ghi nhớ nhanh cùng bài tập mô phỏng tình huống để luyện sát với đề thi thực tế.",
-        en: "Built to help learners prepare for driver's license exams more smoothly. Alongside the full theory bank and critical-question checks, it includes quick memory tips and scenario simulation exercises close to the real test.",
+        vi: "Các trang ôn thi GPLX hiện tại thường nhiều quảng cáo, rối mắt trên điện thoại và không tách rõ nhóm câu hỏi điểm liệt dễ mất điểm oan.",
+        en: "Existing exam prep sites are often cluttered with ads on mobile and fail to highlight critical-fail rules clearly.",
+      },
+      solution: {
+        vi: "Chuẩn hóa dữ liệu 600 câu hỏi và quy tắc chấm trượt theo từng câu điểm liệt; thiết kế giao diện tối giản với TypeScript/Next.js kèm phần mẹo nhớ nhanh và bài tập mô phỏng tình huống.",
+        en: "Structured the 600-question bank and instant critical-question validation logic in TypeScript/Next.js, paired with quick memory tips and scenario simulations.",
+      },
+      impact: {
+        vi: "Vận hành công khai, miễn phí và phản hồi tức thì trên cả điện thoại lẫn máy tính qua Vercel.",
+        en: "Deployed publicly as a fast, ad-free web app accessible across mobile and desktop via Vercel.",
       },
       stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
       logoImage: "/images/ontapgplx-logo.jpg",
@@ -253,14 +320,22 @@ export const portfolioConfig: PortfolioConfig = {
         en: "Windows desktop MOS exam practice app modeled closely after the real IIG testing experience.",
       },
       highlights: {
-        vi: ["29 bộ đề", "190 project - 959 tác vụ", "Sát chuẩn thi IIG"],
-        en: ["29 Exam Sets", "190 Projects - 959 Tasks", "IIG Exam Format"],
+        vi: ["29 bộ đề", "190 project - 959 tác vụ", "21 slide tài liệu"],
+        en: ["29 Exam Sets", "190 Projects - 959 Tasks", "21 PDF Slides"],
       },
       problem: {
-        vi: "Ứng dụng máy tính (Windows) giúp mọi người ôn thi chứng chỉ MOS (Word, Excel, PowerPoint) thuận tiện hơn với 29 bộ đề, 190 project, 959 tác vụ thực hành và 21 slide tài liệu. Giao diện và cách trình bày bài tập được mô phỏng sát với bài thi thực tế của IIG nhất có thể để người học làm quen trước khi vào phòng thi.",
-        en: "Windows desktop app designed to help learners prepare for MOS certifications (Word, Excel, PowerPoint), packing 29 exam sets, 190 projects, 959 practice tasks, and 21 PDF slides. Its layout and workflow closely mirror the real IIG testing experience so you feel ready on exam day.",
+        vi: "Người ôn thi chứng chỉ MOS (Word, Excel, PowerPoint) thường bỡ ngỡ với giao diện thanh tác vụ chia đôi của phòng thi IIG nếu chỉ đọc tài liệu PDF rời rạc.",
+        en: "MOS candidates practicing from static PDFs often struggle to adapt to the real split-pane IIG exam interface.",
       },
-      stack: ["Windows App", "TypeScript", "MOS Suite"],
+      solution: {
+        vi: "Xây dựng ứng dụng desktop Windows đóng gói file cài đặt (.exe), tổ chức hệ thống dữ liệu gồm 29 bộ đề, 190 project, 959 tác vụ và 21 slide tài liệu theo đúng luồng làm bài thực tế của IIG.",
+        en: "Built a standalone Windows desktop app (.exe installer) organizing 29 exam sets, 190 projects, 959 tasks, and 21 slides to mirror the live IIG workflow.",
+      },
+      impact: {
+        vi: "Phát hành bộ cài trực tiếp qua GitHub Releases giúp sinh viên cài đặt và tự luyện thi offline ngay trên Windows.",
+        en: "Distributed directly via GitHub Releases so learners can install and practice offline on Windows.",
+      },
+      stack: ["Windows App", "TypeScript", "MOS Suite", "GitHub Releases"],
       logoImage: "/images/mos-desk-logo.png",
       coverImage: "",
       liveUrl: "",
@@ -270,5 +345,5 @@ export const portfolioConfig: PortfolioConfig = {
     },
   ],
 
-  toolkit: ["Storytelling", "Next.js", "TypeScript", "AI Tools", "Vercel"],
+  toolkit: ["Applied Math", "Next.js", "TypeScript", "Storytelling", "AI Workflow"],
 };

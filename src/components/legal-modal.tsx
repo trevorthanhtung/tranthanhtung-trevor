@@ -27,18 +27,19 @@ export function LegalFooter() {
   const tabs: LegalTab[] = ["terms", "privacy", "cookie"];
 
   return (
-    <footer className="relative z-10 mt-auto border-t border-zinc-200/80 bg-[#f6f7f9]/95 py-8 dark:border-slate-800/70 dark:bg-[#06080e]/95">
+    <footer className="relative z-10 mt-auto border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-8">
       <div className="fold-container flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="font-mono text-xs text-zinc-500 dark:text-slate-400">
-          {portfolioConfig.profile.brandWordmark} - 2026 - {portfolioConfig.profile.location[locale]}
+        <div className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
+          {portfolioConfig.profile.brandWordmark} - 2026 -{" "}
+          {portfolioConfig.profile.location[locale]}
         </div>
 
-        <p className="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs leading-relaxed text-[var(--text-muted)]">
           {t.footer.consentPrefix}{" "}
           <button
             type="button"
             onClick={() => openModal("terms")}
-            className="underline decoration-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+            className="cursor-pointer underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {t.footer.terms}
           </button>
@@ -46,7 +47,7 @@ export function LegalFooter() {
           <button
             type="button"
             onClick={() => openModal("privacy")}
-            className="underline decoration-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+            className="cursor-pointer underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {t.footer.privacy}
           </button>{" "}
@@ -54,7 +55,7 @@ export function LegalFooter() {
           <button
             type="button"
             onClick={() => openModal("cookie")}
-            className="underline decoration-zinc-400 underline-offset-4 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+            className="cursor-pointer underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)]"
           >
             {t.footer.cookie}
           </button>
@@ -71,17 +72,17 @@ export function LegalFooter() {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="mt-4 flex gap-1 rounded-md border border-zinc-200 bg-zinc-50 p-1 dark:border-zinc-800 dark:bg-zinc-900/50">
+          <div className="mt-4 flex gap-4 border-b border-[var(--border-hairline)]">
             {tabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 onClick={() => setActiveTab(tab)}
                 className={cn(
-                  "flex-1 rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  "-mb-px cursor-pointer border-b-2 pb-2.5 text-xs font-medium transition-colors duration-150",
                   activeTab === tab
-                    ? "bg-white text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100"
-                    : "text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    ? "border-[var(--text-primary)] text-[var(--text-primary)]"
+                    : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                 )}
               >
                 {t.legal.tabs[tab]}
@@ -89,10 +90,10 @@ export function LegalFooter() {
             ))}
           </div>
 
-          <ul className="mt-4 flex flex-col gap-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+          <ul className="mt-5 flex flex-col gap-3 text-sm leading-relaxed text-[var(--text-secondary)]">
             {t.legal.content[activeTab].map((line, index) => (
-              <li key={index} className="flex gap-2">
-                <span className="font-mono text-zinc-400 dark:text-zinc-600">-</span>
+              <li key={index} className="flex gap-2.5">
+                <span className="font-mono text-[var(--text-muted)]">-</span>
                 <span>{line}</span>
               </li>
             ))}

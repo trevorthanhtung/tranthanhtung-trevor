@@ -1,25 +1,28 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Be_Vietnam_Pro, Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { LocaleProvider } from "@/components/providers/locale-provider";
 import { CommandProvider } from "@/components/providers/command-provider";
 import { CommandPalette } from "@/components/command-palette";
 
-const spaceGrotesk = Space_Grotesk({
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
   variable: "--font-display",
   display: "swap",
 });
 
-const inter = Inter({
+const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
+  weight: ["400", "500"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin", "vietnamese"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
@@ -35,17 +38,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "THANHTUNGG.",
-  description: "Trần Thanh Tùng (2005) - TDTU Toán Ứng Dụng. tiệm đêm., OnTapGPLX & MOS Desk.",
+  description:
+    "Trần Thanh Tùng (2005) - Toán Ứng Dụng TDTU. Kênh kể chuyện tiệm đêm., OnTapGPLX và MOS Desk.",
   openGraph: {
     title: "THANHTUNGG.",
-    description: "Trần Thanh Tùng (2005) - tiệm đêm., OnTapGPLX & MOS Desk.",
+    description:
+      "Trần Thanh Tùng (2005) - tiệm đêm., OnTapGPLX & MOS Desk.",
     images: ["/images/logo-tg.jpg"],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "THANHTUNGG.",
-    description: "Trần Thanh Tùng (2005) - tiệm đêm., OnTapGPLX & MOS Desk.",
+    description:
+      "Trần Thanh Tùng (2005) - tiệm đêm., OnTapGPLX & MOS Desk.",
     images: ["/images/logo-tg.jpg"],
   },
 };
@@ -55,8 +61,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#050507" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#07090e" },
   ],
 };
 
@@ -71,12 +77,12 @@ export default function RootLayout({
     <html
       lang="vi"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolage.variable} ${beVietnamPro.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="font-sans antialiased selection:bg-zinc-900 selection:text-zinc-50 dark:selection:bg-zinc-100 dark:selection:text-zinc-900">
+      <body className="font-sans antialiased selection:bg-[var(--text-primary)] selection:text-[var(--bg-canvas)]">
         <ThemeProvider>
           <LocaleProvider>
             <CommandProvider>

@@ -1,29 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  Check,
-  Coffee,
-  Copy,
-  Phone,
-  QrCode,
-} from "lucide-react";
-import { portfolioConfig, type SocialLink } from "@/data/portfolio";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight, Check, Copy, Eye, QrCode } from "lucide-react";
+import { portfolioConfig } from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion-reveal";
-import { TiltCard } from "@/components/tilt-card";
-import { Magnetic } from "@/components/magnetic";
-import {
-  FacebookIcon,
-  GitHubIcon,
-  GmailIcon,
-  InstagramIcon,
-  TikTokIcon,
-  YouTubeIcon,
-} from "@/components/brand-icons";
 import {
   Dialog,
   DialogContent,
@@ -32,29 +15,25 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-function SocialIcon({ id }: { id: SocialLink["id"] }) {
-  switch (id) {
-    case "github":
-      return <GitHubIcon className="h-[18px] w-[18px]" />;
-    case "facebook":
-      return <FacebookIcon className="h-[18px] w-[18px]" />;
-    case "instagram":
-      return <InstagramIcon className="h-[18px] w-[18px]" />;
-    case "youtube":
-      return <YouTubeIcon className="h-[18px] w-[18px]" />;
-    case "tiktok":
-      return <TikTokIcon className="h-[18px] w-[18px]" />;
-  }
-}
-
 export function ConnectSection() {
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
+  const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
   const [qrOpen, setQrOpen] = useState(false);
+  const [phoneVisible, setPhoneVisible] = useState(false);
   const [copiedField, setCopiedField] = useState<"email" | "phone" | "stk" | null>(
     null
   );
 
-  const { vietQr, socials, email, phone } = portfolioConfig.profile;
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "center center"],
+  });
+
+  const headingX = useTransform(scrollYProgress, [0, 1], [-36, 0]);
+  const headingOpacity = useTransform(scrollYProgress, [0, 0.8], [0.35, 1]);
+
+  const { vietQr, socials, email, phone, linkedinUrl } = portfolioConfig.profile;
   const qrUrl = `${vietQr.baseUrl}?accountName=${encodeURIComponent(
     vietQr.accountName
   )}`;
@@ -70,171 +49,199 @@ export function ConnectSection() {
   };
 
   return (
-    <section id="connect" className="widget-compact py-16 sm:py-24">
+    <section
+      id="connect"
+      ref={sectionRef}
+      className="widget-compact relative py-20 sm:py-28"
+    >
       <div className="fold-container">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-slate-400">
-            {t.connect.eyebrow}
-          </p>
-          <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-slate-100 sm:text-4xl">
-            {t.connect.title}
-          </h2>
-          <p className="widget-hide mt-2 max-w-prose text-sm text-zinc-600 dark:text-slate-400">
+        <div className="mb-12 grid grid-cols-1 items-end gap-4 lg:mb-16 lg:grid-cols-12">
+          <motion.div
+            style={reduced ? undefined : { x: headingX, opacity: headingOpacity }}
+            className="lg:col-span-8"
+          >
+            <p className="font-mono text-xs tabular-nums text-[var(--accent)]">
+              {t.connect.index} - {t.nav.connect}
+            </p>
+            <h2 className="font-display mt-3 text-[clamp(2.5rem,6vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.035em] text-[var(--text-primary)]">
+              {t.connect.title}
+            </h2>
+          </motion.div>
+          <p className="widget-hide max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base lg:col-span-4 lg:justify-self-end lg:text-right">
             {t.connect.subtitle}
           </p>
-        </Reveal>
+        </div>
 
-        {/* Direct Email & Phone Strip */}
-        <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Reveal delay={0.04} y={16}>
-            <div className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 bg-white p-4 dark:border-slate-800/80 dark:bg-[#0c1018]">
-              <a href={`mailto:${email}`} className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-zinc-200 dark:border-slate-800">
-                  <GmailIcon className="h-[18px] w-[18px]" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:text-slate-500">
-                    {t.connect.emailLabel}
-                  </p>
-                  <p className="truncate font-mono text-xs font-medium text-zinc-900 hover:underline dark:text-slate-100 sm:text-sm">
-                    {email}
-                  </p>
-                </div>
-              </a>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Left 6 cols: Priority Work Channels (Email + LinkedIn + Masked Phone) */}
+          <div className="stage-panel flex flex-col justify-between divide-y divide-[var(--border-hairline)] rounded-md px-6 lg:col-span-6 sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 py-6">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-[var(--accent)]">
+                  {t.connect.emailLabel}
+                </p>
+                <a
+                  href={`mailto:${email}`}
+                  className="font-display mt-1.5 block break-all text-xl font-medium tracking-[-0.02em] text-[var(--text-primary)] transition-opacity duration-150 hover:opacity-75 sm:text-3xl"
+                >
+                  {email}
+                </a>
+              </div>
               <Button
                 type="button"
                 size="sm"
-                variant="ghost"
+                variant="outline"
                 onClick={() => handleCopy(email, "email")}
-                className="shrink-0 gap-1.5 font-mono text-xs"
+                className="shrink-0 font-mono text-xs"
               >
                 {copiedField === "email" ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    <span className="hidden sm:inline">{t.connect.copied}</span>
+                    <Check
+                      className="h-3.5 w-3.5 text-[var(--positive)]"
+                      strokeWidth={1.5}
+                    />
+                    <span>{t.connect.copied}</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t.connect.copy}</span>
+                    <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>{t.connect.copy}</span>
                   </>
                 )}
               </Button>
             </div>
-          </Reveal>
 
-          <Reveal delay={0.08} y={16}>
-            <div className="flex items-center justify-between gap-3 rounded-md border border-zinc-200 bg-white p-4 dark:border-slate-800/80 dark:bg-[#0c1018]">
-              <a href={`tel:${phone}`} className="flex min-w-0 items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-zinc-200 text-zinc-700 dark:border-slate-800 dark:text-slate-300">
-                  <Phone className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-400 dark:text-slate-500">
-                    {t.connect.phoneLabel}
-                  </p>
-                  <p className="truncate font-mono text-xs font-medium text-zinc-900 hover:underline dark:text-slate-100 sm:text-sm">
-                    {phone}
-                  </p>
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 py-6">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-[var(--accent)]">
+                  {t.connect.linkedinLabel}
+                </p>
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-display mt-1.5 block text-xl font-medium tracking-[-0.02em] text-[var(--text-primary)] transition-opacity duration-150 hover:opacity-75 sm:text-2xl"
+                >
+                  Thanh Tùng Trần
+                </a>
+              </div>
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-[var(--border-hairline)] px-3 font-mono text-xs text-[var(--text-primary)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]"
+              >
+                <span>{t.connect.linkedinOpen}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
               </a>
-              <Button
-                type="button"
-                size="sm"
-                variant="ghost"
-                onClick={() => handleCopy(phone, "phone")}
-                className="shrink-0 gap-1.5 font-mono text-xs"
-              >
-                {copiedField === "phone" ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    <span className="hidden sm:inline">{t.connect.copied}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span className="hidden sm:inline">{t.connect.copy}</span>
-                  </>
-                )}
-              </Button>
             </div>
-          </Reveal>
-        </div>
 
-        {/* 3x2 Socials + Coffee Grid */}
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3">
-          {socials.map((item, idx) => (
-            <Reveal key={item.id} delay={Math.min(idx * 0.05, 0.2)} y={16}>
-              <TiltCard
-                maxTilt={4}
-                className="h-full rounded-md border border-zinc-200 bg-white transition-colors hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0c1018] dark:hover:border-slate-600"
-              >
+            {/* Phone masked by default to prevent automated scraping */}
+            <div className="flex flex-wrap items-center justify-between gap-3 py-5">
+              <div className="min-w-0">
+                <p className="font-mono text-xs text-[var(--text-muted)]">
+                  {t.connect.phoneLabel}
+                </p>
+                {phoneVisible ? (
+                  <a
+                    href={`tel:${phone}`}
+                    className="font-mono mt-1 block text-base tabular-nums text-[var(--text-primary)] transition-opacity duration-150 hover:opacity-75 sm:text-lg"
+                  >
+                    {phone}
+                  </a>
+                ) : (
+                  <p className="mt-1 font-mono text-xs text-[var(--text-secondary)]">
+                    {t.connect.phoneHiddenText}
+                  </p>
+                )}
+              </div>
+              {phoneVisible ? (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => handleCopy(phone, "phone")}
+                  className="shrink-0 font-mono text-xs"
+                >
+                  {copiedField === "phone" ? (
+                    <>
+                      <Check
+                        className="h-3.5 w-3.5 text-[var(--positive)]"
+                        strokeWidth={1.5}
+                      />
+                      <span>{t.connect.copied}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>{t.connect.copy}</span>
+                    </>
+                  )}
+                </Button>
+              ) : (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setPhoneVisible(true)}
+                  className="shrink-0 font-mono text-xs"
+                >
+                  <Eye className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span>{t.connect.revealPhone}</span>
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* Right 6 cols: Secondary Channels & Coffee Support */}
+          <ul className="stage-panel divide-y divide-[var(--border-hairline)] overflow-hidden rounded-md lg:col-span-6">
+            {socials.map((item) => (
+              <li key={item.id}>
                 <a
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-full items-center justify-between gap-3 p-4"
+                  className="sweep-row group flex items-center justify-between gap-4 px-6 py-4 text-[var(--text-primary)] sm:px-7"
                 >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-zinc-200 text-zinc-700 dark:border-slate-800 dark:text-slate-300">
-                      <SocialIcon id={item.id} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-display truncate text-sm font-medium text-zinc-900 dark:text-slate-100">
-                        {item.name}
-                      </p>
-                      <p className="truncate font-mono text-xs text-zinc-500 dark:text-slate-400">
-                        {item.handle}
-                      </p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900 dark:text-slate-500 dark:group-hover:text-slate-100" />
+                  <span className="relative z-10 text-sm font-medium sm:text-base">
+                    {item.name[locale]}
+                  </span>
+                  <span className="relative z-10 flex items-center gap-3 font-mono text-xs opacity-75 transition-opacity duration-150 group-hover:opacity-100">
+                    <span>{item.handle}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  </span>
                 </a>
-              </TiltCard>
-            </Reveal>
-          ))}
+              </li>
+            ))}
 
-          <Reveal delay={0.22} y={16} className="widget-hide">
-            <TiltCard
-              maxTilt={4}
-              className="h-full rounded-md border border-zinc-200 bg-white transition-colors hover:border-zinc-400 dark:border-slate-800/80 dark:bg-[#0c1018] dark:hover:border-slate-600"
-            >
+            <li className="widget-hide">
               <button
                 type="button"
                 onClick={() => setQrOpen(true)}
-                className="group flex h-full w-full cursor-pointer items-center justify-between gap-3 p-4 text-left"
+                className="sweep-row group flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left text-[var(--text-primary)] sm:px-7"
               >
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-zinc-200 text-zinc-700 dark:border-slate-800 dark:text-slate-300">
-                    <Coffee className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-display truncate text-sm font-medium text-zinc-900 dark:text-slate-100">
-                      {t.connect.coffeeTitle}
-                    </p>
-                    <p className="truncate font-mono text-xs text-zinc-500 dark:text-slate-400">
-                      {t.connect.coffeeHandle}
-                    </p>
-                  </div>
-                </div>
-                <QrCode className="h-4 w-4 shrink-0 text-zinc-400 transition-transform duration-200 group-hover:scale-110 group-hover:text-zinc-900 dark:text-slate-500 dark:group-hover:text-slate-100" />
+                <span className="relative z-10 text-sm font-medium sm:text-base">
+                  {t.connect.coffeeTitle}
+                </span>
+                <span className="relative z-10 flex items-center gap-3 font-mono text-xs text-[var(--accent)] group-hover:text-inherit">
+                  <span>{t.connect.coffeeHandle}</span>
+                  <QrCode className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </span>
               </button>
-            </TiltCard>
-          </Reveal>
+            </li>
+          </ul>
         </div>
       </div>
 
       <Dialog open={qrOpen} onOpenChange={setQrOpen}>
-        <DialogContent className="max-w-sm dark:border-slate-800 dark:bg-[#0c1018]">
+        <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-display text-lg">
-              {t.connect.supportTitle}
-            </DialogTitle>
+            <DialogTitle>{t.connect.supportTitle}</DialogTitle>
             <DialogDescription>{t.connect.supportDesc}</DialogDescription>
           </DialogHeader>
 
-          <div className="mt-4 flex flex-col items-center gap-4">
-            <div className="rounded-md border border-zinc-200 bg-white p-3">
+          <div className="mt-5 flex flex-col items-center gap-4">
+            <div className="border border-[var(--border-hairline)] bg-white p-3">
               <Image
                 src={qrUrl}
                 alt={`${vietQr.bankName} - ${vietQr.accountNo}`}
@@ -245,56 +252,57 @@ export function ConnectSection() {
               />
             </div>
 
-            <div className="w-full divide-y divide-zinc-200 border-y border-zinc-200 text-xs dark:divide-slate-800 dark:border-slate-800">
+            <div className="w-full divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)] text-xs">
               <div className="flex items-center justify-between gap-2 py-2.5">
-                <span className="text-zinc-500 dark:text-slate-400">
+                <span className="text-[var(--text-muted)]">
                   {t.connect.bankLabel}
                 </span>
-                <span className="font-mono text-zinc-900 dark:text-slate-100">
+                <span className="font-mono text-[var(--text-primary)]">
                   {vietQr.bankName}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 py-2.5">
-                <span className="text-zinc-500 dark:text-slate-400">
+                <span className="text-[var(--text-muted)]">
                   {t.connect.accountLabel}
                 </span>
-                <span className="font-mono font-semibold text-zinc-900 dark:text-slate-100">
+                <span className="font-mono font-medium tabular-nums text-[var(--text-primary)]">
                   {vietQr.accountNo}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-2 py-2.5">
-                <span className="text-zinc-500 dark:text-slate-400">
+                <span className="text-[var(--text-muted)]">
                   {t.connect.ownerLabel}
                 </span>
-                <span className="font-mono text-zinc-900 dark:text-slate-100">
+                <span className="font-mono text-[var(--text-primary)]">
                   {vietQr.accountName}
                 </span>
               </div>
             </div>
 
-            <Magnetic className="w-full">
-              <Button
-                type="button"
-                size="sm"
-                variant="outline"
-                onClick={() => handleCopy(vietQr.accountNo, "stk")}
-                className="w-full gap-1.5"
-              >
-                {copiedField === "stk" ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    <span>{t.connect.copiedStk}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" />
-                    <span>
-                      {t.connect.copyStk} - {vietQr.accountNo}
-                    </span>
-                  </>
-                )}
-              </Button>
-            </Magnetic>
+            <Button
+              type="button"
+              size="default"
+              variant="outline"
+              onClick={() => handleCopy(vietQr.accountNo, "stk")}
+              className="w-full"
+            >
+              {copiedField === "stk" ? (
+                <>
+                  <Check
+                    className="h-4 w-4 text-[var(--positive)]"
+                    strokeWidth={1.5}
+                  />
+                  <span>{t.connect.copiedStk}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" strokeWidth={1.5} />
+                  <span>
+                    {t.connect.copyStk} - {vietQr.accountNo}
+                  </span>
+                </>
+              )}
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
