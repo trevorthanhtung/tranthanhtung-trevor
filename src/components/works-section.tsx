@@ -3,12 +3,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Download, Monitor, Smartphone, Tablet } from "lucide-react";
-import { portfolioConfig, type LabProject } from "@/data/portfolio";
+import { ArrowUpRight, Download, Globe, Monitor, Smartphone, Tablet } from "lucide-react";
+import {
+  portfolioConfig,
+  type InstallGuidePlatform,
+  type InstallPlatformId,
+  type LabProject,
+} from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import {
+  AndroidIcon,
   CrossPlatformWatermark,
   GitHubIcon,
   WindowsIcon,
@@ -17,6 +23,7 @@ import {
   YouTubeWatermark,
 } from "@/components/brand-icons";
 import { TungPlayground } from "@/components/tung-waving-char";
+import { IosInstallIllustration } from "@/components/ios-install-illustration";
 import {
   Dialog,
   DialogContent,
@@ -108,11 +115,64 @@ function ParallaxCinemaPlate({
   );
 }
 
+function getDefaultInstallPlatform(
+  guides?: InstallGuidePlatform[]
+): InstallPlatformId | null {
+  if (!guides || guides.length === 0) return null;
+  if (typeof navigator !== "undefined") {
+    const ua = navigator.userAgent;
+    if (/Android/i.test(ua)) {
+      const match = guides.find(
+        (g) => g.id === "android" || g.id === "android-pc"
+      );
+      if (match) return match.id;
+    }
+    if (/iPhone|iPad|iPod/i.test(ua)) {
+      const match = guides.find((g) => g.id === "ios" || g.id === "pwa");
+      if (match) return match.id;
+    }
+  }
+  return guides[0].id;
+}
+
+function getDisplayDomain(url?: string) {
+  if (!url) return "";
+  try {
+    return new URL(url).host;
+  } catch {
+    return url.replace(/^https?:\/\//, "");
+  }
+}
+
+function renderPlatformIcon(id: InstallPlatformId) {
+  switch (id) {
+    case "windows":
+      return <WindowsIcon className="h-3.5 w-3.5 shrink-0" />;
+    case "android":
+      return <AndroidIcon className="h-3.5 w-3.5 shrink-0" />;
+    case "ios":
+      return <Smartphone className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />;
+    case "android-pc":
+      return <Monitor className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />;
+    default:
+      return <Globe className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />;
+  }
+}
+
 export function WorksSection() {
   const { locale, t } = useTranslation();
   const [activeProject, setActiveProject] = useState<LabProject | null>(null);
+  const [modalTab, setModalTab] = useState<"overview" | "install">("overview");
+  const [selectedPlatform, setSelectedPlatform] =
+    useState<InstallPlatformId | null>(null);
   const featuredStageRef = useRef<HTMLElement>(null);
   const tungAnchorRef = useRef<HTMLDivElement>(null);
+
+  const openProject = (project: LabProject) => {
+    setActiveProject(project);
+    setModalTab("overview");
+    setSelectedPlatform(getDefaultInstallPlatform(project.installGuide));
+  };
 
   useEffect(() => {
     const handleSelectFromCommand = (event: Event) => {
@@ -120,6 +180,8 @@ export function WorksSection() {
       const found = portfolioConfig.projects.find((p) => p.id === id);
       if (found) {
         setActiveProject(found);
+        setModalTab("overview");
+        setSelectedPlatform(getDefaultInstallPlatform(found.installGuide));
       }
     };
 
@@ -127,6 +189,13 @@ export function WorksSection() {
     return () =>
       window.removeEventListener("tt:select-project", handleSelectFromCommand);
   }, []);
+
+  const installGuides = activeProject?.installGuide ?? [];
+  const hasInstallGuide = installGuides.length > 0;
+  const activeGuide =
+    installGuides.find((g) => g.id === selectedPlatform) ??
+    installGuides[0] ??
+    null;
 
   const featured = portfolioConfig.projects[0];
   const secondary = portfolioConfig.projects.slice(1);
@@ -233,7 +302,7 @@ export function WorksSection() {
                         ) : null}
                         <button
                           type="button"
-                          onClick={() => setActiveProject(featured)}
+                          onClick={() => openProject(featured)}
                           className={cn(
                             buttonVariants({ variant: "outline", size: "default" })
                           )}
@@ -260,32 +329,62 @@ export function WorksSection() {
             </ScrollDepthStage>
           ) : null}
 
-          {/* 02 & 03 - Secondary Works */}
-          <div className="hinge-grid grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {/* 02, 03 & 04 - Secondary Works */}
+          <div className="hinge-grid grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 xl:gap-7">
             {secondary.map((project, idx) => {
               const indexLabel = String(idx + 2).padStart(2, "0");
+              const isWindowsDesktop = project.id === "mos-desk";
+              const isMultiPlatformNative = Boolean(
+                project.liveUrl && project.downloadUrl && project.androidDownloadUrl
+              );
               const bigMetric =
                 project.id === "ontap-gplx"
                   ? { num: t.works.gplxStat, label: t.works.gplxStatLabel }
-                  : { num: t.works.mosStat, label: t.works.mosStatLabel };
+                  : project.id === "toeic-desk"
+                    ? { num: t.works.toeicStat, label: t.works.toeicStatLabel }
+                    : { num: t.works.mosStat, label: t.works.mosStatLabel };
 
               return (
                 <ScrollDepthStage key={project.id} className="h-full">
-                  <article className="stage-panel relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-md p-5 transition-colors duration-200 hover:border-[var(--border-strong)] sm:gap-8 sm:p-8 lg:p-10">
+                  <article className="stage-panel relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-md p-5 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-7 lg:p-6 xl:p-7">
                     {/* Subtle rotated corner platform watermark */}
-                    {project.id === "mos-desk" ? (
-                      <WindowsWatermark className="widget-hide absolute -right-5 -top-5 z-0 h-32 w-32 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-40 sm:w-40" />
+                    {isWindowsDesktop ? (
+                      <WindowsWatermark className="widget-hide absolute -right-5 -top-5 z-0 h-28 w-28 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-36 lg:h-28 lg:w-28 xl:h-32 xl:w-32" />
                     ) : (
-                      <CrossPlatformWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-32 w-36 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-40 sm:w-44" />
+                      <CrossPlatformWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-28 w-32 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-40 lg:h-28 lg:w-32 xl:h-32 xl:w-36" />
                     )}
 
-                    <div className="relative z-10 flex flex-col gap-5 sm:gap-6">
+                    <div className="relative z-10 flex flex-1 flex-col gap-5">
                       <div className="flex items-center justify-between gap-3 font-mono text-xs tabular-nums text-[var(--text-muted)]">
                         <span className="text-[var(--accent)]">
                           {indexLabel} - {project.category}
                         </span>
                         <span className="flex items-center gap-2">
-                          {project.id === "ontap-gplx" ? (
+                          {isWindowsDesktop ? (
+                            <span
+                              className="inline-flex items-center text-[var(--text-muted)]"
+                              title={
+                                locale === "vi"
+                                  ? "Ứng dụng máy tính Windows"
+                                  : "Windows Desktop App"
+                              }
+                            >
+                              <WindowsIcon className="h-3.5 w-3.5" />
+                            </span>
+                          ) : isMultiPlatformNative ? (
+                            <span
+                              className="inline-flex items-center gap-1.5 text-[var(--text-muted)]"
+                              title={
+                                locale === "vi"
+                                  ? "Hỗ trợ Web / Android / Windows"
+                                  : "Available on Web / Android / Windows"
+                              }
+                            >
+                              <Globe className="h-3.5 w-3.5" strokeWidth={1.6} />
+                              <AndroidIcon className="h-3.5 w-3.5" />
+                              <WindowsIcon className="h-3 w-3" />
+                            </span>
+                          ) : (
                             <span
                               className="inline-flex items-center gap-1.5 text-[var(--text-muted)]"
                               title={
@@ -298,27 +397,16 @@ export function WorksSection() {
                               <Tablet className="h-3.5 w-3.5" strokeWidth={1.5} />
                               <Monitor className="h-3.5 w-3.5" strokeWidth={1.5} />
                             </span>
-                          ) : (
-                            <span
-                              className="inline-flex items-center text-[var(--text-muted)]"
-                              title={
-                                locale === "vi"
-                                  ? "Ứng dụng máy tính Windows"
-                                  : "Windows Desktop App"
-                              }
-                            >
-                              <WindowsIcon className="h-3.5 w-3.5" />
-                            </span>
                           )}
                           <span aria-hidden="true">-</span>
                           <span>{project.year}</span>
                         </span>
                       </div>
 
-                      <div className="flex items-start justify-between gap-3 sm:gap-4">
-                        <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+                      <div className="flex items-start justify-between gap-3 lg:flex-col lg:gap-3.5 xl:flex-row xl:items-start xl:justify-between xl:gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
                           {project.logoImage ? (
-                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1.5 sm:h-14 sm:w-14">
+                            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1.5 sm:h-12 sm:w-12">
                               <div className="relative h-full w-full">
                                 <Image
                                   src={project.logoImage}
@@ -330,26 +418,26 @@ export function WorksSection() {
                               </div>
                             </div>
                           ) : null}
-                          <h3 className="font-display truncate text-2xl font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-3xl">
+                          <h3 className="font-display truncate text-2xl font-medium tracking-[-0.025em] text-[var(--text-primary)] lg:text-[1.45rem] xl:text-[1.35rem] 2xl:text-[1.65rem]">
                             {project.title[locale]}
                           </h3>
                         </div>
 
-                        <div className="widget-hide shrink-0 text-right">
-                          <p className="font-display text-[clamp(1.75rem,6vw,3.5rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)]">
+                        <div className="widget-hide shrink-0 text-right lg:flex lg:items-baseline lg:gap-2.5 lg:text-left xl:block xl:text-right">
+                          <p className="font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)] lg:text-[2rem] xl:text-[1.75rem] 2xl:text-[2.25rem]">
                             {bigMetric.num}
                           </p>
-                          <p className="mt-1 max-w-[120px] font-mono text-[10px] leading-snug text-[var(--text-muted)] sm:max-w-none sm:text-[11px]">
+                          <p className="mt-1 max-w-[130px] font-mono text-[10px] leading-snug text-[var(--text-muted)] sm:max-w-none sm:text-[11px] lg:mt-0 xl:mt-1 xl:max-w-[125px] xl:text-[10px] 2xl:max-w-[165px] 2xl:text-[11px]">
                             {bigMetric.label}
                           </p>
                         </div>
                       </div>
 
-                      <p className="text-[15px] leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                      <p className="text-[15px] leading-relaxed text-[var(--text-secondary)]">
                         {project.tagline[locale]}
                       </p>
 
-                      <div className="widget-hide flex flex-col gap-1.5 border-y border-[var(--border-hairline)] py-3 sm:gap-2 sm:py-3.5">
+                      <div className="widget-hide mt-auto flex flex-col gap-1.5 border-y border-[var(--border-hairline)] py-3 sm:gap-2 sm:py-3.5">
                         <p className="font-mono text-[11px] leading-relaxed tabular-nums text-[var(--text-primary)] sm:text-xs">
                           {project.highlights[locale].join(" - ")}
                         </p>
@@ -359,72 +447,98 @@ export function WorksSection() {
                       </div>
                     </div>
 
-                    <div className="relative z-10 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
-                      <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-                        {project.downloadUrl ? (
-                          <a
-                            href={project.downloadUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                    <div className="relative z-10 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5">
+                      {project.liveUrl && project.downloadUrl && project.androidDownloadUrl ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => openProject(project)}
                             className={cn(
                               buttonVariants({ variant: "default", size: "default" }),
-                              "w-full sm:w-auto"
+                              "w-full sm:w-auto lg:h-9 lg:px-3.5 lg:text-xs"
                             )}
                           >
-                            <Download className="h-4 w-4" strokeWidth={1.5} />
-                            <span>{t.works.downloadExe}</span>
-                          </a>
-                        ) : project.liveUrl ? (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className={cn(
-                              buttonVariants({ variant: "default", size: "default" }),
-                              "w-full sm:w-auto"
-                            )}
-                          >
-                            <span>{t.works.openLive}</span>
-                            <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                          </a>
-                        ) : null}
+                            <span>{t.works.inspectHint}</span>
+                          </button>
+                          <span className="hidden font-mono text-[11px] text-[var(--text-muted)] sm:inline-block">
+                            Web / Android / Windows
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+                            {project.downloadUrl ? (
+                              <a
+                                href={project.downloadUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={cn(
+                                  buttonVariants({ variant: "default", size: "default" }),
+                                  "w-full sm:w-auto lg:h-9 lg:px-3 lg:text-xs"
+                                )}
+                              >
+                                <Download className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.5} />
+                                <span>{t.works.downloadExe}</span>
+                              </a>
+                            ) : project.liveUrl ? (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={cn(
+                                  buttonVariants({ variant: "default", size: "default" }),
+                                  "w-full sm:w-auto lg:h-9 lg:px-3 lg:text-xs"
+                                )}
+                              >
+                                <span>{t.works.openLive}</span>
+                                <ArrowUpRight className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.5} />
+                              </a>
+                            ) : null}
 
-                        <div className="grid grid-cols-2 gap-2.5 sm:contents">
-                          {project.repoUrl ? (
-                            <a
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                            <div
                               className={cn(
-                                buttonVariants({ variant: "outline", size: "default" }),
-                                "w-full sm:w-auto"
+                                project.repoUrl
+                                  ? "grid grid-cols-2 gap-2.5 sm:contents"
+                                  : "sm:contents"
                               )}
                             >
-                              <GitHubIcon className="h-4 w-4" />
-                              <span>{t.works.sourceCode}</span>
-                            </a>
-                          ) : null}
+                              {project.repoUrl ? (
+                                <a
+                                  href={project.repoUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className={cn(
+                                    buttonVariants({ variant: "outline", size: "default" }),
+                                    "w-full sm:w-auto lg:h-9 lg:px-3 lg:text-xs"
+                                  )}
+                                >
+                                  <GitHubIcon className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
+                                  <span>{t.works.sourceCode}</span>
+                                </a>
+                              ) : null}
+
+                              <button
+                                type="button"
+                                onClick={() => openProject(project)}
+                                className={cn(
+                                  buttonVariants({ variant: "outline", size: "default" }),
+                                  "w-full sm:hidden"
+                                )}
+                              >
+                                {t.works.inspectHint}
+                              </button>
+                            </div>
+                          </div>
 
                           <button
                             type="button"
-                            onClick={() => setActiveProject(project)}
-                            className={cn(
-                              buttonVariants({ variant: "outline", size: "default" }),
-                              "w-full sm:hidden"
-                            )}
+                            onClick={() => openProject(project)}
+                            className="hidden cursor-pointer font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)] sm:inline-block"
                           >
                             {t.works.inspectHint}
                           </button>
-                        </div>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => setActiveProject(project)}
-                        className="hidden cursor-pointer font-mono text-xs text-[var(--text-secondary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 hover:text-[var(--text-primary)] sm:inline-block"
-                      >
-                        {t.works.inspectHint}
-                      </button>
+                        </>
+                      )}
                     </div>
                   </article>
                 </ScrollDepthStage>
@@ -441,7 +555,7 @@ export function WorksSection() {
           if (!open) setActiveProject(null);
         }}
       >
-        <DialogContent>
+        <DialogContent className="sm:max-w-2xl">
           {activeProject ? (
             <>
               <DialogHeader>
@@ -456,55 +570,142 @@ export function WorksSection() {
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="mt-5 flex flex-col gap-4">
-                {activeProject.coverImage ? (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-[#07090e]">
-                    <Image
-                      src={activeProject.coverImage}
-                      alt={activeProject.title[locale]}
-                      fill
-                      unoptimized
-                      className="object-cover object-center"
-                    />
+              {hasInstallGuide ? (
+                <div className="mt-4 flex gap-5 border-b border-[var(--border-hairline)]">
+                  <button
+                    type="button"
+                    onClick={() => setModalTab("overview")}
+                    className={cn(
+                      "-mb-px cursor-pointer border-b-2 pb-2.5 text-xs font-medium transition-colors duration-150",
+                      modalTab === "overview"
+                        ? "border-[var(--text-primary)] text-[var(--text-primary)]"
+                        : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    {t.works.overviewTab}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setModalTab("install")}
+                    className={cn(
+                      "-mb-px cursor-pointer border-b-2 pb-2.5 text-xs font-medium transition-colors duration-150",
+                      modalTab === "install"
+                        ? "border-[var(--text-primary)] text-[var(--text-primary)]"
+                        : "border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    {t.works.installTab}
+                  </button>
+                </div>
+              ) : null}
+
+              <div className={cn(hasInstallGuide ? "mt-4" : "mt-5", "flex flex-col gap-4")}>
+                {modalTab === "install" && hasInstallGuide && activeGuide ? (
+                  <div className="flex flex-col gap-4">
+                    {installGuides.length > 1 ? (
+                      <div className="flex flex-wrap gap-2">
+                        {installGuides.map((guide) => {
+                          const isActive = guide.id === activeGuide.id;
+                          return (
+                            <button
+                              key={guide.id}
+                              type="button"
+                              onClick={() => setSelectedPlatform(guide.id)}
+                              className={cn(
+                                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 font-mono text-xs transition-colors duration-150",
+                                isActive
+                                  ? "border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+                                  : "border-[var(--border-hairline)] bg-transparent text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+                              )}
+                            >
+                              {renderPlatformIcon(guide.id)}
+                              <span>{guide.label[locale]}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--text-primary)]">
+                        {renderPlatformIcon(activeGuide.id)}
+                        <span>{activeGuide.label[locale]}</span>
+                      </div>
+                    )}
+
+                    {activeGuide.id === "pwa" || activeGuide.id === "ios" ? (
+                      <IosInstallIllustration
+                        appName={activeProject.title[locale]}
+                        domain={getDisplayDomain(activeProject.liveUrl)}
+                        logoImage={activeProject.logoImage}
+                      />
+                    ) : (
+                      <ol className="flex flex-col gap-3">
+                        {activeGuide.steps[locale].map((step, index) => (
+                          <li
+                            key={index}
+                            className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-secondary)]"
+                          >
+                            <span className="mt-0.5 shrink-0 font-mono text-xs tabular-nums text-[var(--accent)]">
+                              {String(index + 1).padStart(2, "0")}
+                            </span>
+                            <span>{step}</span>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+
+                    {activeGuide.note ? (
+                      <p className="border-t border-[var(--border-hairline)] pt-3 text-xs leading-relaxed text-[var(--text-muted)]">
+                        <span className="font-mono text-[var(--text-secondary)]">
+                          {t.works.installNoteLabel}:
+                        </span>{" "}
+                        {activeGuide.note[locale]}
+                      </p>
+                    ) : null}
                   </div>
-                ) : null}
+                ) : (
+                  <>
+                    {activeProject.coverImage ? (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm bg-[#07090e]">
+                        <Image
+                          src={activeProject.coverImage}
+                          alt={activeProject.title[locale]}
+                          fill
+                          unoptimized
+                          className="object-cover object-center"
+                        />
+                      </div>
+                    ) : null}
 
-                <div className="border-y border-[var(--border-hairline)] py-4">
-                  <p className="mb-1.5 font-mono text-xs text-[var(--text-muted)]">
-                    {t.works.overviewLabel}
-                  </p>
-                  <p className="text-sm leading-[1.7] text-[var(--text-secondary)]">
-                    {activeProject.overview[locale]}
-                  </p>
-                </div>
+                    <div
+                      className={cn(
+                        "border-b border-[var(--border-hairline)] pb-4",
+                        !hasInstallGuide && "border-t pt-4"
+                      )}
+                    >
+                      <p className="mb-1.5 font-mono text-xs text-[var(--text-muted)]">
+                        {t.works.overviewLabel}
+                      </p>
+                      <p className="text-sm leading-[1.7] text-[var(--text-secondary)]">
+                        {activeProject.overview[locale]}
+                      </p>
+                    </div>
 
-                <div>
-                  <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
-                    {t.works.stackLabel}
-                  </p>
-                  <p className="font-mono text-xs text-[var(--text-primary)]">
-                    {activeProject.stack.join(" - ")}
-                  </p>
-                </div>
+                    <div>
+                      <p className="mb-1 font-mono text-xs text-[var(--text-muted)]">
+                        {t.works.stackLabel}
+                      </p>
+                      <p className="font-mono text-xs text-[var(--text-primary)]">
+                        {activeProject.stack.join(" - ")}
+                      </p>
+                    </div>
+                  </>
+                )}
 
                 {activeProject.liveUrl ||
                 activeProject.downloadUrl ||
+                activeProject.androidDownloadUrl ||
                 activeProject.repoUrl ? (
                   <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-4">
-                    {activeProject.downloadUrl ? (
-                      <a
-                        href={activeProject.downloadUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={cn(
-                          buttonVariants({ variant: "default", size: "sm" })
-                        )}
-                      >
-                        <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
-                        <span>{t.works.downloadExe}</span>
-                      </a>
-                    ) : null}
-
                     {activeProject.liveUrl ? (
                       <a
                         href={activeProject.liveUrl}
@@ -520,6 +721,37 @@ export function WorksSection() {
                             : t.works.openLive}
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      </a>
+                    ) : null}
+
+                    {activeProject.downloadUrl ? (
+                      <a
+                        href={activeProject.downloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          buttonVariants({
+                            variant: activeProject.liveUrl ? "outline" : "default",
+                            size: "sm",
+                          })
+                        )}
+                      >
+                        <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>{t.works.downloadExe}</span>
+                      </a>
+                    ) : null}
+
+                    {activeProject.androidDownloadUrl ? (
+                      <a
+                        href={activeProject.androidDownloadUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          buttonVariants({ variant: "outline", size: "sm" })
+                        )}
+                      >
+                        <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>{t.works.downloadApk}</span>
                       </a>
                     ) : null}
 

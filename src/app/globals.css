@@ -46,6 +46,13 @@
     overflow-x: clip;
   }
 
+  /* Radix Dialog locks scroll on body[data-scroll-locked], which stops
+     propagating to the viewport when html sets overflow-x: clip. */
+  html:has(body[data-scroll-locked]) {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+
   @supports (-moz-appearance: none) {
     html {
       scrollbar-width: thin;

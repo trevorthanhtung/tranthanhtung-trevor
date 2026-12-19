@@ -16,6 +16,20 @@ export interface SocialLink {
   primary?: boolean;
 }
 
+export type InstallPlatformId =
+  | "windows"
+  | "android"
+  | "pwa"
+  | "ios"
+  | "android-pc";
+
+export interface InstallGuidePlatform {
+  id: InstallPlatformId;
+  label: LocalizedText;
+  steps: LocalizedArray;
+  note?: LocalizedText;
+}
+
 export interface LabProject {
   id: string;
   slug: string;
@@ -31,7 +45,9 @@ export interface LabProject {
   stack: string[];
   liveUrl?: string;
   downloadUrl?: string;
+  androidDownloadUrl?: string;
   repoUrl?: string;
+  installGuide?: InstallGuidePlatform[];
 }
 
 export interface EducationInfo {
@@ -161,12 +177,12 @@ export const portfolioConfig: PortfolioConfig = {
       en: "Ho Chi Minh City - Open to internships & opportunities",
     },
     bio: {
-      vi: "Mình là Trần Thanh Tùng (2005), sinh viên Toán Ứng Dụng tại TDTU. Ngoài giờ học, mình viết kịch bản cho kênh kể chuyện tiệm đêm. và phát triển hai ứng dụng tự học OnTapGPLX cùng MOS Desk.",
-      en: "I'm Tran Thanh Tung (2005), an Applied Mathematics student at TDTU. Outside classes, I write stories for the tiệm đêm. channel and build two study apps: OnTapGPLX and MOS Desk.",
+      vi: "Mình là Trần Thanh Tùng (2005), sinh viên Toán Ứng Dụng tại TDTU. Ngoài giờ học, mình viết kịch bản cho kênh kể chuyện tiệm đêm. và phát triển ba ứng dụng tự học OnTapGPLX, MOS Desk cùng TOEIC Desk.",
+      en: "I'm Tran Thanh Tung (2005), an Applied Mathematics student at TDTU. Outside classes, I write stories for the tiệm đêm. channel and build three study apps: OnTapGPLX, MOS Desk, and TOEIC Desk.",
     },
     aboutStory: {
-      vi: "Trang web này là nơi mình lưu lại những dự án cá nhân đang làm trong thời gian học tại TDTU - từ kênh kể chuyện tiệm đêm. đến hai ứng dụng ôn thi OnTapGPLX và MOS Desk. Mình vẫn đang học hỏi thêm mỗi ngày; nếu có cơ hội thực tập hay công việc phù hợp, mình rất mong được kết nối và trao đổi thêm.",
-      en: "This site gathers the personal projects I'm working on while studying at TDTU - from the tiệm đêm. storytelling channel to two study apps, OnTapGPLX and MOS Desk. I'm still learning every day and open to internship or work opportunities where I can contribute and grow.",
+      vi: "Trang web này là nơi mình lưu lại những dự án cá nhân đang làm trong thời gian học tại TDTU - từ kênh kể chuyện tiệm đêm. đến ba ứng dụng ôn thi OnTapGPLX, MOS Desk và TOEIC Desk. Mình vẫn đang học hỏi thêm mỗi ngày; nếu có cơ hội thực tập hay công việc phù hợp, mình rất mong được kết nối và trao đổi thêm.",
+      en: "This site gathers the personal projects I'm working on while studying at TDTU - from the tiệm đêm. storytelling channel to three study apps: OnTapGPLX, MOS Desk, and TOEIC Desk. I'm still learning every day and open to internship or work opportunities where I can contribute and grow.",
     },
     socials: [
       {
@@ -273,6 +289,40 @@ export const portfolioConfig: PortfolioConfig = {
       coverImage: "",
       liveUrl: "https://on-tap-gplx.vercel.app",
       repoUrl: "https://github.com/trevorthanhtung/OnTapGPLX",
+      installGuide: [
+        {
+          id: "ios",
+          label: { vi: "iPhone / iPad", en: "iPhone / iPad" },
+          steps: {
+            vi: [
+              "Nhấn Mở trang bên dưới để truy cập on-tap-gplx.vercel.app bằng trình duyệt Safari.",
+              "Nhấn nút Chia sẻ (ô vuông có mũi tên hướng lên) ở thanh công cụ bên dưới.",
+              "Cuộn xuống chọn Thêm vào Màn hình chính rồi nhấn Thêm để mở toàn màn hình và ôn tập offline.",
+            ],
+            en: [
+              "Tap Visit site below to open on-tap-gplx.vercel.app in Safari.",
+              "Tap the Share button on the bottom toolbar.",
+              "Scroll down, select Add to Home Screen, and tap Add for full-screen offline access.",
+            ],
+          },
+        },
+        {
+          id: "android-pc",
+          label: { vi: "Android & PC", en: "Android & PC" },
+          steps: {
+            vi: [
+              "Nhấn Mở trang bên dưới để truy cập on-tap-gplx.vercel.app trên Chrome hoặc Edge.",
+              "Trên Android: mở menu trình duyệt (3 chấm góc phải) -> chọn Cài đặt ứng dụng hoặc Thêm vào màn hình chính.",
+              "Trên Windows/macOS: nhấn biểu tượng Cài đặt trên thanh địa chỉ để ghim app học offline như ứng dụng độc lập.",
+            ],
+            en: [
+              "Click Visit site below to open on-tap-gplx.vercel.app in Chrome or Edge.",
+              "On Android: open the browser menu (three dots) -> tap Install app or Add to Home screen.",
+              "On Windows/macOS: click the Install icon in the address bar to pin it as a standalone offline app.",
+            ],
+          },
+        },
+      ],
     },
     {
       id: "mos-desk",
@@ -303,6 +353,124 @@ export const portfolioConfig: PortfolioConfig = {
       downloadUrl:
         "https://github.com/trevorthanhtung/MOS-Desk-Releases/releases/latest/download/MOS-Desk-Setup-x64.exe",
       repoUrl: "https://github.com/trevorthanhtung/MOS-Desk",
+      installGuide: [
+        {
+          id: "windows",
+          label: { vi: "Windows (.exe)", en: "Windows (.exe)" },
+          steps: {
+            vi: [
+              "Đảm bảo máy tính chạy Windows 10/11 (64-bit) và đã cài sẵn Microsoft Office 2016, 2019 hoặc 365 (Word, Excel, PowerPoint).",
+              "Nhấn nút Tải Windows (.exe) bên dưới để tải bộ cài MOS-Desk-Setup-x64.exe.",
+              "Mở file vừa tải. Nếu hiện Windows SmartScreen, chọn More info (Thông tin thêm) rồi bấm Run anyway (Vẫn chạy).",
+              "Hoàn tất cài đặt và mở MOS Desk để luyện trực tiếp song song với Office thật, tự chấm điểm offline.",
+            ],
+            en: [
+              "Make sure your PC runs Windows 10/11 (64-bit) with Microsoft Office 2016, 2019, or 365 (Word, Excel, PowerPoint) installed.",
+              "Click Download (.exe) below to download MOS-Desk-Setup-x64.exe.",
+              "Run the installer. If Windows SmartScreen prompts, click More info and then Run anyway.",
+              "Finish setup and launch MOS Desk to practice offline alongside live Office with local auto-grading.",
+            ],
+          },
+          note: {
+            vi: "Cảnh báo SmartScreen chỉ xuất hiện do bộ cài cá nhân chưa mua chữ ký số trả phí; mã nguồn mở công khai trên GitHub.",
+            en: "SmartScreen appears only because this personal release is unsigned; full source code is public on GitHub.",
+          },
+        },
+      ],
+    },
+    {
+      id: "toeic-desk",
+      slug: "toeic-desk",
+      featured: false,
+      year: "2026",
+      category: "Web & Native",
+      title: {
+        vi: "TOEIC Desk",
+        en: "TOEIC Desk",
+      },
+      tagline: {
+        vi: "App ôn TOEIC Listening & Reading (10 - 990) không quảng cáo - phòng thi máy CBT 7 Part, audio 4 giọng, từ vựng FSRS và học offline trên Web, Windows & Android.",
+        en: "Ad-free TOEIC Listening & Reading (10 - 990) trainer with 7-part CBT simulation, 4-accent audio, FSRS vocab review, and offline support across Web, Windows & Android.",
+      },
+      highlights: {
+        vi: ["1,938 câu & 6 đề Full", "1,745 từ FSRS", "417 file audio", "PWA - Windows - Android"],
+        en: ["1,938 Items & 6 Full Tests", "1,745 FSRS Words", "417 Audio Tracks", "PWA - Windows - Android"],
+      },
+      overview: {
+        vi: "Mình xây dựng TOEIC Desk để tự luyện thi TOEIC 2 kỹ năng trên máy sát trải nghiệm phòng thi IIG CBT mà không bị quảng cáo làm xao nhãng. Ứng dụng gom 1,938 câu hỏi phủ đủ 7 Part (gồm 6 đề Full 200 câu không trùng lặp, 2 Mini Test 100 câu và bài test đầu vào 30 câu), 417 file audio MP3 4 giọng, 1,745 từ vựng nhắc lịch bằng FSRS cùng cẩm nang lộ trình 0 - 990 (60 cặp paraphrase, 45 họ từ Part 5, 12 công thức ngữ pháp). Chạy đa nền tảng từ một codebase duy nhất: Web/PWA cho iPhone & trình duyệt (đồng bộ đám mây Firebase), bộ cài Windows (.exe) hỗ trợ tự cập nhật 1 chạm và ứng dụng Android (.apk) học offline hoàn toàn.",
+        en: "Built for focused, ad-free TOEIC Listening & Reading practice modeled after the IIG computer-based test. It bundles 1,938 questions across all 7 parts (including 6 non-overlapping 200-question full tests, 2 mini tests, and a 30-question diagnostic), 417 multi-accent MP3 audio tracks, 1,745 FSRS spaced-repetition vocabulary items, and a 0 - 990 study guide (60 paraphrase pairs, 45 Part 5 word families, and 12 grammar rules). Ships from a single codebase across Web/PWA (iOS & browsers with Firebase cloud sync), Windows (.exe with 1-click auto-updates), and offline Android (.apk) via Tauri.",
+      },
+      stack: ["React", "TypeScript", "Vite", "Firebase", "PWA", "Tauri"],
+      logoImage: "/images/toeic-desk-logo.png",
+      coverImage: "",
+      liveUrl: "https://toeic-desk.web.app",
+      downloadUrl:
+        "https://github.com/trevorthanhtung/toeic-desk-releases/releases/latest/download/TOEIC-Desk-Setup-x64.exe",
+      androidDownloadUrl:
+        "https://github.com/trevorthanhtung/toeic-desk-releases/releases/latest/download/TOEIC-Desk-Android-arm64.apk",
+      repoUrl: "",
+      installGuide: [
+        {
+          id: "windows",
+          label: { vi: "Windows (.exe)", en: "Windows (.exe)" },
+          steps: {
+            vi: [
+              "Nhấn nút Tải Windows (.exe) bên dưới để tải bộ cài TOEIC-Desk-Setup-x64.exe (Windows 10/11 64-bit).",
+              "Mở file vừa tải. Nếu hiện hộp thoại Windows SmartScreen, chọn More info (Thông tin thêm) rồi bấm Run anyway (Vẫn chạy).",
+              "Hoàn tất cài đặt và mở TOEIC Desk; các bản cập nhật sau có thể cài trực tiếp 1 chạm ngay trong ứng dụng.",
+            ],
+            en: [
+              "Click Download (.exe) below to get TOEIC-Desk-Setup-x64.exe (Windows 10/11 64-bit).",
+              "Run the installer. If Windows SmartScreen appears, click More info and then Run anyway.",
+              "Finish setup and open TOEIC Desk; future updates can be installed in one click inside the app.",
+            ],
+          },
+          note: {
+            vi: "Cảnh báo SmartScreen chỉ xuất hiện do bộ cài cá nhân chưa đăng ký chữ ký số thương mại trả phí.",
+            en: "SmartScreen appears only because this personal installer is not signed with a paid commercial certificate.",
+          },
+        },
+        {
+          id: "android",
+          label: { vi: "Android (.apk)", en: "Android (.apk)" },
+          steps: {
+            vi: [
+              "Nhấn nút Tải Android (.apk) bên dưới để tải file TOEIC-Desk-Android-arm64.apk về máy.",
+              "Mở file .apk vừa tải. Nếu máy hỏi quyền, bật cho phép Cài đặt ứng dụng không rõ nguồn gốc cho trình duyệt hoặc ứng dụng Tệp.",
+              "Xác nhận cài đặt (nếu Play Protect hỏi, chọn Vẫn cài đặt) rồi mở TOEIC Desk để luyện thi offline hoàn toàn.",
+            ],
+            en: [
+              "Tap Android (.apk) below to download TOEIC-Desk-Android-arm64.apk onto your device.",
+              "Open the downloaded .apk file. If prompted, allow Install unknown apps for your browser or Files app.",
+              "Confirm installation (tap Install anyway if Play Protect asks) and launch TOEIC Desk fully offline.",
+            ],
+          },
+          note: {
+            vi: "Dành cho máy Android 64-bit; nếu không muốn cài file .apk, bạn có thể dùng trực tiếp bản Web/PWA.",
+            en: "Built for 64-bit Android devices; if you prefer not to sideload an APK, use the Web/PWA version instead.",
+          },
+        },
+        {
+          id: "pwa",
+          label: { vi: "iOS & Web", en: "iOS & Web" },
+          steps: {
+            vi: [
+              "Nhấn Mở trang bên dưới để truy cập toeic-desk.web.app bằng Safari (iPhone/iPad) hoặc Chrome/Edge.",
+              "Trên iPhone/iPad (Safari): làm theo minh họa bên trên cho phiên bản iOS của bạn.",
+              "Trên máy tính (Chrome/Edge): nhấn biểu tượng Cài đặt trên thanh địa chỉ để ghim app học offline và đồng bộ Firebase.",
+            ],
+            en: [
+              "Click Visit site below to open toeic-desk.web.app in Safari (iPhone/iPad) or Chrome/Edge.",
+              "On iPhone/iPad (Safari): follow the visual steps above for your iOS version.",
+              "On desktop (Chrome/Edge): click Install app in the address bar to pin it with offline cache and Firebase sync.",
+            ],
+          },
+          note: {
+            vi: "Trên máy tính (Chrome/Edge): nhấn Mở trang -> bấm biểu tượng Cài đặt trên thanh địa chỉ để ghim app học offline và đồng bộ Firebase.",
+            en: "On desktop (Chrome/Edge): click Visit site -> press the Install icon in the address bar for offline cache and Firebase sync.",
+          },
+        },
+      ],
     },
   ],
 

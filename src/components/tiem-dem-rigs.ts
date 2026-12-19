@@ -1041,7 +1041,7 @@ export function drawTungRig(
   ctx.restore(); // character root
 }
 
-// === TÍ MEO (Official Tiệm Đêm Charcoal-Black Bobtail Cat) ===
+// === TÍ MEO (Official Tiệm Đêm Void-Black Bobtail Cat - Engine v2) ===
 export function drawTiMeoRig(
   ctx: CanvasRenderingContext2D,
   phys: ActorPhysics,
@@ -1056,13 +1056,14 @@ export function drawTiMeoRig(
   const isAirborne = phys.mode === "drag" || phys.mode === "fall";
   const breath =
     reducedMotion || isAirborne ? 0 : Math.sin(animT * 2.1) * 2.0;
-  const tailWag = reducedMotion ? 0 : Math.sin(animT * 3.8) * 3.5;
+  const tailWag = reducedMotion ? 0 : Math.sin(animT * 3.4) * 3.0;
   const earTwitch = reducedMotion
     ? 0
-    : Math.pow(Math.max(0, Math.sin(animT * 1.7 + 1.2)), 14) * 0.14;
+    : Math.pow(Math.max(0, Math.sin(animT * 1.7 + 1.2)), 14) * 0.12;
 
   const fur = "#211e1d";
-  const celShadow = "rgba(0, 0, 0, 0.22)";
+  const catOutline = "#121111";
+  const celShadow = "rgba(0, 0, 0, 0.24)";
   const innerEar = "#5c493e";
   const eyeGold = "#e4dc58";
 
@@ -1119,13 +1120,13 @@ export function drawTiMeoRig(
     ctx.restore();
   }
 
-  // Stubby bobtail pom-pom
+  // Outlined stubby bobtail pom-pom peeking neatly beside right hip
   ctx.beginPath();
-  ctx.arc(52 + tailWag * 0.7, -24 + breath * 0.2, 16, 0, Math.PI * 2);
+  ctx.arc(52 + tailWag * 0.65, -24 + breath * 0.2, 16, 0, Math.PI * 2);
   ctx.fillStyle = fur;
   ctx.fill();
   ctx.lineWidth = 4.8;
-  ctx.strokeStyle = OUTLINE;
+  ctx.strokeStyle = catOutline;
   ctx.stroke();
 
   // Sitting hind haunches
@@ -1139,15 +1140,15 @@ export function drawTiMeoRig(
     ctx.fillStyle = fur;
     ctx.fill();
     ctx.lineWidth = 4.8;
-    ctx.strokeStyle = OUTLINE;
+    ctx.strokeStyle = catOutline;
     ctx.stroke();
     ctx.restore();
   });
 
   // Neck bridge
-  drawRoundedRect(ctx, -15, -158 + breath, 30, 24, 10, fur, OUTLINE, 4.6);
+  drawRoundedRect(ctx, -15, -158 + breath, 30, 24, 10, fur, catOutline, 4.6);
 
-  // Modular sitting torso
+  // Modular sitting torso + flat right-side cel-shading
   const traceTorso = () => {
     ctx.beginPath();
     ctx.moveTo(-29, -142 + breath);
@@ -1169,23 +1170,23 @@ export function drawTiMeoRig(
   traceTorso();
   ctx.lineWidth = 5;
   ctx.lineJoin = "round";
-  ctx.strokeStyle = OUTLINE;
+  ctx.strokeStyle = catOutline;
   ctx.stroke();
 
-  // Front legs + paws
+  // Front legs + paws (raises right paw on wave/happy)
   [-16, 16].forEach((px, idx) => {
     if (isAirborne) {
       const dang = idx === 0 ? phys.legLAng : phys.legRAng;
       ctx.save();
       ctx.translate(px, -96);
       ctx.rotate(dang * 0.85);
-      drawRoundedRect(ctx, -10, 0, 20, 74, 9, fur, OUTLINE, 4.4);
+      drawRoundedRect(ctx, -10, 0, 20, 74, 9, fur, catOutline, 4.4);
       ctx.beginPath();
       ctx.ellipse(0, 74, 14, 9, 0, 0, Math.PI * 2);
       ctx.fillStyle = fur;
       ctx.fill();
       ctx.lineWidth = 4.4;
-      ctx.strokeStyle = OUTLINE;
+      ctx.strokeStyle = catOutline;
       ctx.stroke();
       ctx.restore();
       return;
@@ -1193,7 +1194,7 @@ export function drawTiMeoRig(
 
     if (idx === 1 && (expr === "wave" || expr === "happy")) {
       const waveX = 44 + (reducedMotion ? 0 : Math.sin(animT * 7.2) * 7);
-      ctx.strokeStyle = OUTLINE;
+      ctx.strokeStyle = catOutline;
       ctx.lineWidth = 24;
       ctx.lineCap = "round";
       ctx.beginPath();
@@ -1213,37 +1214,35 @@ export function drawTiMeoRig(
       ctx.fillStyle = fur;
       ctx.fill();
       ctx.lineWidth = 4.2;
-      ctx.strokeStyle = OUTLINE;
+      ctx.strokeStyle = catOutline;
       ctx.stroke();
       return;
     }
 
-    drawRoundedRect(ctx, px - 10, -92 + breath * 0.4, 20, 82, 9, fur, OUTLINE, 4.4);
+    drawRoundedRect(
+      ctx,
+      px - 10,
+      -92 + breath * 0.4,
+      20,
+      82,
+      9,
+      fur,
+      catOutline,
+      4.4
+    );
     ctx.beginPath();
     ctx.ellipse(px, -10, 14.5, 9.5, 0, 0, Math.PI * 2);
     ctx.fillStyle = fur;
     ctx.fill();
     ctx.lineWidth = 4.4;
-    ctx.strokeStyle = OUTLINE;
+    ctx.strokeStyle = catOutline;
     ctx.stroke();
   });
 
-  // Head
+  // Head group (Engine v2: tall wide-flared bat ears, 60x48 head, wide-staring lemon eyes, sculpted nose, derpy mouth, 3 sweeping whiskers)
   ctx.save();
   ctx.translate(0, -180 + breath);
   ctx.rotate(phys.headAng);
-
-  ctx.strokeStyle = OUTLINE;
-  ctx.lineWidth = 2.8;
-  ctx.lineCap = "round";
-  [-1, 1].forEach((dir) => {
-    ctx.beginPath();
-    ctx.moveTo(dir * 54, 4);
-    ctx.lineTo(dir * 69, 0);
-    ctx.moveTo(dir * 54, 12);
-    ctx.lineTo(dir * 68, 15);
-    ctx.stroke();
-  });
 
   const traceEar = (
     x1: number,
@@ -1265,64 +1264,80 @@ export function drawTiMeoRig(
     ctx.closePath();
   };
 
+  // Tall wide-flared pointed bat-like black cat ears + warm smoky-brown inner fur
   [-1, 1].forEach((dir) => {
     ctx.save();
     if (dir === 1) ctx.rotate(earTwitch);
-    traceEar(dir * 46, -12, dir * 50, -78, dir * 10, -42);
+    traceEar(dir * 50, -12, dir * 64, -86, dir * 12, -40);
     ctx.fillStyle = fur;
     ctx.fill();
     ctx.lineWidth = 4.8;
     ctx.lineJoin = "round";
-    ctx.strokeStyle = OUTLINE;
+    ctx.strokeStyle = catOutline;
     ctx.stroke();
 
-    traceEar(dir * 38, -20, dir * 42, -62, dir * 17, -37);
+    traceEar(dir * 42, -20, dir * 53, -69, dir * 19, -37);
     ctx.fillStyle = innerEar;
     ctx.fill();
     ctx.restore();
   });
 
+  // Rounded fuller 60x48 void-cat head + flat right-side cel-shadow
   ctx.beginPath();
-  ctx.ellipse(0, -2, 58, 48, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, -2, 60, 48, 0, 0, Math.PI * 2);
   ctx.fillStyle = fur;
   ctx.fill();
   ctx.save();
   ctx.clip();
   ctx.fillStyle = celShadow;
   ctx.beginPath();
-  ctx.ellipse(38, -2, 34, 54, 0, 0, Math.PI * 2);
+  ctx.ellipse(40, -2, 34, 54, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   ctx.beginPath();
-  ctx.ellipse(0, -2, 58, 48, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, -2, 60, 48, 0, 0, Math.PI * 2);
   ctx.lineWidth = 5;
-  ctx.strokeStyle = OUTLINE;
+  ctx.strokeStyle = catOutline;
   ctx.stroke();
 
-  ctx.strokeStyle = "rgba(226, 232, 240, 0.16)";
+  // Subtle single top-crown fur sheen
+  ctx.strokeStyle = "rgba(255, 250, 240, 0.09)";
   ctx.lineWidth = 2.4;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.arc(0, -2, 55, -Math.PI * 0.78, -Math.PI * 0.22);
+  ctx.moveTo(-26, -38);
+  ctx.quadraticCurveTo(0, -44, 26, -38);
   ctx.stroke();
 
   const catLook = clamp(lookDx, -1, 1) * 4.5;
   ctx.save();
   ctx.translate(catLook, 0);
 
-  ctx.fillStyle = "rgba(244, 114, 182, 0.20)";
+  // Soft puffy cat whisker pads flanking nose
+  ctx.fillStyle = "rgba(255, 245, 235, 0.06)";
   ctx.beginPath();
-  ctx.ellipse(-34, 13, 11, 6, 0, 0, Math.PI * 2);
+  ctx.ellipse(-14, 14, 15, 10.5, -0.1, 0, Math.PI * 2);
   ctx.fill();
   ctx.beginPath();
-  ctx.ellipse(34, 13, 11, 6, 0, 0, Math.PI * 2);
+  ctx.ellipse(14, 14, 15, 10.5, 0.1, 0, Math.PI * 2);
   ctx.fill();
 
+  if (expr === "happy") {
+    ctx.fillStyle = "rgba(244, 114, 182, 0.22)";
+    ctx.beginPath();
+    ctx.ellipse(-34, 13, 11, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(34, 13, 11, 6, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Iconic wide-staring pale lemon-yellow cat eyes (#e4dc58) with compact staring pupils
   const blink = !reducedMotion && expr !== "shock" && (animT + 2.1) % 4.0 > 3.86;
-  [-22, 22].forEach((ex, i) => {
+  [-22.5, 22.5].forEach((ex, i) => {
     const ey = -7;
-    const rx = 14.2;
-    const ry = 13.6;
+    const rx = 14.6;
+    const ry = 13.8;
     if (expr === "dizzy" || expr === "happy") {
       ctx.beginPath();
       ctx.moveTo(ex - rx * 0.84, ey + 3);
@@ -1351,59 +1366,163 @@ export function drawTiMeoRig(
     ctx.fill();
     ctx.save();
     ctx.clip();
+
+    // Subtle warm-olive outer iris depth ring
+    ctx.beginPath();
+    ctx.ellipse(ex, ey, rx - 0.8, ry - 0.8, 0, 0, Math.PI * 2);
+    ctx.lineWidth = 3.2;
+    ctx.strokeStyle = "rgba(138, 126, 30, 0.44)";
+    ctx.stroke();
+
     const isShock = expr === "shock";
     const jitX = isShock ? Math.sin(animT * 42 + i) * 1.3 : 0;
     const jitY = isShock ? Math.cos(animT * 38 + i) * 1.1 : 0;
-    const pupRx = isShock ? rx * 0.26 : rx * 0.54;
-    const pupRy = isShock ? ry * 0.54 : ry * 0.74;
+    const px = ex + jitX;
+    const py = ey - 0.4 + jitY;
+    const pupRx = isShock ? rx * 0.22 : rx * 0.36;
+    const pupRy = isShock ? ry * 0.34 : ry * 0.45;
     ctx.beginPath();
-    ctx.ellipse(ex + jitX, ey + jitY, pupRx, pupRy, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#14151a";
+    ctx.ellipse(px, py, pupRx, pupRy, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#141313";
     ctx.fill();
 
     ctx.beginPath();
-    ctx.arc(ex + jitX - rx * 0.22, ey + jitY - ry * 0.26, isShock ? 1.8 : 3.2, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff";
+    ctx.arc(
+      px - rx * 0.14,
+      py - ry * 0.16,
+      isShock ? 1.5 : 2.2,
+      0,
+      Math.PI * 2
+    );
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
     ctx.fill();
+    if (!isShock) {
+      ctx.beginPath();
+      ctx.arc(px + rx * 0.1, py + ry * 0.14, 1.0, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+      ctx.fill();
+    }
     ctx.restore();
+
+    ctx.beginPath();
+    ctx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2);
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = catOutline;
+    ctx.stroke();
     ctx.restore();
   });
 
+  // Sculpted charcoal cat nose with nostrils & top sheen
   ctx.beginPath();
-  ctx.moveTo(-5.2, 5.5);
-  ctx.lineTo(5.2, 5.5);
-  ctx.lineTo(0, 10.6);
+  ctx.moveTo(-7.2, 4.0);
+  ctx.quadraticCurveTo(0, 1.8, 7.2, 4.0);
+  ctx.quadraticCurveTo(6.4, 8.8, 0, 11.2);
+  ctx.quadraticCurveTo(-6.4, 8.8, -7.2, 4.0);
   ctx.closePath();
-  ctx.fillStyle = "#3f3f46";
+  ctx.fillStyle = "#363130";
   ctx.fill();
-
-  const showBlep = expr !== "shock" && expr !== "worry";
-  if (showBlep) {
-    ctx.beginPath();
-    ctx.ellipse(0, 19.5, 5.2, 6.2, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#fb7185";
-    ctx.fill();
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = OUTLINE;
-    ctx.stroke();
-  }
-  ctx.strokeStyle = "#d4d4d8";
-  ctx.lineWidth = 2.4;
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = catOutline;
+  ctx.stroke();
+  ctx.fillStyle = catOutline;
+  ctx.beginPath();
+  ctx.ellipse(-3.1, 6.8, 1.4, 0.9, 0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(3.1, 6.8, 1.4, 0.9, -0.3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = "rgba(255, 250, 240, 0.18)";
+  ctx.lineWidth = 1.3;
   ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(-3.6, 4.4);
+  ctx.quadraticCurveTo(0, 3.4, 3.6, 4.4);
+  ctx.stroke();
+
+  // Vertical philtrum line
+  ctx.strokeStyle = catOutline;
+  ctx.lineWidth = 2.0;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(0, 11.0);
+  ctx.lineTo(0, 16.0);
+  ctx.stroke();
+
+  // Real-photo Tí Meo mouth: slightly-parted blank staring mouth on idle/wave, happy :3 on happy, frown on worry/shock
   if (expr === "worry" || expr === "shock") {
+    ctx.strokeStyle = "#b8b0a8";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(-9, 19);
-    ctx.quadraticCurveTo(0, 13, 9, 19);
+    ctx.moveTo(-9.5, 20);
+    ctx.quadraticCurveTo(0, 14, 9.5, 20);
+    ctx.stroke();
+  } else if (expr === "happy") {
+    ctx.strokeStyle = "#b8b0a8";
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.arc(-6.4, 13.5, 6.4, 0.1 * Math.PI, 0.92 * Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(6.4, 13.5, 6.4, 0.08 * Math.PI, 0.9 * Math.PI);
     ctx.stroke();
   } else {
     ctx.beginPath();
-    ctx.arc(-6.4, 13.0, 6.4, 0.1 * Math.PI, 0.92 * Math.PI);
-    ctx.stroke();
+    ctx.ellipse(0, 18.8, 4.0, 2.8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#141111";
+    ctx.fill();
     ctx.beginPath();
-    ctx.arc(6.4, 13.0, 6.4, 0.08 * Math.PI, 0.9 * Math.PI);
+    ctx.ellipse(0, 20.0, 3.0, 1.9, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#a87d81";
+    ctx.fill();
+    ctx.strokeStyle = "#5c5550";
+    ctx.lineWidth = 2.0;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 16.0);
+    ctx.quadraticCurveTo(-5.8, 17.6, -12.0, 20.6);
+    ctx.moveTo(0, 16.0);
+    ctx.quadraticCurveTo(5.8, 17.6, 12.0, 20.6);
     ctx.stroke();
   }
+
+  // 3 fine graceful dual-tone sweeping whiskers fanning from each whisker pad
+  [-1, 1].forEach((dir) => {
+    ctx.strokeStyle = "rgba(40, 36, 34, 0.72)";
+    ctx.lineWidth = 1.9;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(dir * 26, 11);
+    ctx.quadraticCurveTo(dir * 52, 6, dir * 74, 8);
+    ctx.moveTo(dir * 27, 15);
+    ctx.quadraticCurveTo(dir * 54, 13, dir * 76, 18);
+    ctx.moveTo(dir * 25, 19);
+    ctx.quadraticCurveTo(dir * 48, 20, dir * 68, 28);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(226, 222, 216, 0.56)";
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(dir * 24, 11);
+    ctx.quadraticCurveTo(dir * 42, 8, dir * 56, 7);
+    ctx.moveTo(dir * 25, 15);
+    ctx.quadraticCurveTo(dir * 43, 14, dir * 57, 15);
+    ctx.moveTo(dir * 23, 19);
+    ctx.quadraticCurveTo(dir * 39, 20, dir * 53, 23);
+    ctx.stroke();
+  });
+
   ctx.restore();
+
+  // Subtle rim light hugging cleanly inside 60x48 head ellipse (never crossing ears)
+  ctx.strokeStyle = "rgba(226, 232, 240, 0.14)";
+  ctx.lineWidth = 2.0;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.ellipse(0, -2, 58, 46, 0, -Math.PI * 0.76, -Math.PI * 0.24);
+  ctx.stroke();
+
   ctx.restore();
   ctx.restore();
 }

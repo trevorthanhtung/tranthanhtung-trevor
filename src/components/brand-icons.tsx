@@ -128,6 +128,30 @@ export function WindowsIcon({ className }: IconProps) {
   );
 }
 
+export function AndroidIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={cn("h-3.5 w-3.5", className)}
+    >
+      <path
+        d="M7.6 10.1 5.5 6.4M16.4 10.1 18.5 6.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M3.2 17.6A8.8 8.6 0 0 1 20.8 17.6H3.2ZM9.75 14a1.15 1.15 0 1 0-2.3 0a1.15 1.15 0 1 0 2.3 0ZM16.55 14a1.15 1.15 0 1 0-2.3 0a1.15 1.15 0 1 0 2.3 0Z"
+      />
+    </svg>
+  );
+}
+
 export function WindowsWatermark({ className }: IconProps) {
   return (
     <svg
