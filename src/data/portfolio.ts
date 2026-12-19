@@ -465,10 +465,6 @@ export const portfolioConfig: PortfolioConfig = {
               "On desktop (Chrome/Edge): click Install app in the address bar to pin it with offline cache and Firebase sync.",
             ],
           },
-          note: {
-            vi: "Trên máy tính (Chrome/Edge): nhấn Mở trang -> bấm biểu tượng Cài đặt trên thanh địa chỉ để ghim app học offline và đồng bộ Firebase.",
-            en: "On desktop (Chrome/Edge): click Visit site -> press the Install icon in the address bar for offline cache and Firebase sync.",
-          },
         },
       ],
     },

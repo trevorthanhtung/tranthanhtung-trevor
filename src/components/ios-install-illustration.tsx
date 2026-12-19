@@ -128,7 +128,7 @@ function MiniAppPage({
   return (
     <div
       className={cn(
-        "flex flex-1 flex-col gap-2 px-2.5 pt-2 transition-opacity",
+        "flex min-h-0 flex-1 flex-col gap-2 overflow-hidden px-2.5 pt-2 transition-opacity",
         dimmed && "opacity-40"
       )}
     >
@@ -199,20 +199,22 @@ function IosPhoneFrame({
   darkBg?: boolean;
 }) {
   return (
-    <div
-      className={cn(
-        "relative flex h-[224px] w-[152px] shrink-0 flex-col overflow-hidden rounded-[22px] border-[3px] border-zinc-900 shadow-[0_10px_24px_-12px_rgba(0,0,0,0.32)] ring-1 ring-inset ring-black/5 select-none dark:border-zinc-700 dark:ring-white/10 sm:h-[238px] sm:w-full",
-        darkBg
-          ? "bg-[#f2f2f7] dark:bg-[#1c1c1e]"
-          : "bg-white dark:bg-[#0b0d12]"
-      )}
-      style={{
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans), sans-serif',
-      }}
-    >
-      {children}
-      <HomeIndicator />
+    <div className="h-[228px] w-[154px] shrink-0 rounded-[24px] bg-zinc-900 p-[3px] shadow-[0_10px_24px_-12px_rgba(0,0,0,0.32)] select-none dark:bg-zinc-700 sm:h-[246px] sm:w-full">
+      <div
+        className={cn(
+          "relative flex h-full w-full flex-col overflow-hidden rounded-[21px] [clip-path:inset(0_round_21px)]",
+          darkBg
+            ? "bg-[#f2f2f7] dark:bg-[#1c1c1e]"
+            : "bg-white dark:bg-[#0b0d12]"
+        )}
+        style={{
+          fontFamily:
+            '-apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-sans), sans-serif',
+        }}
+      >
+        {children}
+        <HomeIndicator />
+      </div>
     </div>
   );
 }
@@ -268,7 +270,7 @@ export function IosInstallIllustration({
                 <MiniAppPage appName={appName} logoImage={logoImage} />
 
                 {/* Floating iOS 26 Liquid Glass bottom controls */}
-                <div className="relative z-20 mt-auto px-2 pb-[13px] pt-2">
+                <div className="relative z-20 shrink-0 px-2 pb-[15px] pt-2">
                   <div className="flex items-center gap-1.5">
                     {/* Back orb */}
                     <div className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full border border-black/10 bg-white/85 text-zinc-600 shadow-[0_2px_8px_rgba(0,0,0,0.08)] backdrop-blur-md dark:border-white/15 dark:bg-zinc-800/85 dark:text-zinc-300">
@@ -442,8 +444,8 @@ export function IosInstallIllustration({
                 <StatusBar />
                 <MiniAppPage appName={appName} logoImage={logoImage} />
 
-                {/* Authentic iOS 15-18 frosted bottom bar */}
-                <div className="relative z-20 mt-auto border-t border-black/10 bg-[#f7f7f7]/95 px-2 pb-[12px] pt-1.5 backdrop-blur-md dark:border-white/10 dark:bg-[#1c1c1e]/95">
+                {/* Authentic iOS 15-18 bottom bar */}
+                <div className="relative z-20 shrink-0 border-t border-black/10 bg-[#f7f7f7] px-2 pb-[15px] pt-1.5 dark:border-white/10 dark:bg-[#1c1c1e]">
                   {/* Classic full-width address pill */}
                   <div className="flex h-[20px] items-center justify-between rounded-[7px] bg-black/[0.065] px-2 dark:bg-white/[0.11]">
                     <span className="text-[7px] font-semibold tracking-tighter text-zinc-500 dark:text-zinc-400">
