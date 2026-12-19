@@ -108,17 +108,21 @@ export const vi = {
     },
     content: {
       terms: [
-        "Đây là trang cá nhân của Trần Thanh Tùng (THANHTUNGG.), giới thiệu kênh tiệm đêm. cùng hai dự án OnTapGPLX và MOS Desk.",
-        "Nội dung và liên kết trên trang phục vụ mục đích giới thiệu sản phẩm và kết nối trao đổi.",
-        "Nếu muốn hợp tác hoặc góp ý, bạn cứ nhắn trực tiếp qua Email hoặc LinkedIn ở mục Liên hệ.",
+        "Đây là trang hồ sơ cá nhân của Trần Thanh Tùng (THANHTUNGG., TP.HCM), giới thiệu kênh tiệm đêm. cùng hai ứng dụng tự học phi thương mại OnTapGPLX và MOS Desk.",
+        "Hình ảnh, tạo hình nhân vật tiệm đêm. và nội dung trên trang thuộc quyền sở hữu của tác giả; vui lòng không sao chép sử dụng lại cho mục đích thương mại khi chưa có đồng ý.",
+        "Mục Mời ly cà phê (VietQR) chỉ mang tính ủng hộ tự nguyện, không phải giao dịch mua bán hàng hóa hay dịch vụ thương mại điện tử.",
+        "Trang không chịu trách nhiệm đối với nội dung hay chính sách tại các liên kết bên ngoài; mọi góp ý hoặc trao đổi công việc vui lòng liên hệ trực tiếp qua Email hoặc LinkedIn.",
       ],
       privacy: [
-        "Trang này không thu thập dữ liệu cá nhân, không yêu cầu đăng nhập và không chia sẻ thông tin khách truy cập cho bên thứ ba (theo Nghị định 13/2023/NĐ-CP).",
-        "Số điện thoại được ẩn mặc định khỏi trang tĩnh để hạn chế spam; mã VietQR chỉ hiển thị khi người xem chủ động mở.",
+        "Trang này không thu thập dữ liệu cá nhân, không có biểu mẫu lưu thông tin, không yêu cầu đăng nhập và không chia sẻ dữ liệu cho bên thứ ba (tuân thủ Nghị định 13/2023/NĐ-CP).",
+        "Số điện thoại được ẩn mặc định khỏi trang tĩnh để hạn chế thu thập tự động; mã VietQR chỉ tải ảnh từ img.vietqr.io khi bạn chủ động bấm mở.",
+        "Website lưu trữ trên hạ tầng Vercel. Khi bạn chuyển sang liên kết ngoài (YouTube, GitHub, LinkedIn, mạng xã hội), việc truy cập tuân theo chính sách quyền riêng tư của từng nền tảng.",
+        "Chủ thể vận hành & liên hệ về quyền riêng tư: Trần Thanh Tùng - trevorthanhtung@gmail.com (TP.HCM).",
       ],
       cookie: [
         "Trình duyệt chỉ lưu cục bộ (localStorage) đúng 2 tùy chọn giao diện của bạn: Sáng/Tối và ngôn ngữ VI/EN.",
-        "Không gắn cookie quảng cáo hay công cụ theo dõi hành vi.",
+        "Không sử dụng cookie quảng cáo, pixel hay công cụ theo dõi hành vi người dùng.",
+        "Bạn có thể xóa dữ liệu lưu cục bộ bất cứ lúc nào trong phần cài đặt của trình duyệt.",
       ],
     },
   },

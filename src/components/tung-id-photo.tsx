@@ -3,18 +3,17 @@
 import React, { useEffect, useRef } from "react";
 
 const TUNG = {
-  skin: "#efc19b",
-  hair: "#191a20",
+  skin: "#dfb088",
+  hair: "#181617",
   shirt: "#16171b",
   ink: "#1c1917",
   outline: "#18181b",
-  headRx: 86,
+  headRx: 83,
   headRy: 93,
-  eyeRx: 13.0,
-  eyeRy: 12.6,
-  pupScale: 0.96,
-  baseLid: 3.5,
-  browW: 5.0,
+  eyeRx: 13.6,
+  eyeRy: 9.5,
+  pupScale: 0.94,
+  browW: 5.6,
 } as const;
 
 function drawRoundedRect(
@@ -194,7 +193,7 @@ function renderIdPhoto(
   const hasParallax = Math.abs(headTurn) > 0.004 || Math.abs(headPitch) > 0.004;
 
   // Ears
-  const earOff = 85;
+  const earOff = TUNG.headRx - 1;
   const earY = -78 - headPitch * 3;
   const earRy = 20.5;
   [-earOff, earOff].forEach((ex) => {
@@ -267,24 +266,40 @@ function renderIdPhoto(
     ctx.fill();
   });
 
-  // Hook nose
+  // Sculpted natural Vietnamese nose (tung_real)
   ctx.save();
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(28, 25, 23, 0.36)";
-  ctx.lineWidth = 2.8;
+  ctx.fillStyle = "rgba(128, 72, 46, 0.17)";
   ctx.beginPath();
-  ctx.moveTo(0, -72);
-  ctx.quadraticCurveTo(4, -64, -2, -60);
+  ctx.ellipse(0, -61.0, 8.2, 3.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 1.9;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(28, 25, 23, 0.24)";
+  ctx.beginPath();
+  ctx.moveTo(-0.8, -75);
+  ctx.quadraticCurveTo(1.2, -68, 0.3, -63.5);
   ctx.stroke();
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = "rgba(28, 25, 23, 0.44)";
+  ctx.beginPath();
+  ctx.arc(0, -64.4, 4.7, 0.18 * Math.PI, 0.82 * Math.PI);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(28, 25, 23, 0.34)";
+  ctx.beginPath();
+  ctx.ellipse(-5.4, -61.2, 1.8, 1.0, 0.22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(5.4, -61.2, 1.8, 1.0, -0.22, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 
-  // Eyes (straight camera gaze with natural blink & subtle cursor tracking)
+  // Eyes (anime_narrow horizontal half-moon with natural blink & subtle cursor tracking)
   const blinkCycle = (t + 0.9) % 4.2;
   const blink = !reducedMotion && blinkCycle > 4.06 && blinkCycle < 4.19;
   const glanceX = Math.max(-1, Math.min(1, lookDx)) * 5.2;
   const glanceY = Math.max(-1, Math.min(1, lookDy)) * 4.4;
 
-  [-32, 32].forEach((ex) => {
+  [-32, 32].forEach((ex, i) => {
     const cxEye = ex + glanceX * 0.45;
     const cyEye = -84 + glanceY * 0.5;
 
@@ -300,15 +315,19 @@ function renderIdPhoto(
       const px = cxEye + glanceX * 0.45;
       const py = cyEye + glanceY * 0.35;
 
+      ctx.save();
       ctx.beginPath();
-      ctx.ellipse(ex, -84, TUNG.eyeRx, TUNG.eyeRy, 0, 0, Math.PI * 2);
+      ctx.moveTo(ex - TUNG.eyeRx, -81);
+      ctx.quadraticCurveTo(ex, -84 - TUNG.eyeRy * 1.25, ex + TUNG.eyeRx, -81);
+      ctx.quadraticCurveTo(ex, -84 + TUNG.eyeRy * 0.72, ex - TUNG.eyeRx, -81);
+      ctx.closePath();
       ctx.fillStyle = "#ffffff";
       ctx.fill();
 
       ctx.save();
       ctx.clip();
-      const pupR = 8.0 * TUNG.pupScale;
-      const pRy = Math.min(TUNG.eyeRy - 1.2, pupR * 1.18);
+      const pupR = 7.8 * TUNG.pupScale;
+      const pRy = Math.min(TUNG.eyeRy + 1.5, pupR * 1.16);
       ctx.beginPath();
       ctx.ellipse(px, py, pupR, pRy, 0, 0, Math.PI * 2);
       ctx.fillStyle = TUNG.outline;
@@ -320,60 +339,81 @@ function renderIdPhoto(
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(px - 3, cyEye - 4.0, 3.0, 0, Math.PI * 2);
+      ctx.arc(px - 2.6, py - 3.0, 2.2, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(px + 2.5, cyEye + 3.2, 1.4, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.arc(px + 2.2, py + 2.2, 1.1, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
       ctx.fill();
       ctx.restore();
 
-      ctx.beginPath();
-      ctx.ellipse(ex, -84, TUNG.eyeRx, TUNG.eyeRy, 0, 0, Math.PI * 2);
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#292524";
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = "rgba(28, 25, 23, 0.32)";
       ctx.stroke();
-
-      const lidTop = -84 - TUNG.eyeRy - 3;
-      ctx.fillStyle = TUNG.skin;
-      ctx.fillRect(
-        ex - TUNG.eyeRx - 3,
-        lidTop,
-        (TUNG.eyeRx + 3) * 2,
-        TUNG.baseLid + 2
-      );
       ctx.beginPath();
-      ctx.moveTo(ex - TUNG.eyeRx - 1, lidTop + TUNG.baseLid + 2);
-      ctx.lineTo(ex + TUNG.eyeRx + 1, lidTop + TUNG.baseLid + 2);
-      ctx.lineWidth = 2.8;
-      ctx.strokeStyle = TUNG.ink;
+      ctx.moveTo(ex - TUNG.eyeRx - 1, -81);
+      ctx.quadraticCurveTo(ex, -84 - TUNG.eyeRy * 1.3, ex + TUNG.eyeRx + 1, -81);
+      ctx.lineWidth = 3.6;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = TUNG.outline;
       ctx.stroke();
+      ctx.restore();
     }
 
+    const innerDrop = i === 0 ? 0.5 : -0.5;
     ctx.beginPath();
     ctx.lineCap = "round";
-    ctx.moveTo(ex - 16, -111);
-    ctx.quadraticCurveTo(ex, -118, ex + 16, -111);
+    ctx.moveTo(ex - 16, -110 - innerDrop);
+    ctx.quadraticCurveTo(ex, -112.4, ex + 16, -110 + innerDrop);
     ctx.lineWidth = TUNG.browW;
     ctx.strokeStyle = TUNG.ink;
     ctx.stroke();
   });
 
-  // Calm composed closed-lip smile matching his real ID photo!
+  // Sculpted warm closed-lip smile (tung_real)
+  ctx.save();
   ctx.beginPath();
+  ctx.moveTo(-16.5, -36.5);
+  ctx.quadraticCurveTo(-5.5, -42.2, 0, -40.2);
+  ctx.quadraticCurveTo(5.5, -42.2, 16.5, -36.5);
+  ctx.quadraticCurveTo(0, -35.0, -16.5, -36.5);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(154, 80, 76, 0.30)";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-14.5, -36.0);
+  ctx.quadraticCurveTo(0, -34.6, 14.5, -36.0);
+  ctx.quadraticCurveTo(9.5, -29.8, 0, -29.8);
+  ctx.quadraticCurveTo(-9.5, -29.8, -14.5, -36.0);
+  ctx.closePath();
+  ctx.fillStyle = "rgba(148, 78, 74, 0.22)";
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(-17.5, -36.8);
+  ctx.quadraticCurveTo(-6, -35.4, 0, -35.8);
+  ctx.quadraticCurveTo(6, -35.4, 17.5, -36.8);
+  ctx.lineWidth = 3.8;
   ctx.lineCap = "round";
-  ctx.moveTo(-16, -37);
-  ctx.quadraticCurveTo(0, -32, 16, -37);
-  ctx.lineWidth = 4.2;
   ctx.strokeStyle = TUNG.ink;
   ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(-7.5, -28.0);
+  ctx.quadraticCurveTo(0, -25.8, 7.5, -28.0);
+  ctx.lineWidth = 2.0;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(92, 48, 36, 0.42)";
+  ctx.stroke();
+  ctx.restore();
 
   if (hasParallax) {
     ctx.restore();
   }
 
-  // Signature big_rounded_square glasses (Tiệm Đêm Tùng)
+  // Full-black Boston keyhole acetate glasses (big_rounded_square)
   const gAbsT = hasParallax ? Math.abs(headTurn) : 0;
   const gTx = hasParallax ? headTurn * 18 : 0;
   const gTy = hasParallax ? headPitch * 8 : 0;
@@ -392,137 +432,126 @@ function renderIdPhoto(
   const earCreaseY = earY - earRy * 0.68;
 
   ([-1, 1] as const).forEach((side) => {
-    const hx = gx(side * 68);
+    const hx = gx(side * 70);
     const hy = gy(-95);
     const endX = side * (TUNG.headRx - 0.5);
     const endY = earCreaseY;
-    const dx = endX - hx;
-    const dy = endY - hy;
-    const dist = Math.hypot(dx, dy) || 1;
-    const ux = dx / dist;
-    const uy = dy / dist;
 
     ctx.beginPath();
     ctx.moveTo(hx, hy);
     ctx.lineTo(endX, endY);
-    ctx.lineWidth = 4.3;
+    ctx.lineWidth = 4.0;
     ctx.lineCap = "round";
     ctx.strokeStyle = TUNG.outline;
     ctx.stroke();
 
-    const lEnd = Math.min(5.5, dist * 0.45);
-    ctx.beginPath();
-    ctx.moveTo(hx, hy);
-    ctx.lineTo(hx + ux * lEnd, hy + uy * lEnd);
-    ctx.lineWidth = 5.4;
-    ctx.strokeStyle = TUNG.outline;
-    ctx.stroke();
-
-    const s0 = Math.min(6.3, dist * 0.48);
-    const s1 = Math.max(s0, dist - 2.4);
-    if (s1 > s0 + 1.5) {
-      ctx.beginPath();
-      ctx.moveTo(hx + ux * s0, hy + uy * s0);
-      ctx.lineTo(hx + ux * s1, hy + uy * s1);
-      ctx.lineWidth = 2.0;
-      ctx.lineCap = "butt";
-      ctx.strokeStyle = "#d4d4d8";
-      ctx.stroke();
-    }
-
     const a = gx(side * 8);
-    const b = gx(side * 68);
+    const b = gx(side * 63);
     drawRoundedRect(
       ctx,
       Math.min(a, b),
-      gy(-108),
+      gy(-101),
       Math.abs(b - a),
-      52,
-      [11, 11, 18, 18],
-      "rgba(255, 255, 255, 0.14)",
+      41,
+      [10, 10, 21, 21],
+      "rgba(255, 255, 255, 0.08)",
       TUNG.outline,
-      4.6
+      4.3
     );
+
+    ctx.beginPath();
+    ctx.moveTo(gx(side * 60), gy(-99));
+    ctx.lineTo(gx(side * 71), gy(-99));
+    ctx.lineTo(gx(side * 69.5), gy(-91.5));
+    ctx.lineTo(gx(side * 62), gy(-91.5));
+    ctx.closePath();
+    ctx.fillStyle = TUNG.outline;
+    ctx.fill();
   });
 
   ctx.beginPath();
-  ctx.moveTo(gx(-8), gy(-93));
-  ctx.quadraticCurveTo(gTx, gy(-98), gx(8), gy(-93));
-  ctx.lineWidth = 4.8;
+  ctx.moveTo(gx(-8), gy(-91));
+  ctx.quadraticCurveTo(gTx, gy(-96), gx(8), gy(-91));
+  ctx.lineWidth = 4.6;
   ctx.lineCap = "round";
   ctx.strokeStyle = TUNG.outline;
   ctx.stroke();
 
   ctx.save();
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.36)";
-  ctx.lineWidth = 2.6;
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+  ctx.lineWidth = 2.2;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(gx(-59), gy(-98));
-  ctx.lineTo(gx(-51), gy(-103));
-  ctx.moveTo(gx(17), gy(-98));
-  ctx.lineTo(gx(25), gy(-103));
+  ctx.moveTo(gx(-54), gy(-92));
+  ctx.lineTo(gx(-46), gy(-97));
+  ctx.moveTo(gx(17), gy(-92));
+  ctx.lineTo(gx(25), gy(-97));
   ctx.stroke();
   ctx.restore();
 
-  // Signature fluffy_comma hair
+  // Updated lush 7/3 Korean wavy comma-curtain hair (fluffy_comma)
   ctx.save();
   ctx.translate(hasParallax ? headTurn * 4.5 : 0, hasParallax ? headPitch * 2.5 : 0);
   ctx.fillStyle = TUNG.hair;
   ctx.strokeStyle = TUNG.outline;
   ctx.lineWidth = 4.8;
 
+  const hx = TUNG.headRx;
   ctx.beginPath();
-  ctx.moveTo(-87, -95);
-  ctx.quadraticCurveTo(-92, -124, -84, -148);
-  ctx.quadraticCurveTo(-76, -120, -78, -98);
+  ctx.moveTo(-hx - 1, -86);
+  ctx.quadraticCurveTo(-hx - 5, -114, -hx * 0.88, -140);
+  ctx.quadraticCurveTo(-hx * 0.78, -114, -hx * 0.85, -88);
   ctx.closePath();
   ctx.fill();
 
   ctx.beginPath();
-  ctx.moveTo(87, -95);
-  ctx.quadraticCurveTo(92, -124, 84, -148);
-  ctx.quadraticCurveTo(76, -120, 78, -98);
+  ctx.moveTo(hx + 1, -86);
+  ctx.quadraticCurveTo(hx + 5, -114, hx * 0.88, -140);
+  ctx.quadraticCurveTo(hx * 0.78, -114, hx * 0.85, -88);
   ctx.closePath();
   ctx.fill();
 
   ctx.beginPath();
-  ctx.moveTo(-85, -102);
-  ctx.quadraticCurveTo(-104, -144, -76, -178);
-  ctx.quadraticCurveTo(-56, -198, -28, -190);
-  ctx.quadraticCurveTo(6, -210, 54, -194);
-  ctx.quadraticCurveTo(96, -178, 98, -134);
-  ctx.quadraticCurveTo(96, -110, 84, -100);
-  ctx.quadraticCurveTo(68, -118, 52, -110);
-  ctx.quadraticCurveTo(38, -122, 24, -108);
-  ctx.quadraticCurveTo(6, -120, -6, -110);
-  ctx.quadraticCurveTo(-20, -126, -28, -150);
-  ctx.quadraticCurveTo(-40, -120, -54, -112);
-  ctx.quadraticCurveTo(-70, -122, -85, -102);
+  ctx.moveTo(-hx - 2, -92);
+  ctx.bezierCurveTo(-hx - 16, -128, -hx * 0.98, -176, -hx * 0.44, -196);
+  ctx.bezierCurveTo(-12, -204, 16, -200, 28, -184);
+  ctx.bezierCurveTo(42, -196, 66, -190, hx * 0.86, -168);
+  ctx.bezierCurveTo(hx + 15, -144, hx + 14, -112, hx + 2, -92);
+  ctx.quadraticCurveTo(hx * 0.9, -110, hx * 0.74, -116);
+  ctx.quadraticCurveTo(56, -124, 44, -140);
+  ctx.quadraticCurveTo(35, -152, 28, -162);
+  ctx.quadraticCurveTo(22, -134, 8, -114);
+  ctx.quadraticCurveTo(0, -124, -8, -106);
+  ctx.quadraticCurveTo(-22, -118, -36, -104);
+  ctx.quadraticCurveTo(-50, -116, -64, -106);
+  ctx.quadraticCurveTo(-hx * 0.92, -108, -hx - 2, -92);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
   ctx.save();
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = TUNG.hair;
+  ctx.lineWidth = 2.6;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-62, -166);
-  ctx.quadraticCurveTo(-48, -178, -32, -162);
-  ctx.moveTo(-12, -182);
-  ctx.quadraticCurveTo(22, -196, 56, -174);
-  ctx.moveTo(14, -162);
-  ctx.quadraticCurveTo(46, -172, 74, -148);
+  ctx.moveTo(26, -158);
+  ctx.quadraticCurveTo(16, -134, 4, -114);
+  ctx.moveTo(31, -156);
+  ctx.quadraticCurveTo(44, -138, 56, -122);
   ctx.stroke();
 
-  ctx.strokeStyle = TUNG.hair;
-  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = "rgba(255, 248, 240, 0.14)";
+  ctx.lineWidth = 2.7;
+  ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-22, -144);
-  ctx.quadraticCurveTo(-16, -124, -10, -112);
-  ctx.moveTo(-32, -142);
-  ctx.quadraticCurveTo(-38, -126, -42, -114);
+  ctx.moveTo(-hx * 0.76, -146);
+  ctx.quadraticCurveTo(-36, -182, 16, -172);
+  ctx.moveTo(-hx * 0.64, -132);
+  ctx.quadraticCurveTo(-24, -160, 14, -150);
+  ctx.moveTo(-hx * 0.44, -122);
+  ctx.quadraticCurveTo(-14, -140, 8, -132);
+  ctx.moveTo(36, -170);
+  ctx.quadraticCurveTo(58, -170, hx * 0.78, -142);
   ctx.stroke();
   ctx.restore();
 

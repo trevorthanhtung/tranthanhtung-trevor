@@ -63,18 +63,17 @@ export interface ActorPhysics {
 }
 
 const TUNG = {
-  skin: "#efc19b",
-  hair: "#191a20",
-  shirt: "#1d1f26",
-  pants: "#cfd4dc",
+  skin: "#dfb088",
+  hair: "#181617",
+  shirt: "#e3ddd0",
+  pants: "#1a1b20",
   shoes: "#f8fafc",
-  headRx: 86,
+  headRx: 83,
   headRy: 93,
-  eyeRx: 13.0,
-  eyeRy: 12.6,
-  pupScale: 0.96,
-  baseLid: 3.5,
-  browW: 5.0,
+  eyeRx: 13.6,
+  eyeRy: 9.5,
+  pupScale: 0.94,
+  browW: 5.6,
 } as const;
 
 const INK = "#1c1917";
@@ -212,7 +211,7 @@ export function drawTungRig(
     ctx.restore();
   }
 
-  // 1. Wide-leg light heather-gray trousers + crisp white sneakers
+  // 1. Wide-leg black trousers (quần đen ống rộng) + crisp white sneakers
   const legW = 42;
   const legAngles = [phys.legLAng, phys.legRAng];
   [-26, 26].forEach((lx, idx) => {
@@ -233,7 +232,7 @@ export function drawTungRig(
     ctx.strokeStyle = OUTLINE;
     ctx.stroke();
 
-    ctx.strokeStyle = "rgba(71, 85, 105, 0.22)";
+    ctx.strokeStyle = "rgba(226, 232, 240, 0.14)";
     ctx.lineWidth = 2.2;
     ctx.lineCap = "round";
     ctx.beginPath();
@@ -254,15 +253,17 @@ export function drawTungRig(
     ctx.restore();
   });
 
-  // 2. Matte charcoal-black tee
+  // 2. Light beige-cream vertical-pinstripe short-sleeve button-up shirt
   const torsoW = 128;
   const collarPull = phys.mode === "drag" ? -7 : 0;
+  const shirtTop = -295 + breath + collarPull;
+  const shirtH = 165 - collarPull * 0.4;
   drawRoundedRect(
     ctx,
     -torsoW / 2,
-    -295 + breath + collarPull,
+    shirtTop,
     torsoW,
-    165 - collarPull * 0.4,
+    shirtH,
     38,
     TUNG.shirt,
     INK,
@@ -270,21 +271,93 @@ export function drawTungRig(
   );
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(
-    -torsoW / 2 + 2,
-    -293 + breath + collarPull,
-    torsoW - 4,
-    161 - collarPull * 0.4,
-    36
-  );
+  ctx.roundRect(-torsoW / 2 + 2, shirtTop + 2, torsoW - 4, shirtH - 4, 34);
   ctx.clip();
-  ctx.fillStyle = "rgba(0, 0, 0, 0.14)";
-  ctx.fillRect(torsoW * 0.18, -295 + breath, torsoW * 0.4, 170);
-  ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
-  ctx.fillRect(-torsoW * 0.5, -295 + breath, torsoW * 0.16, 170);
+  // Fine vertical beige-taupe pinstripes across torso
+  ctx.strokeStyle = "rgba(116, 108, 94, 0.48)";
+  ctx.lineWidth = 1.4;
+  for (let rx = -torsoW * 0.46; rx <= torsoW * 0.46; rx += 5.4) {
+    ctx.beginPath();
+    ctx.moveTo(rx, shirtTop + 1);
+    ctx.lineTo(rx, shirtTop + shirtH);
+    ctx.stroke();
+  }
+  // Subtle cylindrical cel shade
+  ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+  ctx.fillRect(torsoW * 0.22, shirtTop, torsoW * 0.34, shirtH + 6);
+  ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+  ctx.fillRect(-torsoW * 0.5, shirtTop, torsoW * 0.15, shirtH + 6);
+
+  // Crisp vertical front button placket strip + 4 clean white pearl buttons
+  ctx.fillStyle = "#e7e1d5";
+  ctx.fillRect(-6, -268 + breath + collarPull * 0.7, 12, 138);
+  ctx.strokeStyle = "rgba(116, 108, 94, 0.42)";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(-6, -268 + breath + collarPull * 0.7);
+  ctx.lineTo(-6, -138 + breath);
+  ctx.moveTo(6, -268 + breath + collarPull * 0.7);
+  ctx.lineTo(6, -138 + breath);
+  ctx.stroke();
+  [-246, -214, -182, -152].forEach((by) => {
+    ctx.beginPath();
+    ctx.arc(0, by + breath + collarPull * 0.35, 2.5, 0, Math.PI * 2);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = "#a8a29e";
+    ctx.stroke();
+  });
+
+  // Relaxed untucked inverted-V hem notch exposing black trousers
+  ctx.beginPath();
+  ctx.moveTo(-6.5, -130 + breath);
+  ctx.lineTo(0, -141 + breath);
+  ctx.lineTo(6.5, -130 + breath);
+  ctx.closePath();
+  ctx.fillStyle = TUNG.pants;
+  ctx.fill();
+  ctx.lineWidth = 2.4;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = OUTLINE;
+  ctx.stroke();
   ctx.restore();
 
-  // 3. Articulated arms
+  // Relaxed unbuttoned-top V-throat skin peek + crisp folded pointed beige-cream shirt collar flaps
+  ctx.beginPath();
+  ctx.moveTo(-12, -298 + breath + collarPull);
+  ctx.lineTo(0, -267 + breath + collarPull * 0.7);
+  ctx.lineTo(12, -298 + breath + collarPull);
+  ctx.closePath();
+  ctx.fillStyle = TUNG.skin;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-12, -295 + breath + collarPull);
+  ctx.lineTo(0, -267 + breath + collarPull * 0.7);
+  ctx.lineTo(12, -295 + breath + collarPull);
+  ctx.lineWidth = 2.2;
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = OUTLINE;
+  ctx.stroke();
+
+  ([-1, 1] as const).forEach((cs) => {
+    ctx.beginPath();
+    ctx.moveTo(cs * 12, -296 + breath + collarPull);
+    ctx.lineTo(cs * 25, -296 + breath + collarPull);
+    ctx.lineTo(cs * 34, -269 + breath + collarPull * 0.75);
+    ctx.lineTo(cs * 11, -264 + breath + collarPull * 0.75);
+    ctx.lineTo(0, -269 + breath + collarPull * 0.75);
+    ctx.lineTo(cs * 8, -282 + breath + collarPull * 0.85);
+    ctx.closePath();
+    ctx.fillStyle = "#eae4d8";
+    ctx.fill();
+    ctx.lineWidth = 2.8;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = OUTLINE;
+    ctx.stroke();
+  });
+
+  // 3. Articulated arms with tailored pinstripe short sleeves
   const drawArm = (side: -1 | 1, shAng: number, elAng: number) => {
     ctx.save();
     ctx.translate(side * (torsoW * 0.45), -263 + breath + collarPull * 0.8);
@@ -297,6 +370,7 @@ export function drawTungRig(
     const wx = -Math.sin(elAng) * fLen;
     const wy = ey + Math.cos(elAng) * fLen;
     const armW = 24.5;
+    const shortSlW = armW + 5;
 
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
@@ -314,19 +388,17 @@ export function drawTungRig(
     ctx.quadraticCurveTo(ex, ey, wx, wy);
     ctx.stroke();
 
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = armW + 10.5;
-    ctx.beginPath();
-    ctx.moveTo(0, -1);
-    ctx.lineTo(0, 24);
-    ctx.stroke();
-
-    ctx.strokeStyle = TUNG.shirt;
-    ctx.lineWidth = armW + 2;
-    ctx.beginPath();
-    ctx.moveTo(0, -1);
-    ctx.lineTo(0, 24);
-    ctx.stroke();
+    drawRoundedRect(
+      ctx,
+      -shortSlW / 2,
+      -13,
+      shortSlW,
+      44,
+      [shortSlW * 0.48, shortSlW * 0.48, 3.5, 3.5],
+      TUNG.shirt,
+      INK,
+      4.4
+    );
 
     if (Math.abs(shAng) < 0.85) {
       ctx.save();
@@ -336,6 +408,27 @@ export function drawTungRig(
       ctx.fill();
       ctx.restore();
     }
+
+    // Crisp continuous vertical beige-taupe pinstripes across flat-hem short sleeve
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(
+      -shortSlW / 2 + 2,
+      -11,
+      shortSlW - 4,
+      40,
+      [shortSlW * 0.44, shortSlW * 0.44, 2, 2]
+    );
+    ctx.clip();
+    ctx.strokeStyle = "rgba(116, 108, 94, 0.48)";
+    ctx.lineWidth = 1.4;
+    [-9, -4.5, 0, 4.5, 9].forEach((rx) => {
+      ctx.beginPath();
+      ctx.moveTo(rx, -11);
+      ctx.lineTo(rx, 29);
+      ctx.stroke();
+    });
+    ctx.restore();
 
     ctx.save();
     ctx.translate(wx, wy);
@@ -388,7 +481,7 @@ export function drawTungRig(
   const hasParallax = Math.abs(headTurn) > 0.006 || Math.abs(headPitch) > 0.006;
 
   // Ears
-  const earOff = 85;
+  const earOff = TUNG.headRx - 1;
   const earY = -78 - headPitch * 4;
   const earRy = 20.5;
   [-earOff, earOff].forEach((ex) => {
@@ -476,19 +569,35 @@ export function drawTungRig(
     ctx.fill();
   });
 
-  // Hook nose
+  // Sculpted natural Vietnamese nose (tung_real)
   ctx.save();
-  ctx.lineCap = "round";
-  ctx.strokeStyle = "rgba(28, 25, 23, 0.36)";
-  ctx.lineWidth = 2.8;
   const noseDir = hasParallax && headTurn < -0.22 ? -1 : 1;
+  ctx.fillStyle = "rgba(128, 72, 46, 0.17)";
   ctx.beginPath();
-  ctx.moveTo(0, -72);
-  ctx.quadraticCurveTo(4 * noseDir, -64, -2 * noseDir, -60);
+  ctx.ellipse(0, -61.0, 8.2, 3.2, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.lineWidth = 1.9;
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "rgba(28, 25, 23, 0.24)";
+  ctx.beginPath();
+  ctx.moveTo(-0.8 * noseDir, -75);
+  ctx.quadraticCurveTo(1.2 * noseDir, -68, 0.3 * noseDir, -63.5);
   ctx.stroke();
+  ctx.lineWidth = 2.4;
+  ctx.strokeStyle = "rgba(28, 25, 23, 0.44)";
+  ctx.beginPath();
+  ctx.arc(0, -64.4, 4.7, 0.18 * Math.PI, 0.82 * Math.PI);
+  ctx.stroke();
+  ctx.fillStyle = "rgba(28, 25, 23, 0.34)";
+  ctx.beginPath();
+  ctx.ellipse(-5.4, -61.2, 1.8, 1.0, 0.22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.ellipse(5.4, -61.2, 1.8, 1.0, -0.22, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
 
-  // Eyes & Brows
+  // Eyes (anime_narrow horizontal half-moon) & Flat Brows
   const blinkCycle = (animT + 1.2) % 3.7;
   const blink =
     !reducedMotion &&
@@ -563,16 +672,20 @@ export function drawTungRig(
       const px = cxEye + glanceX * 0.45;
       const py = cyEye + glanceY * 0.35;
 
+      ctx.save();
       ctx.beginPath();
-      ctx.ellipse(ex, -84, TUNG.eyeRx, TUNG.eyeRy, 0, 0, Math.PI * 2);
+      ctx.moveTo(ex - TUNG.eyeRx, -81);
+      ctx.quadraticCurveTo(ex, -84 - TUNG.eyeRy * 1.25, ex + TUNG.eyeRx, -81);
+      ctx.quadraticCurveTo(ex, -84 + TUNG.eyeRy * 0.72, ex - TUNG.eyeRx, -81);
+      ctx.closePath();
       ctx.fillStyle = "#ffffff";
       ctx.fill();
 
       ctx.save();
       ctx.clip();
       const pupR =
-        (expr === "worry" ? 7.0 : expr === "glint" ? 7.2 : 8.0) * TUNG.pupScale;
-      const pRy = Math.min(TUNG.eyeRy - 1.2, pupR * 1.18);
+        (expr === "worry" ? 6.8 : expr === "glint" ? 7.0 : 7.8) * TUNG.pupScale;
+      const pRy = Math.min(TUNG.eyeRy + 1.5, pupR * 1.16);
       ctx.beginPath();
       ctx.ellipse(px, py, pupR, pRy, 0, 0, Math.PI * 2);
       ctx.fillStyle = OUTLINE;
@@ -584,38 +697,26 @@ export function drawTungRig(
       ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(px - 3, cyEye - 4.0, 3.0, 0, Math.PI * 2);
+      ctx.arc(px - 2.6, py - 3.0, 2.2, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(px + 2.5, cyEye + 3.2, 1.4, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      ctx.arc(px + 2.2, py + 2.2, 1.1, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
       ctx.fill();
       ctx.restore();
 
-      ctx.beginPath();
-      ctx.ellipse(ex, -84, TUNG.eyeRx, TUNG.eyeRy, 0, 0, Math.PI * 2);
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = "#292524";
+      ctx.lineWidth = 1.1;
+      ctx.strokeStyle = "rgba(28, 25, 23, 0.32)";
       ctx.stroke();
-
-      if (expr !== "worry") {
-        const lidAmt = expr === "glint" ? 7.5 : TUNG.baseLid;
-        const lidTop = -84 - TUNG.eyeRy - 3;
-        ctx.fillStyle = TUNG.skin;
-        ctx.fillRect(
-          ex - TUNG.eyeRx - 3,
-          lidTop,
-          (TUNG.eyeRx + 3) * 2,
-          lidAmt + 2
-        );
-        ctx.beginPath();
-        ctx.moveTo(ex - TUNG.eyeRx - 1, lidTop + lidAmt + 2);
-        ctx.lineTo(ex + TUNG.eyeRx + 1, lidTop + lidAmt + 2);
-        ctx.lineWidth = expr === "glint" ? 3.2 : 2.8;
-        ctx.strokeStyle = INK;
-        ctx.stroke();
-      }
+      ctx.beginPath();
+      ctx.moveTo(ex - TUNG.eyeRx - 1, -81);
+      ctx.quadraticCurveTo(ex, -84 - TUNG.eyeRy * 1.3, ex + TUNG.eyeRx + 1, -81);
+      ctx.lineWidth = expr === "glint" ? 4.0 : 3.6;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = OUTLINE;
+      ctx.stroke();
+      ctx.restore();
     }
 
     ctx.beginPath();
@@ -629,21 +730,25 @@ export function drawTungRig(
       ctx.moveTo(ex - 16, -110 + lift);
       ctx.quadraticCurveTo(
         ex,
-        -115 + lift * 0.6,
+        -114 + lift * 0.6,
         ex + 16,
         -110 + (i === 0 ? -2 : 2)
       );
+    } else if (expr === "happy") {
+      ctx.moveTo(ex - 16, -113);
+      ctx.quadraticCurveTo(ex, -120, ex + 16, -113);
     } else {
-      const browLift = (expr === "happy" ? 3.5 : 1.5) + excitedBoost * 2.0;
-      ctx.moveTo(ex - 16, -112 - browLift);
-      ctx.quadraticCurveTo(ex, -120 - browLift, ex + 16, -112 - browLift);
+      const innerDrop = i === 0 ? 0.5 : -0.5;
+      const lift = excitedBoost * 1.8;
+      ctx.moveTo(ex - 16, -110 - innerDrop - lift);
+      ctx.quadraticCurveTo(ex, -112.4 - lift, ex + 16, -110 + innerDrop - lift);
     }
     ctx.lineWidth = TUNG.browW;
     ctx.strokeStyle = INK;
     ctx.stroke();
   });
 
-  // Mouth
+  // Mouth (tung_real sculpted warm closed-lip smile + expressions)
   if (expr === "shock") {
     ctx.beginPath();
     ctx.ellipse(0, -35, 11, 14, 0, 0, Math.PI * 2);
@@ -661,31 +766,68 @@ export function drawTungRig(
     ctx.lineWidth = 4.4;
     ctx.strokeStyle = INK;
     ctx.stroke();
-  } else {
+  } else if (expr === "glint") {
     ctx.beginPath();
     ctx.lineCap = "round";
-    if (expr === "glint") {
-      ctx.moveTo(-16, -37);
-      ctx.quadraticCurveTo(6, -27, 21, -44);
-    } else if (expr === "happy") {
-      ctx.moveTo(-21, -41);
-      ctx.quadraticCurveTo(0, -21, 21, -41);
-    } else {
-      const smW = 18 + excitedBoost * 2.5;
-      const smDepth = -26 + excitedBoost * 3.5;
-      ctx.moveTo(-smW, -40);
-      ctx.quadraticCurveTo(0, smDepth, smW, -40);
-    }
-    ctx.lineWidth = 4.5;
+    ctx.moveTo(-16, -37);
+    ctx.quadraticCurveTo(6, -28, 20, -43);
+    ctx.lineWidth = 4.2;
     ctx.strokeStyle = INK;
     ctx.stroke();
+  } else if (expr === "happy") {
+    ctx.beginPath();
+    ctx.lineCap = "round";
+    ctx.moveTo(-20, -40);
+    ctx.quadraticCurveTo(0, -22, 20, -40);
+    ctx.lineWidth = 4.2;
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+  } else {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-16.5, -36.5);
+    ctx.quadraticCurveTo(-5.5, -42.2, 0, -40.2);
+    ctx.quadraticCurveTo(5.5, -42.2, 16.5, -36.5);
+    ctx.quadraticCurveTo(0, -35.0, -16.5, -36.5);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(154, 80, 76, 0.30)";
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(-14.5, -36.0);
+    ctx.quadraticCurveTo(0, -34.6, 14.5, -36.0);
+    ctx.quadraticCurveTo(9.5, -29.8, 0, -29.8);
+    ctx.quadraticCurveTo(-9.5, -29.8, -14.5, -36.0);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(148, 78, 74, 0.22)";
+    ctx.fill();
+
+    const smW = 17.5 + excitedBoost * 1.6;
+    const smDip = -35.2 + excitedBoost * 2.4;
+    ctx.beginPath();
+    ctx.moveTo(-smW, -37.2);
+    ctx.quadraticCurveTo(-6, smDip, 0, smDip - 0.4);
+    ctx.quadraticCurveTo(6, smDip, smW, -37.2);
+    ctx.lineWidth = 3.8;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = INK;
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(-7.5, -28.0);
+    ctx.quadraticCurveTo(0, -25.8, 7.5, -28.0);
+    ctx.lineWidth = 2.0;
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(92, 48, 36, 0.42)";
+    ctx.stroke();
+    ctx.restore();
   }
 
   if (hasParallax) {
     ctx.restore();
   }
 
-  // 6. Signature big_rounded_square glasses
+  // 6. Full-black Boston keyhole acetate glasses (big_rounded_square)
   const glint = expr === "glint";
   const gAbsT = hasParallax ? Math.abs(headTurn) : 0;
   const gTx = hasParallax ? headTurn * 22.0 : 0;
@@ -711,76 +853,63 @@ export function drawTungRig(
   const earCreaseY = earY - earRy * 0.68;
 
   const lensFill = glint
-    ? "rgba(255, 255, 255, 0.56)"
-    : "rgba(255, 255, 255, 0.11)";
+    ? "rgba(255, 255, 255, 0.58)"
+    : "rgba(255, 255, 255, 0.08)";
 
   ([-1, 1] as const).forEach((side) => {
     const isFar = hasParallax && side * headTurn > 0;
-    const hx = gx(side * 68);
+    const lugVis = isFar ? Math.max(0, 1 - gAbsT / 0.26) : 1;
+    const hx = gx(side * (64 + 6 * lugVis));
     const hy = gySide(-95, side);
+
     if (!isFar || gAbsT < 0.22) {
       const farVis = isFar ? Math.max(0, 1 - gAbsT / 0.22) : 1;
       const endX = isFar
         ? hx + (side * (TUNG.headRx - 1) - hx) * farVis
         : side * (TUNG.headRx - 0.5);
       const endY = isFar ? hy + (earCreaseY - hy) * farVis : earCreaseY;
-      const dx = endX - hx;
-      const dy = endY - hy;
-      const dist = Math.hypot(dx, dy) || 1;
-      const ux = dx / dist;
-      const uy = dy / dist;
 
       ctx.beginPath();
       ctx.moveTo(hx, hy);
       ctx.lineTo(endX, endY);
-      ctx.lineWidth = 4.3;
+      ctx.lineWidth = 4.0;
       ctx.lineCap = "round";
       ctx.strokeStyle = OUTLINE;
       ctx.stroke();
-
-      if (!isFar) {
-        const lEnd = Math.min(5.5, dist * 0.45);
-        ctx.beginPath();
-        ctx.moveTo(hx, hy);
-        ctx.lineTo(hx + ux * lEnd, hy + uy * lEnd);
-        ctx.lineWidth = 5.4;
-        ctx.lineCap = "round";
-        ctx.strokeStyle = OUTLINE;
-        ctx.stroke();
-      }
-
-      const s0 = Math.min(6.3 * farVis, dist * 0.48);
-      const s1 = Math.max(s0, dist - 2.4);
-      if (s1 > s0 + 1.5) {
-        ctx.beginPath();
-        ctx.moveTo(hx + ux * s0, hy + uy * s0);
-        ctx.lineTo(hx + ux * s1, hy + uy * s1);
-        ctx.lineWidth = 2.0;
-        ctx.lineCap = "butt";
-        ctx.strokeStyle = "#d4d4d8";
-        ctx.stroke();
-      }
     }
 
     const a = gx(side * 8);
-    const b = gx(side * 68);
+    const b = gx(side * 63);
     drawRoundedRect(
       ctx,
       Math.min(a, b),
-      gySide(-108, side),
+      gySide(-101, side),
       Math.abs(b - a),
-      52 * gScaleYFor(side),
-      [11, 11, 18, 18],
+      41 * gScaleYFor(side),
+      [10, 10, 21, 21],
       lensFill,
       OUTLINE,
-      4.6
+      4.3
     );
+
+    if (lugVis > 0.14) {
+      const lugOut = 63 + 8 * lugVis;
+      ctx.beginPath();
+      ctx.moveTo(gx(side * 60), gySide(-99, side));
+      ctx.lineTo(gx(side * lugOut), gySide(-99, side));
+      ctx.lineTo(gx(side * (lugOut - 1.5)), gySide(-91.5, side));
+      ctx.lineTo(gx(side * 62), gySide(-91.5, side));
+      ctx.closePath();
+      ctx.fillStyle = OUTLINE;
+      ctx.fill();
+    }
   });
 
+  // Classic arched keyhole nose bridge
   ctx.beginPath();
-  ctx.moveTo(gx(-8), gy(-93));
-  ctx.quadraticCurveTo(gTx, gy(-98), gx(8), gy(-93));
-  ctx.lineWidth = 4.8;
+  ctx.moveTo(gx(-8), gy(-91));
+  ctx.quadraticCurveTo(gTx, gy(-96), gx(8), gy(-91));
+  ctx.lineWidth = 4.6;
   ctx.lineCap = "round";
   ctx.strokeStyle = OUTLINE;
   ctx.stroke();
@@ -788,34 +917,34 @@ export function drawTungRig(
   if (glint) {
     ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
     ctx.beginPath();
-    ctx.moveTo(gx(-58), gy(-105));
-    ctx.lineTo(gx(-36), gy(-105));
-    ctx.lineTo(gx(-54), gy(-59));
-    ctx.lineTo(gx(-64), gy(-59));
+    ctx.moveTo(gx(-54), gy(-98));
+    ctx.lineTo(gx(-34), gy(-98));
+    ctx.lineTo(gx(-48), gy(-62));
+    ctx.lineTo(gx(-58), gy(-62));
     ctx.closePath();
     ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(gx(18), gy(-105));
-    ctx.lineTo(gx(40), gy(-105));
-    ctx.lineTo(gx(22), gy(-59));
-    ctx.lineTo(gx(12), gy(-59));
+    ctx.moveTo(gx(18), gy(-98));
+    ctx.lineTo(gx(38), gy(-98));
+    ctx.lineTo(gx(24), gy(-62));
+    ctx.lineTo(gx(14), gy(-62));
     ctx.closePath();
     ctx.fill();
   } else {
     ctx.save();
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
-    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+    ctx.lineWidth = 2.2;
     ctx.lineCap = "round";
     ctx.beginPath();
-    ctx.moveTo(gx(-59), gy(-98));
-    ctx.lineTo(gx(-51), gy(-103));
-    ctx.moveTo(gx(17), gy(-98));
-    ctx.lineTo(gx(25), gy(-103));
+    ctx.moveTo(gx(-54), gy(-92));
+    ctx.lineTo(gx(-46), gy(-97));
+    ctx.moveTo(gx(17), gy(-92));
+    ctx.lineTo(gx(25), gy(-97));
     ctx.stroke();
     ctx.restore();
   }
 
-  // 7. Signature fluffy_comma hair
+  // 7. Updated lush 7/3 Korean wavy comma-curtain hair (fluffy_comma)
   const hairBob = reducedMotion ? 0 : Math.sin(animT * 1.9 - 0.65) * 1.1;
   ctx.save();
   ctx.translate(
@@ -826,57 +955,62 @@ export function drawTungRig(
   ctx.strokeStyle = OUTLINE;
   ctx.lineWidth = 5;
 
+  const hx = TUNG.headRx;
   ctx.beginPath();
-  ctx.moveTo(-87, -95);
-  ctx.quadraticCurveTo(-92, -124, -84, -148);
-  ctx.quadraticCurveTo(-76, -120, -78, -98);
+  ctx.moveTo(-hx - 1, -86);
+  ctx.quadraticCurveTo(-hx - 5, -114, -hx * 0.88, -140);
+  ctx.quadraticCurveTo(-hx * 0.78, -114, -hx * 0.85, -88);
   ctx.closePath();
   ctx.fill();
 
   ctx.beginPath();
-  ctx.moveTo(87, -95);
-  ctx.quadraticCurveTo(92, -124, 84, -148);
-  ctx.quadraticCurveTo(76, -120, 78, -98);
+  ctx.moveTo(hx + 1, -86);
+  ctx.quadraticCurveTo(hx + 5, -114, hx * 0.88, -140);
+  ctx.quadraticCurveTo(hx * 0.78, -114, hx * 0.85, -88);
   ctx.closePath();
   ctx.fill();
 
   ctx.beginPath();
-  ctx.moveTo(-85, -102);
-  ctx.quadraticCurveTo(-104, -144, -76, -178);
-  ctx.quadraticCurveTo(-56, -198, -28, -190);
-  ctx.quadraticCurveTo(6, -210, 54, -194);
-  ctx.quadraticCurveTo(96, -178, 98, -134);
-  ctx.quadraticCurveTo(96, -110, 84, -100);
-  ctx.quadraticCurveTo(68, -118, 52, -110);
-  ctx.quadraticCurveTo(38, -122, 24, -108);
-  ctx.quadraticCurveTo(6, -120, -6, -110);
-  ctx.quadraticCurveTo(-20, -126, -28, -150);
-  ctx.quadraticCurveTo(-40, -120, -54, -112);
-  ctx.quadraticCurveTo(-70, -122, -85, -102);
+  ctx.moveTo(-hx - 2, -92);
+  ctx.bezierCurveTo(-hx - 16, -128, -hx * 0.98, -176, -hx * 0.44, -196);
+  ctx.bezierCurveTo(-12, -204, 16, -200, 28, -184);
+  ctx.bezierCurveTo(42, -196, 66, -190, hx * 0.86, -168);
+  ctx.bezierCurveTo(hx + 15, -144, hx + 14, -112, hx + 2, -92);
+  ctx.quadraticCurveTo(hx * 0.9, -110, hx * 0.74, -116);
+  ctx.quadraticCurveTo(56, -124, 44, -140);
+  ctx.quadraticCurveTo(35, -152, 28, -162);
+  ctx.quadraticCurveTo(22, -134, 8, -114);
+  ctx.quadraticCurveTo(0, -124, -8, -106);
+  ctx.quadraticCurveTo(-22, -118, -36, -104);
+  ctx.quadraticCurveTo(-50, -116, -64, -106);
+  ctx.quadraticCurveTo(-hx * 0.92, -108, -hx - 2, -92);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
 
   ctx.save();
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = TUNG.hair;
+  ctx.lineWidth = 2.6;
   ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-62, -166);
-  ctx.quadraticCurveTo(-48, -178, -32, -162);
-  ctx.moveTo(-12, -182);
-  ctx.quadraticCurveTo(22, -196, 56, -174);
-  ctx.moveTo(14, -162);
-  ctx.quadraticCurveTo(46, -172, 74, -148);
+  ctx.moveTo(26, -158);
+  ctx.quadraticCurveTo(16, -134, 4, -114);
+  ctx.moveTo(31, -156);
+  ctx.quadraticCurveTo(44, -138, 56, -122);
   ctx.stroke();
 
-  ctx.strokeStyle = TUNG.hair;
-  ctx.lineWidth = 3.5;
+  ctx.strokeStyle = "rgba(255, 248, 240, 0.14)";
+  ctx.lineWidth = 2.7;
+  ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(-22, -144);
-  ctx.quadraticCurveTo(-16, -124, -10, -112);
-  ctx.moveTo(-32, -142);
-  ctx.quadraticCurveTo(-38, -126, -42, -114);
+  ctx.moveTo(-hx * 0.76, -146);
+  ctx.quadraticCurveTo(-36, -182, 16, -172);
+  ctx.moveTo(-hx * 0.64, -132);
+  ctx.quadraticCurveTo(-24, -160, 14, -150);
+  ctx.moveTo(-hx * 0.44, -122);
+  ctx.quadraticCurveTo(-14, -140, 8, -132);
+  ctx.moveTo(36, -170);
+  ctx.quadraticCurveTo(58, -170, hx * 0.78, -142);
   ctx.stroke();
   ctx.restore();
 
@@ -927,10 +1061,10 @@ export function drawTiMeoRig(
     ? 0
     : Math.pow(Math.max(0, Math.sin(animT * 1.7 + 1.2)), 14) * 0.14;
 
-  const fur = "#23252d";
+  const fur = "#211e1d";
   const celShadow = "rgba(0, 0, 0, 0.22)";
-  const innerEar = "#5c4b46";
-  const eyeGold = "#facc15";
+  const innerEar = "#5c493e";
+  const eyeGold = "#e4dc58";
 
   const pivotH = 165;
   const feetWorldY = phys.cy + Math.cos(phys.bodyAng) * (pivotH * s);

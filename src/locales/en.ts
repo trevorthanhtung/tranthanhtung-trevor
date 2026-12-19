@@ -110,17 +110,21 @@ export const en: Dictionary = {
     },
     content: {
       terms: [
-        "This is the personal portfolio of Tran Thanh Tung (THANHTUNGG.), featuring tiệm đêm., OnTapGPLX, and MOS Desk.",
-        "Content and external links are shared to showcase projects and invite direct conversation.",
-        "For feedback or collaboration, reach out directly via Email or LinkedIn in Contact.",
+        "This is the personal portfolio of Tran Thanh Tung (THANHTUNGG., HCMC), showcasing the tiệm đêm. channel alongside two non-commercial study apps: OnTapGPLX and MOS Desk.",
+        "Original visuals, tiệm đêm. characters, and site content belong to the author; please do not reuse them commercially without permission.",
+        "The Buy me a coffee (VietQR) modal is strictly for voluntary tips and does not represent commercial e-commerce sales or services.",
+        "External links are provided for reference only and are governed by their own terms; for feedback or work inquiries, contact via Email or LinkedIn.",
       ],
       privacy: [
-        "This site collects zero personal data, requires no sign-in, and shares nothing with third parties (aligned with Vietnam Decree 13/2023/ND-CP).",
-        "Phone digits are masked from static crawlers by default; the VietQR modal only opens on explicit user click.",
+        "This site collects zero personal data, has no data-entry forms or sign-in, and shares nothing with third parties (aligned with Vietnam Decree 13/2023/ND-CP).",
+        "Phone digits are masked from static crawlers by default; the VietQR image from img.vietqr.io is only requested when you explicitly open the modal.",
+        "This site is hosted on Vercel. Visiting external platforms (YouTube, GitHub, LinkedIn, social links) is subject to each provider's own privacy policy.",
+        "Site owner & privacy contact: Tran Thanh Tung - trevorthanhtung@gmail.com (Ho Chi Minh City).",
       ],
       cookie: [
         "Your browser stores only two localStorage preferences locally: Light/Dark theme and VI/EN language.",
-        "No advertising cookies or behavioral tracking scripts are used.",
+        "No advertising cookies, tracking pixels, or behavioral analytics scripts are used.",
+        "You can clear this local browser storage at any time in your browser settings.",
       ],
     },
   },
