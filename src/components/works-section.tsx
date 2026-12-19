@@ -196,6 +196,14 @@ export function WorksSection() {
     installGuides.find((g) => g.id === selectedPlatform) ??
     installGuides[0] ??
     null;
+  const modalActionCount = activeProject
+    ? [
+        activeProject.liveUrl,
+        activeProject.downloadUrl,
+        activeProject.androidDownloadUrl,
+        activeProject.repoUrl,
+      ].filter(Boolean).length
+    : 0;
 
   const featured = portfolioConfig.projects[0];
   const secondary = portfolioConfig.projects.slice(1);
@@ -701,18 +709,18 @@ export function WorksSection() {
                   </>
                 )}
 
-                {activeProject.liveUrl ||
-                activeProject.downloadUrl ||
-                activeProject.androidDownloadUrl ||
-                activeProject.repoUrl ? (
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-4">
+                {modalActionCount > 0 ? (
+                  <div className="grid grid-cols-2 gap-2 border-t border-[var(--border-hairline)] pt-4 sm:flex sm:flex-wrap sm:items-center">
                     {activeProject.liveUrl ? (
                       <a
                         href={activeProject.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          buttonVariants({ variant: "default", size: "sm" })
+                          buttonVariants({ variant: "default", size: "sm" }),
+                          "w-full gap-1.5 px-2.5 sm:w-auto sm:gap-2 sm:px-3",
+                          (modalActionCount === 1 || modalActionCount === 3) &&
+                            "col-span-2"
                         )}
                       >
                         <span>
@@ -733,11 +741,14 @@ export function WorksSection() {
                           buttonVariants({
                             variant: activeProject.liveUrl ? "outline" : "default",
                             size: "sm",
-                          })
+                          }),
+                          "w-full gap-1.5 px-2.5 sm:w-auto sm:gap-2 sm:px-3",
+                          modalActionCount === 1 && "col-span-2"
                         )}
                       >
-                        <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
-                        <span>{t.works.downloadExe}</span>
+                        <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+                        <span className="sm:hidden">{t.works.downloadExeShort}</span>
+                        <span className="hidden sm:inline">{t.works.downloadExe}</span>
                       </a>
                     ) : null}
 
@@ -747,11 +758,13 @@ export function WorksSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          buttonVariants({ variant: "outline", size: "sm" })
+                          buttonVariants({ variant: "outline", size: "sm" }),
+                          "w-full gap-1.5 px-2.5 sm:w-auto sm:gap-2 sm:px-3"
                         )}
                       >
-                        <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
-                        <span>{t.works.downloadApk}</span>
+                        <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
+                        <span className="sm:hidden">{t.works.downloadApkShort}</span>
+                        <span className="hidden sm:inline">{t.works.downloadApk}</span>
                       </a>
                     ) : null}
 
@@ -761,10 +774,11 @@ export function WorksSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={cn(
-                          buttonVariants({ variant: "outline", size: "sm" })
+                          buttonVariants({ variant: "outline", size: "sm" }),
+                          "w-full gap-1.5 px-2.5 sm:w-auto sm:gap-2 sm:px-3"
                         )}
                       >
-                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <GitHubIcon className="h-3.5 w-3.5 shrink-0" />
                         <span>{t.works.sourceCode}</span>
                       </a>
                     ) : null}
