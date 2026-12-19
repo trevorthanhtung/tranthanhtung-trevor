@@ -26,6 +26,7 @@ export type InstallPlatformId =
 export interface InstallGuidePlatform {
   id: InstallPlatformId;
   label: LocalizedText;
+  shortLabel?: LocalizedText;
   steps: LocalizedArray;
   note?: LocalizedText;
 }
@@ -357,6 +358,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: "windows",
           label: { vi: "Windows (.exe)", en: "Windows (.exe)" },
+          shortLabel: { vi: "Windows", en: "Windows" },
           steps: {
             vi: [
               "Đảm bảo máy tính chạy Windows 10/11 (64-bit) và đã cài sẵn Microsoft Office 2016, 2019 hoặc 365 (Word, Excel, PowerPoint).",
@@ -413,6 +415,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: "windows",
           label: { vi: "Windows (.exe)", en: "Windows (.exe)" },
+          shortLabel: { vi: "Windows", en: "Windows" },
           steps: {
             vi: [
               "Nhấn nút Tải Windows (.exe) bên dưới để tải bộ cài TOEIC-Desk-Setup-x64.exe (Windows 10/11 64-bit).",
@@ -433,6 +436,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: "android",
           label: { vi: "Android (.apk)", en: "Android (.apk)" },
+          shortLabel: { vi: "Android", en: "Android" },
           steps: {
             vi: [
               "Nhấn nút Tải Android (.apk) bên dưới để tải file TOEIC-Desk-Android-arm64.apk về máy.",
@@ -453,6 +457,7 @@ export const portfolioConfig: PortfolioConfig = {
         {
           id: "pwa",
           label: { vi: "iOS & Web", en: "iOS & Web" },
+          shortLabel: { vi: "iOS", en: "iOS" },
           steps: {
             vi: [
               "Nhấn Mở trang bên dưới để truy cập toeic-desk.web.app bằng Safari (iPhone/iPad) hoặc Chrome/Edge.",

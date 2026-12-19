@@ -611,7 +611,14 @@ export function WorksSection() {
                 {modalTab === "install" && hasInstallGuide && activeGuide ? (
                   <div className="flex flex-col gap-4">
                     {installGuides.length > 1 ? (
-                      <div className="flex flex-wrap gap-2">
+                      <div
+                        className={cn(
+                          "grid gap-1.5 sm:flex sm:flex-wrap sm:gap-2",
+                          installGuides.length === 3
+                            ? "grid-cols-3"
+                            : "grid-cols-2"
+                        )}
+                      >
                         {installGuides.map((guide) => {
                           const isActive = guide.id === activeGuide.id;
                           return (
@@ -620,14 +627,25 @@ export function WorksSection() {
                               type="button"
                               onClick={() => setSelectedPlatform(guide.id)}
                               className={cn(
-                                "inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border px-2.5 font-mono text-xs transition-colors duration-150",
+                                "inline-flex h-8 w-full cursor-pointer items-center justify-center gap-1.5 rounded-md border px-2 font-mono text-[11px] whitespace-nowrap transition-colors duration-150 sm:w-auto sm:px-2.5 sm:text-xs",
                                 isActive
                                   ? "border-[var(--border-strong)] bg-[var(--bg-subtle)] text-[var(--text-primary)]"
                                   : "border-[var(--border-hairline)] bg-transparent text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
                               )}
                             >
                               {renderPlatformIcon(guide.id)}
-                              <span>{guide.label[locale]}</span>
+                              {guide.shortLabel ? (
+                                <>
+                                  <span className="sm:hidden">
+                                    {guide.shortLabel[locale]}
+                                  </span>
+                                  <span className="hidden sm:inline">
+                                    {guide.label[locale]}
+                                  </span>
+                                </>
+                              ) : (
+                                <span>{guide.label[locale]}</span>
+                              )}
                             </button>
                           );
                         })}

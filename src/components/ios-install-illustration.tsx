@@ -232,12 +232,12 @@ export function IosInstallIllustration({
   return (
     <div className="flex flex-col gap-3">
       {/* iOS era toggle */}
-      <div className="inline-flex w-fit items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-0.5">
+      <div className="grid w-full grid-cols-2 items-center gap-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-0.5 sm:inline-flex sm:w-fit">
         <button
           type="button"
           onClick={() => setEra("ios26")}
           className={cn(
-            "cursor-pointer rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-colors duration-150",
+            "cursor-pointer rounded-[5px] px-2.5 py-1 text-center font-mono text-[11px] transition-colors duration-150",
             era === "ios26"
               ? "bg-[var(--bg-surface-solid)] font-medium text-[var(--text-primary)]"
               : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
@@ -249,7 +249,7 @@ export function IosInstallIllustration({
           type="button"
           onClick={() => setEra("ios18")}
           className={cn(
-            "cursor-pointer rounded-[5px] px-2.5 py-1 font-mono text-[11px] transition-colors duration-150",
+            "cursor-pointer rounded-[5px] px-2.5 py-1 text-center font-mono text-[11px] transition-colors duration-150",
             era === "ios18"
               ? "bg-[var(--bg-surface-solid)] font-medium text-[var(--text-primary)]"
               : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
