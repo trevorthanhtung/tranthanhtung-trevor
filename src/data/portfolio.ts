@@ -336,8 +336,8 @@ export const portfolioConfig: PortfolioConfig = {
         en: "MOS Desk",
       },
       tagline: {
-        vi: "v1.0.1 - App Windows ôn MOS offline (2016/2019/365) - mở thao tác trực tiếp trên Office, chia màn hình sát phòng thi IIG và tự chấm điểm.",
-        en: "v1.0.1 - Offline Windows MOS trainer (2016/2019/365) launching live Word, Excel, and PowerPoint in an IIG-style split screen with auto-grading.",
+        vi: "v1.0.0 - App Windows ôn MOS offline (2016/2019/365) - mở thao tác trực tiếp trên Office, chia màn hình sát phòng thi IIG và tự chấm điểm.",
+        en: "v1.0.0 - Offline Windows MOS trainer (2016/2019/365) launching live Word, Excel, and PowerPoint in an IIG-style split screen with auto-grading.",
       },
       highlights: {
         vi: ["24 bộ đề & 165 project", "Office thật", "Tự chấm điểm", "21 slide PDF"],
