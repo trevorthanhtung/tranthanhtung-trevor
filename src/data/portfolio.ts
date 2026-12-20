@@ -336,16 +336,16 @@ export const portfolioConfig: PortfolioConfig = {
         en: "MOS Desk",
       },
       tagline: {
-        vi: "App Windows ôn MOS offline (2016/2019/365) - mở thao tác trực tiếp trên Office, chia màn hình sát phòng thi IIG và tự chấm điểm.",
-        en: "Offline Windows MOS trainer (2016/2019/365) launching live Word, Excel, and PowerPoint in an IIG-style split screen with auto-grading.",
+        vi: "v1.0.1 - App Windows ôn MOS offline (2016/2019/365) - mở thao tác trực tiếp trên Office, chia màn hình sát phòng thi IIG và tự chấm điểm.",
+        en: "v1.0.1 - Offline Windows MOS trainer (2016/2019/365) launching live Word, Excel, and PowerPoint in an IIG-style split screen with auto-grading.",
       },
       highlights: {
-        vi: ["29 bộ đề & 190 project", "Office thật", "Tự chấm điểm", "21 slide PDF"],
-        en: ["29 Packs & 190 Projects", "Live Office", "Auto-Grading", "21 PDF Slides"],
+        vi: ["24 bộ đề & 165 project", "Office thật", "Tự chấm điểm", "21 slide PDF"],
+        en: ["24 Packs & 165 Projects", "Live Office", "Auto-Grading", "21 PDF Slides"],
       },
       overview: {
-        vi: "Khi ôn thi chứng chỉ MOS, các phần mềm luyện thi như GMetrix thường cần key bản quyền hoặc khó tự ôn tại nhà. Mình làm MOS Desk để bản thân và bạn bè có thể tự luyện Word, Excel, PowerPoint ngay trên Windows hoàn toàn offline. Ứng dụng gom sẵn 29 bộ đề (190 project, 959 tác vụ) cùng 21 slide lý thuyết, chia đôi màn hình thao tác trực tiếp trên Office thật (2016/2019/365) sát bố cục phòng thi IIG và tự động chấm điểm sau khi nộp bài.",
-        en: "Standard MOS practice tools like GMetrix often require paid keys or online access, making solo practice inconvenient. I built MOS Desk so friends and I can practice Word, Excel, and PowerPoint completely offline on Windows. It bundles 29 exam packs (190 projects, 959 tasks) and 21 theory PDFs, docking alongside live Microsoft Office (2016/2019/365) in an IIG-style split screen with local auto-grading.",
+        vi: "Khi ôn thi chứng chỉ MOS, các phần mềm luyện thi như GMetrix thường cần key bản quyền hoặc khó tự ôn tại nhà. Mình làm MOS Desk để bản thân và bạn bè có thể tự luyện Word, Excel, PowerPoint ngay trên Windows hoàn toàn offline. Ứng dụng gom sẵn 24 bộ đề (165 project, 827 tác vụ) cùng 21 slide lý thuyết, chia đôi màn hình thao tác trực tiếp trên Office thật (2016/2019/365) sát bố cục phòng thi IIG và tự động chấm điểm sau khi nộp bài.",
+        en: "Standard MOS practice tools like GMetrix often require paid keys or online access, making solo practice inconvenient. I built MOS Desk so friends and I can practice Word, Excel, and PowerPoint completely offline on Windows. It bundles 24 exam packs (165 projects, 827 tasks) and 21 theory PDFs, docking alongside live Microsoft Office (2016/2019/365) in an IIG-style split screen with local auto-grading.",
       },
       stack: ["Tauri", "Rust", "React", "TypeScript"],
       logoImage: "/images/mos-desk-logo.png",
@@ -361,13 +361,13 @@ export const portfolioConfig: PortfolioConfig = {
           shortLabel: { vi: "Windows", en: "Windows" },
           steps: {
             vi: [
-              "Đảm bảo máy tính chạy Windows 10/11 (64-bit) và đã cài sẵn Microsoft Office 2016, 2019 hoặc 365 (Word, Excel, PowerPoint).",
+              "Đảm bảo máy tính chạy Windows 10/11 (64-bit) và đã cài sẵn Microsoft Office 2016, 2019, 2021, 2024 hoặc Microsoft 365 (Word, Excel, PowerPoint).",
               "Nhấn nút Tải Windows (.exe) bên dưới để tải bộ cài MOS-Desk-Setup-x64.exe.",
               "Mở file vừa tải. Nếu hiện Windows SmartScreen, chọn More info (Thông tin thêm) rồi bấm Run anyway (Vẫn chạy).",
               "Hoàn tất cài đặt và mở MOS Desk để luyện trực tiếp song song với Office thật, tự chấm điểm offline.",
             ],
             en: [
-              "Make sure your PC runs Windows 10/11 (64-bit) with Microsoft Office 2016, 2019, or 365 (Word, Excel, PowerPoint) installed.",
+              "Make sure your PC runs Windows 10/11 (64-bit) with Microsoft Office 2016, 2019, 2021, 2024, or Microsoft 365 (Word, Excel, PowerPoint) installed.",
               "Click Download (.exe) below to download MOS-Desk-Setup-x64.exe.",
               "Run the installer. If Windows SmartScreen prompts, click More info and then Run anyway.",
               "Finish setup and launch MOS Desk to practice offline alongside live Office with local auto-grading.",
