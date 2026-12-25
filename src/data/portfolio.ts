@@ -62,6 +62,7 @@ export interface CertificationItem {
   id: string;
   name: string;
   detail: LocalizedText;
+  url?: string;
 }
 
 export interface SkillGroup {
@@ -135,6 +136,15 @@ export const portfolioConfig: PortfolioConfig = {
       },
     },
     certifications: [
+      {
+        id: "gemini-faculty",
+        name: "Gemini Certified Faculty",
+        detail: {
+          vi: "Google for Education",
+          en: "Google for Education",
+        },
+        url: "https://edu.google.accredible.com/522afb2a-0210-4d94-bf0f-06c9f4090fb3",
+      },
       {
         id: "mos",
         name: "MOS Word & Excel",

@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { portfolioConfig } from "@/data/portfolio";
 import { useTranslation } from "@/components/providers/locale-provider";
 import { useVnClock } from "@/lib/vn-clock";
@@ -75,20 +76,43 @@ export function IdentitySection() {
                   <dt className="shrink-0 font-mono text-xs text-[var(--text-muted)]">
                     {t.identity.certificationsTitle}
                   </dt>
-                  <dd className="flex flex-col gap-2.5 text-sm text-[var(--text-primary)] sm:gap-1.5 sm:text-right">
-                    {certifications.map((cert) => (
-                      <div
-                        key={cert.id}
-                        className="flex flex-col gap-0.5 sm:block"
-                      >
-                        <span className="font-medium">{cert.name}</span>
-                        <span className="text-xs text-[var(--text-muted)] sm:ml-1.5">
-                          <span className="hidden sm:inline">(</span>
-                          {cert.detail[locale]}
-                          <span className="hidden sm:inline">)</span>
-                        </span>
-                      </div>
-                    ))}
+                  <dd className="flex flex-col gap-2.5 text-sm text-[var(--text-primary)] sm:items-end sm:gap-1.5 sm:text-right">
+                    {certifications.map((cert) =>
+                      cert.url ? (
+                        <a
+                          key={cert.id}
+                          href={cert.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex w-fit flex-col gap-0.5 transition-colors duration-150 sm:flex-row sm:items-baseline sm:justify-end sm:gap-1.5"
+                        >
+                          <span className="inline-flex items-center gap-1 font-medium underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors duration-150 group-hover:text-[var(--accent)] group-hover:decoration-[var(--accent)]">
+                            <span>{cert.name}</span>
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)] transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--accent)]"
+                              strokeWidth={1.5}
+                            />
+                          </span>
+                          <span className="text-xs text-[var(--text-muted)]">
+                            <span className="hidden sm:inline">(</span>
+                            {cert.detail[locale]}
+                            <span className="hidden sm:inline">)</span>
+                          </span>
+                        </a>
+                      ) : (
+                        <div
+                          key={cert.id}
+                          className="flex flex-col gap-0.5 sm:block"
+                        >
+                          <span className="font-medium">{cert.name}</span>
+                          <span className="text-xs text-[var(--text-muted)] sm:ml-1.5">
+                            <span className="hidden sm:inline">(</span>
+                            {cert.detail[locale]}
+                            <span className="hidden sm:inline">)</span>
+                          </span>
+                        </div>
+                      )
+                    )}
                   </dd>
                 </div>
 
