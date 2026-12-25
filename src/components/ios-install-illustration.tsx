@@ -118,10 +118,12 @@ function IosLockIcon({ className }: { className?: string }) {
 function MiniAppPage({
   appName,
   logoImage,
+  gplxSubtitle,
   dimmed = false,
 }: {
   appName: string;
   logoImage?: string;
+  gplxSubtitle: string;
   dimmed?: boolean;
 }) {
   const isToeic = appName.toLowerCase().includes("toeic");
@@ -159,7 +161,7 @@ function MiniAppPage({
       <div className="rounded-[9px] border border-black/[0.07] bg-zinc-50 p-2 dark:border-white/[0.08] dark:bg-zinc-900">
         <div className="flex items-baseline justify-between">
           <span className="text-[7px] font-medium text-zinc-500 dark:text-zinc-400">
-            {isToeic ? "Listening & Reading" : "Lý thuyết & Mô phỏng"}
+            {isToeic ? "Listening & Reading" : gplxSubtitle}
           </span>
           <span className="font-mono text-[7px] font-semibold text-[#007AFF] dark:text-[#0A84FF]">
             {isToeic ? "0 - 990" : "A1 - B"}
@@ -267,7 +269,7 @@ export function IosInstallIllustration({
             <li className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-2">
               <IosPhoneFrame>
                 <StatusBar />
-                <MiniAppPage appName={appName} logoImage={logoImage} />
+                <MiniAppPage appName={appName} logoImage={logoImage} gplxSubtitle={guide.gplxSubtitle} />
 
                 {/* Floating iOS 26 Liquid Glass bottom controls */}
                 <div className="relative z-20 shrink-0 px-2 pb-[15px] pt-2">
@@ -314,7 +316,7 @@ export function IosInstallIllustration({
               <IosPhoneFrame>
                 <StatusBar />
                 <div className="relative flex flex-1 flex-col overflow-hidden">
-                  <MiniAppPage appName={appName} logoImage={logoImage} dimmed />
+                  <MiniAppPage appName={appName} logoImage={logoImage} gplxSubtitle={guide.gplxSubtitle} dimmed />
 
                   {/* Dark frosted scrim + floating menus */}
                   <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 bg-black/15 px-2.5 pb-[14px] pt-2 dark:bg-black/40">
@@ -442,7 +444,7 @@ export function IosInstallIllustration({
             <li className="flex items-center gap-3 sm:flex-col sm:items-stretch sm:gap-2">
               <IosPhoneFrame>
                 <StatusBar />
-                <MiniAppPage appName={appName} logoImage={logoImage} />
+                <MiniAppPage appName={appName} logoImage={logoImage} gplxSubtitle={guide.gplxSubtitle} />
 
                 {/* Authentic iOS 15-18 bottom bar */}
                 <div className="relative z-20 shrink-0 border-t border-black/10 bg-[#f7f7f7] px-2 pb-[15px] pt-1.5 dark:border-white/10 dark:bg-[#1c1c1e]">
@@ -506,7 +508,7 @@ export function IosInstallIllustration({
               <IosPhoneFrame>
                 <StatusBar />
                 <div className="relative flex flex-1 flex-col overflow-hidden">
-                  <MiniAppPage appName={appName} logoImage={logoImage} dimmed />
+                  <MiniAppPage appName={appName} logoImage={logoImage} gplxSubtitle={guide.gplxSubtitle} dimmed />
 
                   {/* Authentic iOS 18 Share Sheet bottom drawer */}
                   <div className="absolute inset-x-0 bottom-0 top-[14px] z-10 flex flex-col rounded-t-[15px] border-t border-black/10 bg-[#f2f2f7] px-2 pb-[12px] pt-1.5 shadow-[0_-6px_20px_rgba(0,0,0,0.18)] dark:border-white/10 dark:bg-[#1c1c1e]">

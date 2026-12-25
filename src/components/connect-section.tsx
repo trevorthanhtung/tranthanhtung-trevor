@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Eye, QrCode } from "lucide-react";
@@ -24,6 +24,15 @@ export function ConnectSection() {
   const [copiedField, setCopiedField] = useState<"email" | "phone" | "stk" | null>(
     null
   );
+  const copyTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -42,7 +51,13 @@ export function ConnectSection() {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedField(field);
-      window.setTimeout(() => setCopiedField(null), 1800);
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current);
+      }
+      copyTimerRef.current = window.setTimeout(() => {
+        setCopiedField(null);
+        copyTimerRef.current = null;
+      }, 1800);
     } catch {
       // Fallback ignored when clipboard unavailable
     }

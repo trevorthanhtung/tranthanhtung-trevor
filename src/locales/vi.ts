@@ -25,7 +25,7 @@ export const vi = {
   works: {
     index: "01",
     title: "Dự án cá nhân",
-    subtitle: "Kênh kể chuyện (@tiemdem) và ba ứng dụng tự học mình đang hoàn thiện dần",
+    subtitle: "Kênh kể chuyện (@tiemdem), tiện ích FormSync và ba ứng dụng tự học mình đang hoàn thiện dần",
     overviewLabel: "Về dự án",
     stackLabel: "Lĩnh vực & công cụ",
     overviewTab: "Tổng quan",
@@ -43,6 +43,7 @@ export const vi = {
       webAppLabel: "Mở dạng ứng dụng web",
       cancelLabel: "Hủy",
       addAction: "Thêm",
+      gplxSubtitle: "Lý thuyết & Mô phỏng",
       steps26: [
         "Mở bằng Safari, nhấn nút ... ở góc phải thanh địa chỉ.",
         "Chọn Chia sẻ, bấm Xem thêm (hoặc cuộn xuống) -> Thêm vào MH chính.",
@@ -58,10 +59,14 @@ export const vi = {
     openYoutube: "Mở YouTube",
     downloadExe: "Tải Windows (.exe)",
     downloadExeShort: "Windows (.exe)",
+    downloadZip: "Tải Extension (.zip)",
+    downloadZipShort: "Extension (.zip)",
     downloadApk: "Tải Android (.apk)",
     downloadApkShort: "Android (.apk)",
     sourceCode: "GitHub",
     inspectHint: "Chi tiết",
+    formSyncStat: "100%",
+    formSyncStatLabel: "xử lý cục bộ - Manifest V3",
     gplxStat: "600",
     gplxStatLabel: "câu lý thuyết & 120 mô phỏng",
     mosStat: "959",
@@ -139,7 +144,7 @@ export const vi = {
     },
     content: {
       terms: [
-        "Đây là trang hồ sơ cá nhân của Trần Thanh Tùng (THANHTUNGG., TP.HCM), giới thiệu kênh tiệm đêm. cùng ba ứng dụng tự học phi thương mại OnTapGPLX, MOS Desk và TOEIC Desk.",
+        "Đây là trang hồ sơ cá nhân của Trần Thanh Tùng (THANHTUNGG., TP.HCM), giới thiệu kênh tiệm đêm., tiện ích FormSync cùng ba ứng dụng tự học phi thương mại OnTapGPLX, MOS Desk và TOEIC Desk.",
         "Hình ảnh, tạo hình nhân vật tiệm đêm. và nội dung trên trang thuộc quyền sở hữu của tác giả; vui lòng không sao chép sử dụng lại cho mục đích thương mại khi chưa có đồng ý.",
         "Mục Mời ly cà phê (VietQR) chỉ mang tính ủng hộ tự nguyện, không phải giao dịch mua bán hàng hóa hay dịch vụ thương mại điện tử.",
         "Trang không chịu trách nhiệm đối với nội dung hay chính sách tại các liên kết bên ngoài; mọi góp ý hoặc trao đổi công việc vui lòng liên hệ trực tiếp qua Email hoặc LinkedIn.",

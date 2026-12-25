@@ -39,17 +39,33 @@ export function Hero() {
       const sp = String(detail.scroll).padStart(2, "0");
       telemetryRef.current.textContent = `X${fx} - Y${fy} - ${sp}%`;
     };
+    const onEndDrag = () => {
+      dragRef.current.active = false;
+    };
     window.addEventListener("tt:3d-telemetry", onTelemetry);
-    return () => window.removeEventListener("tt:3d-telemetry", onTelemetry);
+    window.addEventListener("pointerup", onEndDrag);
+    window.addEventListener("pointercancel", onEndDrag);
+    window.addEventListener("blur", onEndDrag);
+    return () => {
+      window.removeEventListener("tt:3d-telemetry", onTelemetry);
+      window.removeEventListener("pointerup", onEndDrag);
+      window.removeEventListener("pointercancel", onEndDrag);
+      window.removeEventListener("blur", onEndDrag);
+    };
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     if ((e.target as HTMLElement).closest("a, button")) return;
     dragRef.current = { active: true, lastX: e.clientX, lastY: e.clientY };
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (!dragRef.current.active) return;
+    if (e.pointerType === "mouse" && e.buttons === 0) {
+      dragRef.current.active = false;
+      return;
+    }
     const dx = e.clientX - dragRef.current.lastX;
     const dy = e.clientY - dragRef.current.lastY;
     dragRef.current.lastX = e.clientX;

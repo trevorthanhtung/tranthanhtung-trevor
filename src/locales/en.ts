@@ -27,7 +27,7 @@ export const en: Dictionary = {
   works: {
     index: "01",
     title: "Personal works",
-    subtitle: "A storytelling channel (@tiemdem) and three study apps I'm refining over time",
+    subtitle: "A storytelling channel (@tiemdem), the FormSync extension, and three study apps I'm refining over time",
     overviewLabel: "Overview",
     stackLabel: "Focus & tools",
     overviewTab: "Overview",
@@ -45,6 +45,7 @@ export const en: Dictionary = {
       webAppLabel: "Open as Web App",
       cancelLabel: "Cancel",
       addAction: "Add",
+      gplxSubtitle: "Theory & Simulation",
       steps26: [
         "Open in Safari, then tap the ... button beside the address bar.",
         "Tap Share, then More (or scroll down) -> Add to Home Screen.",
@@ -60,10 +61,14 @@ export const en: Dictionary = {
     openYoutube: "Open YouTube",
     downloadExe: "Download (.exe)",
     downloadExeShort: "Windows (.exe)",
+    downloadZip: "Download (.zip)",
+    downloadZipShort: "Extension (.zip)",
     downloadApk: "Android (.apk)",
     downloadApkShort: "Android (.apk)",
     sourceCode: "GitHub",
     inspectHint: "Details",
+    formSyncStat: "100%",
+    formSyncStatLabel: "local processing - Manifest V3",
     gplxStat: "600",
     gplxStatLabel: "theory questions & 120 simulations",
     mosStat: "959",
@@ -141,7 +146,7 @@ export const en: Dictionary = {
     },
     content: {
       terms: [
-        "This is the personal portfolio of Tran Thanh Tung (THANHTUNGG., HCMC), showcasing the tiệm đêm. channel alongside three non-commercial study apps: OnTapGPLX, MOS Desk, and TOEIC Desk.",
+        "This is the personal portfolio of Tran Thanh Tung (THANHTUNGG., HCMC), showcasing the tiệm đêm. channel, the FormSync extension, and three non-commercial study apps: OnTapGPLX, MOS Desk, and TOEIC Desk.",
         "Original visuals, tiệm đêm. characters, and site content belong to the author; please do not reuse them commercially without permission.",
         "The Buy me a coffee (VietQR) modal is strictly for voluntary tips and does not represent commercial e-commerce sales or services.",
         "External links are provided for reference only and are governed by their own terms; for feedback or work inquiries, contact via Email or LinkedIn.",

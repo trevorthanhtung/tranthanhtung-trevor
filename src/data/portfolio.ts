@@ -21,7 +21,8 @@ export type InstallPlatformId =
   | "android"
   | "pwa"
   | "ios"
-  | "android-pc";
+  | "android-pc"
+  | "chrome";
 
 export interface InstallGuidePlatform {
   id: InstallPlatformId;
@@ -178,12 +179,12 @@ export const portfolioConfig: PortfolioConfig = {
       en: "Ho Chi Minh City - Open to internships & opportunities",
     },
     bio: {
-      vi: "Mình là Trần Thanh Tùng (2005), sinh viên Toán Ứng Dụng tại TDTU. Ngoài giờ học, mình viết kịch bản cho kênh kể chuyện tiệm đêm. và phát triển ba ứng dụng tự học OnTapGPLX, MOS Desk cùng TOEIC Desk.",
-      en: "I'm Tran Thanh Tung (2005), an Applied Mathematics student at TDTU. Outside classes, I write stories for the tiệm đêm. channel and build three study apps: OnTapGPLX, MOS Desk, and TOEIC Desk.",
+      vi: "Mình là Trần Thanh Tùng (2005), sinh viên Toán Ứng Dụng tại TDTU. Ngoài giờ học, mình viết kịch bản cho kênh kể chuyện tiệm đêm. và phát triển tiện ích FormSync cùng ba ứng dụng tự học OnTapGPLX, MOS Desk và TOEIC Desk.",
+      en: "I'm Tran Thanh Tung (2005), an Applied Mathematics student at TDTU. Outside classes, I write stories for the tiệm đêm. channel and build the FormSync extension alongside three study apps: OnTapGPLX, MOS Desk, and TOEIC Desk.",
     },
     aboutStory: {
-      vi: "Trang web này là nơi mình lưu lại những dự án cá nhân đang làm trong thời gian học tại TDTU - từ kênh kể chuyện tiệm đêm. đến ba ứng dụng ôn thi OnTapGPLX, MOS Desk và TOEIC Desk. Mình vẫn đang học hỏi thêm mỗi ngày; nếu có cơ hội thực tập hay công việc phù hợp, mình rất mong được kết nối và trao đổi thêm.",
-      en: "This site gathers the personal projects I'm working on while studying at TDTU - from the tiệm đêm. storytelling channel to three study apps: OnTapGPLX, MOS Desk, and TOEIC Desk. I'm still learning every day and open to internship or work opportunities where I can contribute and grow.",
+      vi: "Trang web này là nơi mình lưu lại những dự án cá nhân đang làm trong thời gian học tại TDTU - từ kênh kể chuyện tiệm đêm., tiện ích FormSync đến ba ứng dụng ôn thi OnTapGPLX, MOS Desk và TOEIC Desk. Mình vẫn đang học hỏi thêm mỗi ngày; nếu có cơ hội thực tập hay công việc phù hợp, mình rất mong được kết nối và trao đổi thêm.",
+      en: "This site gathers the personal projects I'm working on while studying at TDTU - from the tiệm đêm. storytelling channel and the FormSync extension to three study apps: OnTapGPLX, MOS Desk, and TOEIC Desk. I'm still learning every day and open to internship or work opportunities where I can contribute and grow.",
     },
     socials: [
       {
@@ -262,6 +263,65 @@ export const portfolioConfig: PortfolioConfig = {
       coverImage: "/images/tiem-dem-showcase.webp",
       liveUrl: "https://www.youtube.com/@tiemdem",
       repoUrl: "",
+    },
+    {
+      id: "formsync",
+      slug: "formsync",
+      featured: false,
+      year: "2026",
+      category: "Chrome Extension",
+      title: {
+        vi: "FormSync",
+        en: "FormSync",
+      },
+      tagline: {
+        vi: "Tiện ích Chrome (Manifest V3) tự động điền hồ sơ cá nhân, trích xuất đáp án và so khớp Google Form bất kể thứ tự câu hỏi hay lựa chọn bị xáo trộn.",
+        en: "Chrome extension (Manifest V3) that autofills personal profile fields, extracts answers, and matches Google Forms even when questions or options are shuffled.",
+      },
+      highlights: {
+        vi: ["So khớp chống xáo trộn", "Tự điền hồ sơ cá nhân", "Loại trừ sai & Thủ công", "100% xử lý cục bộ"],
+        en: ["Shuffle-Proof Matching", "Profile Autofill", "Elimination & Manual Mode", "100% Local Processing"],
+      },
+      overview: {
+        vi: "Mình viết FormSync để giảm thao tác lặp lại khi điền khảo sát và bài trắc nghiệm trên Google Form. Tiện ích chạy hoàn toàn cục bộ theo chuẩn Manifest V3 (chỉ xin quyền storage, không gửi dữ liệu ra máy chủ ngoài). Nó tự điền hồ sơ cá nhân (Họ tên, MSSV, Lớp, Email sinh viên/cá nhân, Khoa, SĐT - hỗ trợ thêm dấu nháy đơn giữ số 0 đầu), trích xuất đáp án từ /viewscore, so khớp kể cả khi câu hỏi hoặc phương án bị đảo thứ tự, ghi nhớ đáp án sai để loại trừ và hỗ trợ nạp đáp án thủ công dạng JSON hoặc Q:/A:.",
+        en: "Built to cut repetitive typing on Google Forms surveys and quizzes. FormSync runs entirely locally on Manifest V3 (requesting only storage permission, with zero external data transfer). It autofills personal profile fields (name, student ID, class, student/personal email, faculty, phone - including an optional leading apostrophe to preserve leading zeros), extracts answers from /viewscore pages, matches shuffled questions and options, tracks wrong answers for elimination, and supports manual JSON or Q:/A: import.",
+      },
+      stack: ["JavaScript", "Manifest V3", "Chrome Extension", "Shadow DOM"],
+      logoImage: "/images/formsync-logo.png",
+      coverImage: "",
+      liveUrl: "",
+      downloadUrl: "/downloads/FormSync.zip",
+      repoUrl: "",
+      installGuide: [
+        {
+          id: "chrome",
+          label: {
+            vi: "Chrome / Edge / Brave / Cốc Cốc",
+            en: "Chrome / Edge / Brave / Coc Coc",
+          },
+          shortLabel: { vi: "Chromium", en: "Chromium" },
+          steps: {
+            vi: [
+              "Nhấn nút Tải Extension (.zip) bên dưới để tải file FormSync.zip về máy tính rồi giải nén vào một thư mục cố định.",
+              "Mở trình duyệt Chrome, Edge, Brave hoặc Cốc Cốc và truy cập chrome://extensions/.",
+              "Bật công tắc Developer mode (Chế độ dành cho nhà phát triển) ở góc trên bên phải.",
+              "Chọn Load unpacked (Tải tiện ích đã giải nén) và chọn thư mục vừa giải nén có chứa file manifest.json.",
+              "Ghim FormSync lên thanh công cụ để lưu hồ sơ cá nhân trong Popup; bảng nổi tự hiển thị khi mở Google Form.",
+            ],
+            en: [
+              "Click Download (.zip) below to save FormSync.zip and extract it into a permanent folder on your computer.",
+              "Open Chrome, Edge, Brave, or Coc Coc and navigate to chrome://extensions/.",
+              "Enable Developer mode in the top-right corner.",
+              "Click Load unpacked and select the extracted folder containing manifest.json.",
+              "Pin FormSync to the toolbar to save your autofill profile; the floating widget appears automatically on Google Forms.",
+            ],
+          },
+          note: {
+            vi: "Giữ nguyên thư mục sau khi giải nén vì trình duyệt đọc trực tiếp từ đó. Toàn bộ dữ liệu chỉ lưu cục bộ trong chrome.storage.local.",
+            en: "Keep the extracted folder intact since the browser loads the extension from it. All data stays strictly local in chrome.storage.local.",
+          },
+        },
+      ],
     },
     {
       id: "ontap-gplx",

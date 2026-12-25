@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -38,27 +38,48 @@ interface CommandItem {
 
 export function CommandPalette() {
   const { open, setOpen } = useCommandPalette();
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      {open ? <CommandPaletteBody setOpen={setOpen} /> : null}
+    </Dialog>
+  );
+}
+
+function CommandPaletteBody({ setOpen }: { setOpen: (open: boolean) => void }) {
   const { theme, toggleTheme } = useTheme();
   const { locale, toggleLocale, t } = useTranslation();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (!copiedId) return;
+    const timer = window.setTimeout(() => setOpen(false), 550);
+    return () => window.clearTimeout(timer);
+  }, [copiedId, setOpen]);
+
   const items = useMemo<CommandItem[]>(() => {
+    const getScrollBehavior = (): ScrollBehavior =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+
     const scrollToSection = (id: string) => {
       setOpen(false);
+      const behavior = getScrollBehavior();
       if (id === "#hero") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior });
         return;
       }
-      document.querySelector(id)?.scrollIntoView({ behavior: "smooth" });
+      document.querySelector(id)?.scrollIntoView({ behavior });
     };
 
     const copyAndFeedback = async (value: string, id: string) => {
       try {
         await navigator.clipboard.writeText(value);
         setCopiedId(id);
-        window.setTimeout(() => setCopiedId(null), 1600);
+        return;
       } catch {
         // Ignore clipboard errors
       }
@@ -104,7 +125,9 @@ export function CommandPalette() {
       icon: <Layers className="h-4 w-4" strokeWidth={1.5} />,
       onSelect: () => {
         setOpen(false);
-        document.getElementById("works")?.scrollIntoView({ behavior: "smooth" });
+        document
+          .getElementById("works")
+          ?.scrollIntoView({ behavior: getScrollBehavior() });
         window.dispatchEvent(
           new CustomEvent("tt:select-project", { detail: project.id })
         );
@@ -200,14 +223,6 @@ export function CommandPalette() {
   const safeActiveIndex =
     filtered.length === 0 ? 0 : Math.min(activeIndex, filtered.length - 1);
 
-  const handleOpenChange = (next: boolean) => {
-    setOpen(next);
-    if (!next) {
-      setQuery("");
-      setActiveIndex(0);
-    }
-  };
-
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (filtered.length === 0) return;
     if (event.key === "ArrowDown") {
@@ -230,8 +245,7 @@ export function CommandPalette() {
   ];
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="overflow-hidden p-0">
+    <DialogContent className="overflow-hidden p-0">
         <DialogHeader className="sr-only">
           <DialogTitle>{t.command.triggerLabel}</DialogTitle>
           <DialogDescription>{t.command.placeholder}</DialogDescription>
@@ -309,6 +323,5 @@ export function CommandPalette() {
           )}
         </div>
       </DialogContent>
-    </Dialog>
   );
 }

@@ -204,6 +204,24 @@ export function YouTubeWatermark({ className }: IconProps) {
   );
 }
 
+export function ExtensionWatermark({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 130 120"
+      fill="none"
+      aria-hidden="true"
+      className={cn("pointer-events-none select-none", className)}
+    >
+      <rect x="14" y="24" width="76" height="82" rx="14" fill="#6366f1" fillOpacity="0.68" />
+      <rect x="28" y="44" width="44" height="8" rx="4" fill="#ffffff" fillOpacity="0.85" />
+      <rect x="28" y="60" width="36" height="8" rx="4" fill="#ffffff" fillOpacity="0.72" />
+      <rect x="28" y="76" width="28" height="8" rx="4" fill="#ffffff" fillOpacity="0.62" />
+      <circle cx="92" cy="40" r="24" fill="#3b82f6" fillOpacity="0.72" />
+      <circle cx="92" cy="40" r="10" fill="#10b981" fillOpacity="0.88" />
+    </svg>
+  );
+}
+
 export function SkillBrandIcon({
   name,
   className,

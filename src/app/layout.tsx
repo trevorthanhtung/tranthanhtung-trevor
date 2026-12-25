@@ -9,21 +9,21 @@ import { CommandPalette } from "@/components/command-palette";
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500", "600"],
-  variable: "--font-display",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500"],
-  variable: "--font-sans",
+  variable: "--font-be-vietnam",
   display: "swap",
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin", "vietnamese"],
   weight: ["400", "500"],
-  variable: "--font-mono",
+  variable: "--font-ibm-mono",
   display: "swap",
 });
 

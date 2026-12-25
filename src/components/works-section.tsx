@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, Download, Globe, Monitor, Smartphone, Tablet } from "lucide-react";
+import { ArrowUpRight, Download, Globe, Monitor, Puzzle, Smartphone, Tablet } from "lucide-react";
 import {
   portfolioConfig,
   type InstallGuidePlatform,
@@ -16,6 +16,7 @@ import { buttonVariants } from "@/components/ui/button";
 import {
   AndroidIcon,
   CrossPlatformWatermark,
+  ExtensionWatermark,
   GitHubIcon,
   WindowsIcon,
   WindowsWatermark,
@@ -106,7 +107,7 @@ function ParallaxCinemaPlate({
           src={src}
           alt={alt}
           fill
-          priority
+          preload
           unoptimized
           className="object-cover object-center"
         />
@@ -150,6 +151,8 @@ function renderPlatformIcon(id: InstallPlatformId) {
       return <WindowsIcon className="h-3.5 w-3.5 shrink-0" />;
     case "android":
       return <AndroidIcon className="h-3.5 w-3.5 shrink-0" />;
+    case "chrome":
+      return <Puzzle className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />;
     case "ios":
       return <Smartphone className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />;
     case "android-pc":
@@ -337,29 +340,35 @@ export function WorksSection() {
             </ScrollDepthStage>
           ) : null}
 
-          {/* 02, 03 & 04 - Secondary Works */}
-          <div className="hinge-grid grid grid-cols-1 items-stretch gap-6 lg:grid-cols-3 xl:gap-7">
+          {/* 02, 03, 04 & 05 - Secondary Works (2x2 balanced grid on desktop) */}
+          <div className="hinge-grid grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 xl:gap-7">
             {secondary.map((project, idx) => {
               const indexLabel = String(idx + 2).padStart(2, "0");
+              const isChromeExtension = project.id === "formsync";
+              const isZipDownload = Boolean(project.downloadUrl?.endsWith(".zip"));
               const isWindowsDesktop = project.id === "mos-desk";
               const isMultiPlatformNative = Boolean(
                 project.liveUrl && project.downloadUrl && project.androidDownloadUrl
               );
               const bigMetric =
-                project.id === "ontap-gplx"
-                  ? { num: t.works.gplxStat, label: t.works.gplxStatLabel }
-                  : project.id === "toeic-desk"
-                    ? { num: t.works.toeicStat, label: t.works.toeicStatLabel }
-                    : { num: t.works.mosStat, label: t.works.mosStatLabel };
+                project.id === "formsync"
+                  ? { num: t.works.formSyncStat, label: t.works.formSyncStatLabel }
+                  : project.id === "ontap-gplx"
+                    ? { num: t.works.gplxStat, label: t.works.gplxStatLabel }
+                    : project.id === "toeic-desk"
+                      ? { num: t.works.toeicStat, label: t.works.toeicStatLabel }
+                      : { num: t.works.mosStat, label: t.works.mosStatLabel };
 
               return (
                 <ScrollDepthStage key={project.id} className="h-full">
-                  <article className="stage-panel relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-md p-5 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-7 lg:p-6 xl:p-7">
+                  <article className="stage-panel relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-md p-5 transition-colors duration-200 hover:border-[var(--border-strong)] sm:p-7">
                     {/* Subtle rotated corner platform watermark */}
-                    {isWindowsDesktop ? (
-                      <WindowsWatermark className="widget-hide absolute -right-5 -top-5 z-0 h-28 w-28 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-36 lg:h-28 lg:w-28 xl:h-32 xl:w-32" />
+                    {isChromeExtension ? (
+                      <ExtensionWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-28 w-32 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-40" />
+                    ) : isWindowsDesktop ? (
+                      <WindowsWatermark className="widget-hide absolute -right-5 -top-5 z-0 h-28 w-28 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-36" />
                     ) : (
-                      <CrossPlatformWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-28 w-32 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-40 lg:h-28 lg:w-32 xl:h-32 xl:w-36" />
+                      <CrossPlatformWatermark className="widget-hide absolute -right-5 -top-4 z-0 h-28 w-32 -rotate-12 opacity-[0.14] dark:opacity-[0.18] sm:h-36 sm:w-40" />
                     )}
 
                     <div className="relative z-10 flex flex-1 flex-col gap-5">
@@ -368,7 +377,18 @@ export function WorksSection() {
                           {indexLabel} - {project.category}
                         </span>
                         <span className="flex items-center gap-2">
-                          {isWindowsDesktop ? (
+                          {isChromeExtension ? (
+                            <span
+                              className="inline-flex items-center text-[var(--text-muted)]"
+                              title={
+                                locale === "vi"
+                                  ? "Tiện ích trình duyệt Chrome / Edge / Brave / Cốc Cốc"
+                                  : "Chrome / Edge / Brave / Coc Coc Extension"
+                              }
+                            >
+                              <Puzzle className="h-3.5 w-3.5" strokeWidth={1.6} />
+                            </span>
+                          ) : isWindowsDesktop ? (
                             <span
                               className="inline-flex items-center text-[var(--text-muted)]"
                               title={
@@ -411,7 +431,7 @@ export function WorksSection() {
                         </span>
                       </div>
 
-                      <div className="flex items-start justify-between gap-3 lg:flex-col lg:gap-3.5 xl:flex-row xl:items-start xl:justify-between xl:gap-3">
+                      <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
                           {project.logoImage ? (
                             <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md border border-[var(--border-hairline)] bg-white p-1.5 sm:h-12 sm:w-12">
@@ -426,16 +446,16 @@ export function WorksSection() {
                               </div>
                             </div>
                           ) : null}
-                          <h3 className="font-display truncate text-2xl font-medium tracking-[-0.025em] text-[var(--text-primary)] lg:text-[1.45rem] xl:text-[1.35rem] 2xl:text-[1.65rem]">
+                          <h3 className="font-display truncate text-2xl font-medium tracking-[-0.025em] text-[var(--text-primary)] sm:text-[1.65rem]">
                             {project.title[locale]}
                           </h3>
                         </div>
 
-                        <div className="widget-hide shrink-0 text-right lg:flex lg:items-baseline lg:gap-2.5 lg:text-left xl:block xl:text-right">
-                          <p className="font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)] lg:text-[2rem] xl:text-[1.75rem] 2xl:text-[2.25rem]">
+                        <div className="widget-hide shrink-0 text-right">
+                          <p className="font-display text-[clamp(1.75rem,5vw,2.5rem)] font-medium leading-none tracking-[-0.04em] tabular-nums text-[var(--text-primary)]">
                             {bigMetric.num}
                           </p>
-                          <p className="mt-1 max-w-[130px] font-mono text-[10px] leading-snug text-[var(--text-muted)] sm:max-w-none sm:text-[11px] lg:mt-0 xl:mt-1 xl:max-w-[125px] xl:text-[10px] 2xl:max-w-[165px] 2xl:text-[11px]">
+                          <p className="mt-1 max-w-[140px] font-mono text-[10px] leading-snug text-[var(--text-muted)] sm:max-w-[185px] sm:text-[11px]">
                             {bigMetric.label}
                           </p>
                         </div>
@@ -463,7 +483,7 @@ export function WorksSection() {
                             onClick={() => openProject(project)}
                             className={cn(
                               buttonVariants({ variant: "default", size: "default" }),
-                              "w-full sm:w-auto lg:h-9 lg:px-3.5 lg:text-xs"
+                              "w-full sm:w-auto"
                             )}
                           >
                             <span>{t.works.inspectHint}</span>
@@ -474,19 +494,22 @@ export function WorksSection() {
                         </>
                       ) : (
                         <>
-                          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2">
+                          <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
                             {project.downloadUrl ? (
                               <a
                                 href={project.downloadUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                download={isZipDownload ? "FormSync.zip" : undefined}
+                                target={isZipDownload ? undefined : "_blank"}
+                                rel={isZipDownload ? undefined : "noopener noreferrer"}
                                 className={cn(
                                   buttonVariants({ variant: "default", size: "default" }),
-                                  "w-full sm:w-auto lg:h-9 lg:px-3 lg:text-xs"
+                                  "w-full sm:w-auto"
                                 )}
                               >
-                                <Download className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.5} />
-                                <span>{t.works.downloadExe}</span>
+                                <Download className="h-4 w-4" strokeWidth={1.5} />
+                                <span>
+                                  {isZipDownload ? t.works.downloadZip : t.works.downloadExe}
+                                </span>
                               </a>
                             ) : project.liveUrl ? (
                               <a
@@ -495,11 +518,11 @@ export function WorksSection() {
                                 rel="noopener noreferrer"
                                 className={cn(
                                   buttonVariants({ variant: "default", size: "default" }),
-                                  "w-full sm:w-auto lg:h-9 lg:px-3 lg:text-xs"
+                                  "w-full sm:w-auto"
                                 )}
                               >
                                 <span>{t.works.openLive}</span>
-                                <ArrowUpRight className="h-4 w-4 lg:h-3.5 lg:w-3.5" strokeWidth={1.5} />
+                                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
                               </a>
                             ) : null}
 
@@ -517,10 +540,10 @@ export function WorksSection() {
                                   rel="noopener noreferrer"
                                   className={cn(
                                     buttonVariants({ variant: "outline", size: "default" }),
-                                    "w-full sm:w-auto lg:h-9 lg:px-3 lg:text-xs"
+                                    "w-full sm:w-auto"
                                   )}
                                 >
-                                  <GitHubIcon className="h-4 w-4 lg:h-3.5 lg:w-3.5" />
+                                  <GitHubIcon className="h-4 w-4" />
                                   <span>{t.works.sourceCode}</span>
                                 </a>
                               ) : null}
@@ -753,8 +776,21 @@ export function WorksSection() {
                     {activeProject.downloadUrl ? (
                       <a
                         href={activeProject.downloadUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        download={
+                          activeProject.downloadUrl.endsWith(".zip")
+                            ? "FormSync.zip"
+                            : undefined
+                        }
+                        target={
+                          activeProject.downloadUrl.endsWith(".zip")
+                            ? undefined
+                            : "_blank"
+                        }
+                        rel={
+                          activeProject.downloadUrl.endsWith(".zip")
+                            ? undefined
+                            : "noopener noreferrer"
+                        }
                         className={cn(
                           buttonVariants({
                             variant: activeProject.liveUrl ? "outline" : "default",
@@ -765,8 +801,16 @@ export function WorksSection() {
                         )}
                       >
                         <Download className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-                        <span className="sm:hidden">{t.works.downloadExeShort}</span>
-                        <span className="hidden sm:inline">{t.works.downloadExe}</span>
+                        <span className="sm:hidden">
+                          {activeProject.downloadUrl.endsWith(".zip")
+                            ? t.works.downloadZipShort
+                            : t.works.downloadExeShort}
+                        </span>
+                        <span className="hidden sm:inline">
+                          {activeProject.downloadUrl.endsWith(".zip")
+                            ? t.works.downloadZip
+                            : t.works.downloadExe}
+                        </span>
                       </a>
                     ) : null}
 
